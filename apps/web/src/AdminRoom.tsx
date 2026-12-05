@@ -278,8 +278,6 @@ export default function AdminRoom({
         <div><small>صلاحية المالك الحصرية</small><h2>إدارة الحسابات والأمان</h2><p>حذف الحسابات متاح للمالك الموثق وحده، مع سجل تدقيق وحماية الحسابات المرتبطة بعمليات.</p></div>
         <a className="button button-primary" href="#owner-account-control-title">إدارة الحسابات</a>
       </section>
-      <section className="admin-welcome"><p className="eyebrow">مساحة الإدارة الخاصة</p><h1>غرفة المدير</h1>
-        <p>مركز مراقبة Barkoul.ma وإدارة العمليات والصلاحيات.</p></section>
       {isSoleOwner && <section id="owner-accounts" className="admin-section" aria-labelledby="owner-account-control-title">
         <div className="section-heading"><div><p className="eyebrow">صلاحية المالك الحصرية</p><h2 id="owner-account-control-title">حذف حساب نهائياً</h2></div>
           <button className="button button-outline" onClick={()=>void loadOwnerAccounts()} disabled={accountControlBusy}>تحديث الحسابات</button></div>
