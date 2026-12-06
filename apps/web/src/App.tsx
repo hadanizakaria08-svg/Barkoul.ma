@@ -3,7 +3,7 @@ import { canPublishCargo, filterCargos, matchesGoodsCategory, normalizeCargoDraf
 import { getCurrentProfileRole, getSupabase, listOpenCargos, publishCargo } from "@barkoul/data";
 import AdminRoom from "./AdminRoom";
 import Workspace from "./Workspace";
-import { isPasswordBreached, meetsBarkoulPasswordPolicy } from "./security/pwned-password";
+import { meetsBarkoulPasswordPolicy } from "./security/pwned-password";
 import { authErrorMessage, clearAuthCooldown, getAuthCooldownRemaining, isAuthRateLimitError, startAuthCooldown } from "./security/auth-guard";
 
 const initialDraft: CargoDraft = {
@@ -383,18 +383,9 @@ export default function App() {
           setAuthMessage("كلمة المرور يجب أن تكون 12 حرفاً على الأقل وتحتوي على حرف صغير وكبير ورقم ورمز.");
           return;
         }
-        let breached = false;
-        try {
-          breached = await isPasswordBreached(password);
-        } catch {
-          // The optional breach-check service may be unreachable; keep signup available
-          // while still enforcing Barkoul's local strong-password policy above.
-          setAuthMessage("تعذر فحص التسريبات حالياً؛ سنكمل التسجيل مع تطبيق شروط كلمة المرور القوية.");
-        }
-        if (breached) {
-          setAuthMessage("هذه كلمة المرور ظهرت في تسريبات معروفة. اختر كلمة مرور مختلفة تماماً.");
-          return;
-        }
+        // Do not make account creation depend on an external password-check service.
+        // Enforce the local strong-password policy above; Supabase remains responsible
+        // for accepting or rejecting the credentials.
       }
       const result = authMode === "login"
         ? await db.auth.signInWithPassword({ email: email.trim(), password })
