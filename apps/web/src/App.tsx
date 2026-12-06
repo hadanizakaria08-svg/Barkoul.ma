@@ -130,6 +130,17 @@ const todayLocal = () => {
   return [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
 };
 
+function isPasskeyOriginConfigured(): boolean {
+  // Supabase WebAuthn is currently configured for this exact HTTPS origin.
+  // Do not start a browser ceremony from preview/custom domains.
+  return window.isSecureContext
+    && window.location.origin === "https://hadanizakaria08-svg.github.io";
+}
+
+function passkeyOriginNotice(): string {
+  return "الدخول بالبصمة متوقف مؤقتاً على هذا النطاق لتجنب خطأ WebAuthn. استخدم البريد وكلمة المرور؛ سيُعاد تفعيله بعد تثبيت النطاق النهائي وضبطه في Supabase.";
+}
+
 function passkeyErrorMessage(error: unknown): string {
   const e = error as { code?: string; error_code?: string; message?: string; name?: string };
   const code = String(e?.code ?? e?.error_code ?? "").toLowerCase();
@@ -408,7 +419,7 @@ export default function App() {
         window.location.assign(role === "admin" ? "./#admin" : role === "owner" ? "?page=publish#publish" : "?page=services");
         return;
       }
-      setAuthMessage("تم إنشاء الحساب. تحقق من بريدك الإلكتروني لإكمال التسجيل والدخول.");
+      setAuthMessage("تم إنشاء الحساب بنجاح، لكن لم يبدأ الدخول بعد. افتح رسالة تأكيد البريد الإلكتروني لإكمال التسجيل. إذا لم تجدها، تحقق من الرسائل غير المرغوب فيها.");
     } catch (error) {
       if (isAuthRateLimitError(error)) {
         const until = startAuthCooldown(email);
@@ -440,6 +451,7 @@ export default function App() {
   }, [user?.id, refreshPasskeyStatus]);
 
   async function signInWithPasskey() {
+    if (!isPasskeyOriginConfigured()) { setPasskeyMessage(passkeyOriginNotice()); return; }
     if (!db) { setPasskeyMessage("هذه معاينة للواجهة فقط. لم تُربط بعد بخدمة حسابات اختبارية؛ لذلك لا يعمل الدخول بالبصمة أو بكلمة المرور هنا. لم يتم الاتصال بقاعدة بيانات الإنتاج حفاظاً على بياناتك. سيتم تفعيل تسجيل الدخول بعد تجهيز مشروع اختبار منفصل وآمن."); return; }
     if (!window.isSecureContext || !("credentials" in navigator) || !("PublicKeyCredential" in window)) {
       setPasskeyMessage("هذا المتصفح لا يدعم مفاتيح المرور هنا. افتح الموقع عبر HTTPS في متصفح حديث.");
@@ -472,6 +484,7 @@ export default function App() {
   }
 
   async function registerPasskey() {
+    if (!isPasskeyOriginConfigured()) { setPasskeyMessage(passkeyOriginNotice()); return; }
     if (!db || !user) { setPasskeyMessage("سجّل الدخول أولاً قبل إضافة مفتاح المرور."); return; }
     if (passkeyStatus === "registered") { setPasskeyMessage("مفتاح المرور مسجّل بالفعل لهذا الحساب. يمكنك استخدام زر الدخول بالبصمة."); return; }
     if (!window.isSecureContext || !("credentials" in navigator) || !("PublicKeyCredential" in window)) {
@@ -615,7 +628,8 @@ export default function App() {
               {!recoveryMode && <label>البريد الإلكتروني<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label>}
               {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={authMode === "signup" ? 8 : 6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"}/></label>}
               <button className="button button-primary" disabled={busy || !db || getAuthCooldownRemaining(email) > 0}>{busy?"جارٍ التنفيذ…":getAuthCooldownRemaining(email) > 0?"انتظر انتهاء المهلة":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"تسجيل الدخول":"إنشاء حساب"}</button>
-              {!recoveryMode && !resetMode && authMode === "login" && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
+              {!recoveryMode && !resetMode && authMode === "login" && isPasskeyOriginConfigured() && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
+              {!recoveryMode && !resetMode && authMode === "login" && !isPasskeyOriginConfigured() && <p className="form-message" role="status">{passkeyOriginNotice()}</p>}
               {!resetMode && !recoveryMode && authMode === "login" && passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
               {!recoveryMode && !resetMode && authMode==="login" && <button type="button" className="text-button" onClick={()=>{setResetMode(true);setAuthMessage("");setPasskeyMessage("");}}>نسيت كلمة المرور؟</button>}
               <button type="button" className="text-button" onClick={()=>{if(recoveryMode || resetMode){setRecoveryMode(false);setResetMode(false);setPassword("");setConfirmPassword("");setAuthMode("login");if(recoveryMode) clearRecoveryMarker();}else{setAuthMode(authMode==="login"?"signup":"login");}setAuthMessage("");setPasskeyMessage("");}}>{recoveryMode?"العودة إلى تسجيل الدخول":resetMode?"العودة إلى الدخول":authMode==="login"?"ليس لديك حساب؟ أنشئ حساباً":"لديك حساب؟ سجل الدخول"}</button>
@@ -697,8 +711,8 @@ export default function App() {
               <p className="eyebrow">مرحباً بعودتك</p><h2 id="entry-account-title">أنت مسجل الدخول بالفعل</h2>
               {passkeyStatus === "checking" && <p className="form-message" role="status">جارٍ التحقق من مفاتيح المرور المسجّلة…</p>}
               {passkeyStatus === "registered" && <><p className="form-message" role="status">مفتاح المرور مسجّل لهذا الحساب. لاختبار البصمة، سجّل الخروج أولاً ثم اختر «الدخول بالبصمة أو مفتاح المرور».</p><button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={async()=>{setPasskeyBusy(true);setPasskeyMessage("");try{const {error}=await db!.auth.signOut();if(error)throw error;setUser(null);setPasskeyStatus("none");setAuthMode("login");setPasskeyMessage("تم تسجيل الخروج. اختر الآن «الدخول بالبصمة أو مفتاح المرور» لإعادة الدخول.");}catch{setPasskeyMessage("تعذر تسجيل الخروج بأمان. حدّث الصفحة وحاول مجدداً.");}finally{setPasskeyBusy(false);}}}>{passkeyBusy?"جارٍ التنفيذ…":"تسجيل الخروج ثم اختبار الدخول بالبصمة"}</button></>}
-              {passkeyStatus === "none" && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void registerPasskey()}>{passkeyBusy?"جارٍ التسجيل…":"تفعيل الدخول بالبصمة على هذا الجهاز"}</button>}
-              {passkeyStatus === "error" && <div><p className="form-message" role="status">تعذر التحقق من المفاتيح المسجّلة. لم نحذف أو نغيّر أي مفتاح.</p><button type="button" className="button button-outline" onClick={()=>void refreshPasskeyStatus()}>إعادة التحقق</button></div>}
+              {isPasskeyOriginConfigured() && passkeyStatus === "none" && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void registerPasskey()}>{passkeyBusy?"جارٍ التسجيل…":"تفعيل الدخول بالبصمة على هذا الجهاز"}</button>}
+              {isPasskeyOriginConfigured() && passkeyStatus === "error" && <div><p className="form-message" role="status">تعذر التحقق من المفاتيح المسجّلة. لم نحذف أو نغيّر أي مفتاح.</p><button type="button" className="button button-outline" onClick={()=>void refreshPasskeyStatus()}>إعادة التحقق</button></div>}
               {authMode === "login" && passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
               <a className="button button-primary" href="?page=services">الدخول إلى الموقع</a>
             </div> : <>
