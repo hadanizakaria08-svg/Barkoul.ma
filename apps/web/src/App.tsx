@@ -420,7 +420,7 @@ export default function App() {
       if (isAuthRateLimitError(error)) {
         const until = startAuthCooldown(email);
         setAuthCooldownUntil(until);
-        setAuthMessage("وصلت خدمة الحسابات إلى حد المحاولات المؤقت. أوقفنا إعادة المحاولة لمدة دقيقة لتجنب تمديد المهلة.");
+        setAuthMessage("وصلت خدمة الحسابات إلى حد المحاولات المؤقت. أوقفنا إعادة المحاولة لمدة 15 دقيقة؛ وقد يستمر تقييد مزود البريد مدة أطول.");
       } else {
         setAuthMessage(authErrorMessage(error));
       }
@@ -728,7 +728,7 @@ export default function App() {
         </section>
         <a className="approved-guest-entry" href="?page=services">تصفح خدمات الموقع كزائر <span>←</span></a>
       </main>
-      <footer className="approved-entry-footer"><span>♧ دعم فني ومساعدة</span><span>✓ أمان وموثوقية</span><span>♧ سهولة في الاستخدام</span><span>▣ نقل سريع ومضمون</span><strong>Barkoul.ma — نقل آمن، تجارتك في أمان</strong><small className="approved-map-attribution">مصدر خريطة المغرب: <a href="https://commons.wikimedia.org/wiki/File:Morocco_full_map.svg" target="_blank" rel="noreferrer">Vegeta228</a>  · <a href="https://commons.wikimedia.org/wiki/File:Moscow,_Hyundai_PorterII,_July_2025_02.jpg" target="_blank" rel="noreferrer">Hyundai Porter II (2025)</a> · <a href="https://commons.wikimedia.org/wiki/File:2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White,_front_left,_2026-05-09.jpg" target="_blank" rel="noreferrer">Isuzu NPR-HD 2024 — Wikimedia Commons</a>   · <a href="https://commons.wikimedia.org/wiki/File:Irizar_i6.jpg" target="_blank" rel="noreferrer">Irizar i6 con chasis Volvo — Jaime Collado Roldán (CC BY-SA 3.0)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></small></footer>
+      <footer className="approved-entry-footer"><span>♧ دعم فني ومساعدة</span><span>✓ أمان وموثوقية</span><span>♧ سهولة في الاستخدام</span><span>▣ نقل سريع ومضمون</span><strong>Barkoul.ma — نقل آمن، تجارتك في أمان</strong><details className="approved-map-attribution"><summary>مصادر الصور وحقوق الاستخدام</summary><span>مصدر خريطة المغرب: <a href="https://commons.wikimedia.org/wiki/File:Morocco_full_map.svg" target="_blank" rel="noreferrer">Vegeta228</a> · <a href="https://commons.wikimedia.org/wiki/File:Moscow,_Hyundai_PorterII,_July_2025_02.jpg" target="_blank" rel="noreferrer">Hyundai Porter II (2025)</a> · <a href="https://commons.wikimedia.org/wiki/File:2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White,_front_left,_2026-05-09.jpg" target="_blank" rel="noreferrer">Isuzu NPR-HD 2024 — Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Irizar_i6.jpg" target="_blank" rel="noreferrer">Irizar i6 con chasis Volvo — Jaime Collado Roldán (CC BY-SA 3.0)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></span></details></footer>
     </div>;
   }
 
