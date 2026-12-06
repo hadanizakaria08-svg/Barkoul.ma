@@ -6,7 +6,7 @@ const app = fs.readFileSync("apps/web/src/App.tsx", "utf8");
 const admin = fs.readFileSync("apps/web/src/AdminRoom.tsx", "utf8");
 
 assert.match(shell, /<div id="root"><\/div>/, "React mount point must exist");
-assert.match(shell, /type="module" src="\.\/assets\/app\.js"/, "Built application entry must be loaded");
+assert.match(shell, /type="module" src="\.\/assets\/app\.js(?:\?[^"]*)?"/, "Built application entry must be loaded");
 assert.match(shell, /\.\/assets\/app\.css/, "Built application styles must be loaded");
 assert.match(app, /approved-entry-hero/, "Approved truck, bus and Morocco-map welcome screen must be present");
 assert.match(app, /approved-login-card/, "Welcome screen login and password recovery must be present");
