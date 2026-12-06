@@ -193,7 +193,7 @@ export default function App() {
   const [fullName, setFullName] = useState("");
   const [password, setPassword] = useState("");
   const [authMode, setAuthMode] = useState<"login"|"signup">("login");
-  const [selectedAccountType, setSelectedAccountType] = useState<"driver"|"owner"|"customer"|null>(null);
+  const [selectedAccountType, setSelectedAccountType] = useState<"driver"|"customer"|null>(null);
   const [authMessage, setAuthMessage] = useState("");
   const [authCooldownUntil, setAuthCooldownUntil] = useState(0);
   const [authCountdown, setAuthCountdown] = useState(0);
@@ -708,7 +708,7 @@ export default function App() {
                 <div className="account-type-options">
                   <button type="button" className={selectedAccountType==="driver"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="driver"} onClick={()=>setSelectedAccountType("driver")}><span aria-hidden="true">🚚</span><strong>أنا سائق</strong><small>أستقبل طلبات نقل الشحنات</small></button>
                   <button type="button" className={selectedAccountType==="customer"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="customer"} onClick={()=>setSelectedAccountType("customer")}><span aria-hidden="true">👤</span><strong>أنا زبون</strong><small>أطلب خدمة النقل وأتابع طلبي</small></button>
-                  <button type="button" className={selectedAccountType==="owner"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="owner"} onClick={()=>setSelectedAccountType("owner")}><span aria-hidden="true">📦</span><strong>أنا صاحب شحنة</strong><small>أنشر شحنتي وأتابع عروض السائقين</small></button>
+                  
                 </div>
                 {!selectedAccountType && <p className="account-type-hint">اختر نوع الحساب للمتابعة.</p>}
               </div>}
