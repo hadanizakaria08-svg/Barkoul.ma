@@ -387,8 +387,9 @@ export default function App() {
         try {
           breached = await isPasswordBreached(password);
         } catch {
-          setAuthMessage("تعذر التحقق من كلمة المرور حالياً. تحقق من اتصال الإنترنت وحاول مجدداً؛ لم نرسل كلمة المرور إلى الخدمة.");
-          return;
+          // The optional breach-check service may be unreachable; keep signup available
+          // while still enforcing Barkoul's local strong-password policy above.
+          setAuthMessage("تعذر فحص التسريبات حالياً؛ سنكمل التسجيل مع تطبيق شروط كلمة المرور القوية.");
         }
         if (breached) {
           setAuthMessage("هذه كلمة المرور ظهرت في تسريبات معروفة. اختر كلمة مرور مختلفة تماماً.");
