@@ -384,7 +384,7 @@ export default function App() {
           return;
         }
         // Do not make account creation depend on an external password-check service.
-        // Enforce the local strong-password policy above; Supabase remains responsible
+        // Require only eight characters; Supabase remains responsible
         // for accepting or rejecting the credentials.
       }
       const result = authMode === "login"
