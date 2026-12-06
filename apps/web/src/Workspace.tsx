@@ -7,11 +7,12 @@ type Row = Record<string, any>;
 interface WorkspaceProps { userId: string; role: ProfileRole; openCargos: Cargo[]; }
 const tripLabels: Record<string,string> = { agreed:"تم الاتفاق", loading:"جاري التحميل", in_transit:"في الطريق", delivered:"تم التسليم", cancelled:"ملغاة" };
 
-function OfferCard({cargo,userId,onSent}:{cargo:Cargo;userId:string;onSent:()=>void}) {
+function OfferCard({cargo,userId,onSent,canOffer}:{cargo:Cargo;userId:string;onSent:()=>void;canOffer:boolean}) {
   const [price,setPrice]=useState(""); const [note,setNote]=useState("");
   const [busy,setBusy]=useState(false); const [message,setMessage]=useState("");
   async function submit(e:FormEvent){
     e.preventDefault(); const db=getSupabase(); const amount=Number(price);
+    if(!canOffer){setMessage("لا يمكنك إرسال عروض قبل اعتماد وثائق التحقق الخمس من الإدارة.");return;}
     if(!db||!Number.isFinite(amount)||amount<=0){setMessage("أدخل عرضاً مالياً صحيحاً.");return;}
     setBusy(true);setMessage("");
     try { const {error}=await db.from("negotiations").insert({cargo_id:cargo.id,proposer_id:userId,proposed_price_mad:amount,message:note.trim()||null,status:"pending"});
@@ -21,7 +22,7 @@ function OfferCard({cargo,userId,onSent}:{cargo:Cargo;userId:string;onSent:()=>v
   return <form className="form-card" onSubmit={submit}><h3>{cargo.title}</h3><p>{cargo.origin_city} ← {cargo.destination_city}</p>
     <label>عرضك بالدرهم<input type="number" min="0.01" step="0.01" required value={price} onChange={e=>setPrice(e.target.value)}/></label>
     <label>رسالة لصاحب الشحنة<textarea maxLength={500} value={note} onChange={e=>setNote(e.target.value)}/></label>
-    <button className="button button-primary" disabled={busy}>{busy?"جارٍ الإرسال…":"إرسال عرض"}</button>
+    <button className="button button-primary" disabled={busy||!canOffer}>{busy?"جارٍ الإرسال…":canOffer?"إرسال عرض":"أكمل التحقق أولاً"}</button>
     {message&&<p className="form-message" role="status">{message}</p>}</form>;
 }
 
@@ -32,7 +33,10 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
   const [profile,setProfile]=useState({full_name:"",phone:""});
   const [contacts,setContacts]=useState<Record<number,{full_name:string|null;phone:string|null;role:string|null}>>({});
   const [busy,setBusy]=useState(false); const [message,setMessage]=useState("");
+  const requiredDriverDocs=["رخصة السياقة","البطاقة الوطنية CIN","البطاقة الرمادية للمركبة","التأمين","الفحص التقني"];
   const [docType,setDocType]=useState("رخصة السياقة"); const [file,setFile]=useState<File|null>(null);
+  const verifiedDriverDocs=requiredDriverDocs.every(type=>documents.some(doc=>doc.document_type===type&&doc.review_status==="verified"));
+  const pendingOrVerifiedDoc=(type:string)=>documents.some(doc=>doc.document_type===type&&(doc.review_status==="pending"||doc.review_status==="verified"));
   const db=getSupabase();
   const loadVersion = useRef(0);
 
@@ -118,6 +122,8 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
 
   async function sendDocument(){
     if(!db||!file)return;
+    if(!requiredDriverDocs.includes(docType)){setMessage("اختر وثيقة من قائمة التحقق المطلوبة.");return;}
+    if(pendingOrVerifiedDoc(docType)){setMessage("هذه الوثيقة قيد المراجعة أو تم التحقق منها بالفعل.");return;}
     const allowedTypes = new Set(["application/pdf","image/jpeg","image/png","image/webp"]);
     if (!allowedTypes.has(file.type) || file.size <= 0 || file.size > 10 * 1024 * 1024) {
       setMessage("الملف غير مقبول. استخدم PDF أو JPG أو PNG أو WEBP بحجم لا يتجاوز 10 ميغابايت.");
@@ -155,7 +161,7 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
   }
 
   return <section className="section" id="workspace">
-    <div className="section-heading"><div><p className="eyebrow">حسابك</p><h2>مساحة العمل</h2></div><button className="button button-outline" onClick={()=>void load()} disabled={busy}>تحديث البيانات</button></div>
+    <div className="section-heading"><div><p className="eyebrow">{role==="driver"?"بوابة السائق":"بوابة الزبون"}</p><h2>{role==="driver"?"مساحة السائق الخاصة":"مساحة الزبون الخاصة"}</h2><p className="muted">{role==="driver"?"هنا تجد الشحنات المناسبة، عروضك، وثائق التحقق ورحلاتك كسائق فقط.":"هنا تدير شحناتك، تستقبل عروض السائقين، وتتبع رحلاتك كزبون فقط."}</p></div><button className="button button-outline" onClick={()=>void load()} disabled={busy}>تحديث البيانات</button></div>
     {role==="owner"&&<div className="workspace-block"><h3>شحناتي وعروض السائقين</h3>
       {cargos.length===0?<p className="empty">لم تنشر شحنات بعد.</p>:cargos.map(c=><article className="cargo-card" key={c.id}>
         <h3>{c.title}</h3><p>{c.origin_city} ← {c.destination_city} · الحالة: {c.status}</p>
@@ -167,20 +173,20 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
       </article>)}
     </div>}
     {role==="driver"&&<div className="workspace-block"><h3>الشحنات المتاحة لتقديم العروض</h3>
-      {!documents.some(d=>d.review_status==="verified")?<p className="notice notice-warn">لن تتمكن من تقديم العروض قبل رفع وثيقة السائق واعتمادها من الإدارة.</p>:openCargos.length===0?<p className="empty">لا توجد شحنات مفتوحة حالياً.</p>:openCargos.map(c=><OfferCard key={c.id} cargo={c} userId={userId} onSent={()=>void load()}/>)}
+      {!verifiedDriverDocs?<p className="notice notice-warn">يجب اعتماد الوثائق الخمس جميعها قبل تقديم عروض الشحنات. المعتمد حالياً: {documents.filter(d=>requiredDriverDocs.includes(d.document_type)&&d.review_status==="verified").length} من 5.</p>:openCargos.length===0?<p className="empty">لا توجد شحنات مفتوحة حالياً.</p>:openCargos.map(c=><OfferCard key={c.id} cargo={c} userId={userId} canOffer={verifiedDriverDocs} onSent={()=>void load()}/>)}
       <h3>عروضي</h3>{offers.length===0?<p className="empty">لم ترسل عروضاً بعد.</p>:offers.map(o=><article className="cargo-card" key={o.id}><strong>{Number(o.proposed_price_mad).toLocaleString("ar-MA")} درهم</strong><p>الشحنة #{o.cargo_id} · {o.status}</p><p className="muted">{o.message}</p></article>)}
-      <h3>وثائق التحقق</h3><form className="form-card" onSubmit={e=>{e.preventDefault();void sendDocument();}}>
-        <label>نوع الوثيقة<select value={docType} onChange={e=>setDocType(e.target.value)}><option>رخصة السياقة</option><option>البطاقة الوطنية</option><option>وثيقة المركبة</option><option>وثيقة أخرى</option></select></label>
-        <label>اختر PDF أو صورة<input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
-        <button className="button button-primary" disabled={busy||!file}>رفع الوثيقة الخاصة</button></form>
-      {documents.map(d=><p className="form-message" key={d.id}>{d.document_type} — {d.review_status==="pending"?"قيد المراجعة":d.review_status==="verified"?"تم التحقق":"مرفوضة"}</p>)}
+      <h3>التحقق من هوية السائق والمركبة</h3><p className="muted">يجب رفع الوثائق الخمس التالية. لن تتمكن من إرسال عروض الشحنات حتى تراجع الإدارة الوثائق وتوافق عليها.</p><div className="driver-document-checklist">{requiredDriverDocs.map(type=>{const doc=documents.filter(d=>d.document_type===type).sort((a,b)=>String(b.uploaded_at??"").localeCompare(String(a.uploaded_at??"")))[0];const status=doc?.review_status==="verified"?"تم التحقق":doc?.review_status==="pending"?"قيد المراجعة":doc?"مرفوضة — أعد الرفع":"لم ترفع بعد";return <p className="form-message" key={type}><strong>{type}</strong> — {status}</p>;})}</div><form className="form-card" onSubmit={e=>{e.preventDefault();void sendDocument();}}>
+        <label>اختر الوثيقة<select value={docType} onChange={e=>{setDocType(e.target.value);setFile(null);}}>{requiredDriverDocs.map(type=><option key={type} value={type} disabled={pendingOrVerifiedDoc(type)}>{type}{pendingOrVerifiedDoc(type)?" — تم الإرسال":""}</option>)}</select></label>
+        <label>ارفع صورة واضحة أو PDF<input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" onChange={e=>setFile(e.target.files?.[0]??null)}/></label>
+        <button className="button button-primary" disabled={busy||!file||pendingOrVerifiedDoc(docType)}>إرسال الوثيقة للمراجعة</button></form>
+      <p className="form-message" role="status">{verifiedDriverDocs?"اكتمل التحقق من جميع الوثائق.":"حالة التحقق: "+documents.filter(d=>requiredDriverDocs.includes(d.document_type)&&d.review_status==="verified").length+" من 5 وثائق معتمدة."}</p>
     </div>}
-    <div className="workspace-block"><h3>بيانات الاتصال</h3><p className="muted">أضف اسمك ورقمك ليتمكن الطرف الآخر من التواصل معك بعد قبول العرض وإنشاء الرحلة.</p>
+    <div className="workspace-block"><h3>{role==="driver"?"ملفي كسائق":"ملفي كزبون"}</h3><p className="muted">أضف اسمك ورقمك ليتمكن الطرف الآخر من التواصل معك بعد قبول العرض وإنشاء الرحلة.</p>
       <form className="form-card" onSubmit={saveProfile}><label>الاسم الكامل<input maxLength={100} required value={profile.full_name} onChange={e=>setProfile({...profile,full_name:e.target.value})}/></label>
         <label>رقم الهاتف<input type="tel" inputMode="tel" maxLength={24} placeholder="+212..." value={profile.phone} onChange={e=>setProfile({...profile,phone:e.target.value})}/></label>
         <button className="button button-primary" disabled={busy}>حفظ بياناتي</button></form>
     </div>
-    <div className="workspace-block"><h3>العمولات المستحقة</h3>
+    <div className="workspace-block"><h3>{role==="driver"?"عمولات السائق":"عمولات الزبون"}</h3>
       {charges.length===0?<p className="empty">لا توجد عمولات مسجلة بعد. تُسجل العمولة بعد تأكيد تسليم الرحلة.</p>:charges.map(ch=><article className="cargo-card" key={ch.id}>
         <strong>{Number(ch.amount_mad).toLocaleString("ar-MA")} درهم</strong><p>الرحلة #{ch.trip_id} · {ch.payer_role==="owner"?"عمولة صاحب البضاعة":"عمولة السائق"}</p>
         <p className="muted">{ch.status==="paid"?"تم التحصيل":ch.status==="waived"?"معفاة":"مستحقة"}</p></article>)}
