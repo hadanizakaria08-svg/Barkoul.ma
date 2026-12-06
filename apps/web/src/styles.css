@@ -771,6 +771,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .approved-map-art .morocco-mark{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:brightness(0) saturate(100%) invert(18%) sepia(94%) saturate(6041%) hue-rotate(352deg) brightness(93%) contrast(112%) drop-shadow(0 5px 7px #6f101044)}
 .approved-entry-map>span{max-width:180px;padding:7px 10px;border:1px solid #ffffffd9;border-radius:12px;background:#ffffffed;box-shadow:0 7px 22px #063c7b20;color:#0c4683;font-size:12px;font-weight:900;text-align:center}
 .approved-map-attribution{display:block;flex-basis:100%;width:100%;margin-top:8px;color:#607286;font-size:10px;line-height:1.6;text-align:center}
+.approved-map-attribution summary{cursor:pointer;color:#607286;font-size:10px;font-weight:800;list-style:none}
+.approved-map-attribution summary::-webkit-details-marker{display:none}
+.approved-map-attribution summary:after{content:" ＋";color:#27628f}
+.approved-map-attribution[open] summary:after{content:" −"}
+.approved-map-attribution span{display:block;margin-top:6px}
 .approved-map-attribution a{color:#27628f;text-decoration:underline}
 @media(max-width:900px){
  .approved-entry-map{position:relative!important;inset:auto!important;align-self:flex-end;flex:0 0 auto;margin:12px 12px 0!important}
