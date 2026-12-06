@@ -3,7 +3,7 @@ import { canPublishCargo, filterCargos, matchesGoodsCategory, normalizeCargoDraf
 import { getCurrentProfileRole, getSupabase, listOpenCargos, publishCargo } from "@barkoul/data";
 import AdminRoom from "./AdminRoom";
 import Workspace from "./Workspace";
-import { isPasswordBreached, meetsBarkoulPasswordPolicy } from "./security/pwned-password";
+import { meetsBarkoulPasswordPolicy } from "./security/pwned-password";
 import { authErrorMessage, clearAuthCooldown, getAuthCooldownRemaining, isAuthRateLimitError, startAuthCooldown } from "./security/auth-guard";
 
 const initialDraft: CargoDraft = {
@@ -380,21 +380,12 @@ export default function App() {
     try {
       if (authMode === "signup") {
         if (!meetsBarkoulPasswordPolicy(password)) {
-          setAuthMessage("كلمة المرور يجب أن تكون 12 حرفاً على الأقل وتحتوي على حرف صغير وكبير ورقم ورمز.");
+          setAuthMessage("كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.");
           return;
         }
-        let breached = false;
-        try {
-          breached = await isPasswordBreached(password);
-        } catch {
-          // The optional breach-check service may be unreachable; keep signup available
-          // while still enforcing Barkoul's local strong-password policy above.
-          setAuthMessage("تعذر فحص التسريبات حالياً؛ سنكمل التسجيل مع تطبيق شروط كلمة المرور القوية.");
-        }
-        if (breached) {
-          setAuthMessage("هذه كلمة المرور ظهرت في تسريبات معروفة. اختر كلمة مرور مختلفة تماماً.");
-          return;
-        }
+        // Do not make account creation depend on an external password-check service.
+        // Require only eight characters; Supabase remains responsible
+        // for accepting or rejecting the credentials.
       }
       const result = authMode === "login"
         ? await db.auth.signInWithPassword({ email: email.trim(), password })
@@ -505,7 +496,7 @@ export default function App() {
       return;
     }
     if (!meetsBarkoulPasswordPolicy(password)) {
-      setAuthMessage("كلمة المرور الجديدة يجب أن تكون 12 حرفاً على الأقل وتحتوي على حرف صغير وكبير ورقم ورمز.");
+      setAuthMessage("كلمة المرور الجديدة يجب أن تتكون من 8 أحرف على الأقل.");
       return;
     }
     if (password !== confirmPassword) {
@@ -621,7 +612,7 @@ export default function App() {
             <form className="form-card" onSubmit={recoveryMode ? (e)=>{e.preventDefault();void completePasswordReset();} : resetMode ? (e)=>{e.preventDefault();void sendPasswordReset();} : submitAuth}>
               {!resetMode && authMode === "signup" && <label>الاسم الكامل<input required maxLength={100} value={fullName} onChange={e=>setFullName(e.target.value)} autoComplete="name"/></label>}
               {!recoveryMode && <label>البريد الإلكتروني<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label>}
-              {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={12} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={12} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={authMode === "signup" ? 12 : 6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"}/></label>}
+              {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={authMode === "signup" ? 8 : 6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"}/></label>}
               <button className="button button-primary" disabled={busy || !db || getAuthCooldownRemaining(email) > 0}>{busy?"جارٍ التنفيذ…":getAuthCooldownRemaining(email) > 0?"انتظر انتهاء المهلة":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"تسجيل الدخول":"إنشاء حساب"}</button>
               {!recoveryMode && !resetMode && authMode === "login" && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
               {!resetMode && !recoveryMode && passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
@@ -714,7 +705,7 @@ export default function App() {
               <form className="approved-login-form" onSubmit={recoveryMode ? (e)=>{e.preventDefault();void completePasswordReset();} : resetMode ? (e)=>{e.preventDefault();void sendPasswordReset();} : submitAuth}>
                 {!resetMode && authMode === "signup" && <label>الاسم الكامل<input required maxLength={100} value={fullName} onChange={e=>setFullName(e.target.value)} autoComplete="name"/></label>}
                 {!recoveryMode && <label>البريد الإلكتروني<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" placeholder="البريد الإلكتروني"/></label>}
-                {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={12} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" placeholder="كلمة المرور الجديدة"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={12} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" placeholder="أعد كتابة كلمة المرور"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"} placeholder="كلمة المرور"/></label>}
+                {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" placeholder="كلمة المرور الجديدة"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" placeholder="أعد كتابة كلمة المرور"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={authMode==="signup"?8:6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"} placeholder="كلمة المرور"/></label>}
                 <button className="button button-primary approved-login-submit" disabled={busy || !db || (resetMode && getAuthCooldownRemaining(email) > 0)}>{busy?"جارٍ التنفيذ…":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode && getAuthCooldownRemaining(email) > 0?"الإرسال متوقف مؤقتاً":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"دخول":"إنشاء حساب"}</button>
                 {!recoveryMode && !resetMode && authMode === "login" && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
                 {passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}

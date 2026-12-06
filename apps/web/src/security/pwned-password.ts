@@ -34,9 +34,6 @@ export async function isPasswordBreached(password: string): Promise<boolean> {
 }
 
 export function meetsBarkoulPasswordPolicy(password: string): boolean {
-  return password.length >= 12
-    && /[a-z]/.test(password)
-    && /[A-Z]/.test(password)
-    && /\d/.test(password)
-    && /[^A-Za-z0-9]/.test(password);
+  // Keep signup simple: minimum length only; no forced character classes.
+  return password.length >= 8;
 }
