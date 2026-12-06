@@ -1237,7 +1237,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 /* Account role selection shown before login or signup. */
 .account-type-picker{display:grid;gap:12px;margin:0 0 18px;padding:14px;border:1px solid #d6e7f5;border-radius:15px;background:#f5faff;text-align:right}
 .account-type-picker h2{margin:0;color:#0b4d91;font-size:16px;font-weight:950}
-.account-type-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.account-type-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .account-type-option{display:grid;justify-items:center;align-content:start;gap:7px;min-width:0;min-height:118px;padding:12px 7px;border:1.5px solid #cbdff0;border-radius:13px;background:#fff;color:#17466f;text-align:center}
 .account-type-option>span{font-size:28px;line-height:1.2}
 .account-type-option strong{font-size:14px;font-weight:950}
