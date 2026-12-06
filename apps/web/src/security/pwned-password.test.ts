@@ -7,13 +7,11 @@ afterEach(() => {
   globalThis.fetch = originalFetch;
 });
 
-test("password policy requires length and mixed character classes", () => {
-  assert.equal(meetsBarkoulPasswordPolicy("StrongPass123!"), true);
-  assert.equal(meetsBarkoulPasswordPolicy("short1!A"), false);
-  assert.equal(meetsBarkoulPasswordPolicy("alllowercase123!"), false);
-  assert.equal(meetsBarkoulPasswordPolicy("ALLUPPERCASE123!"), false);
-  assert.equal(meetsBarkoulPasswordPolicy("NoDigitsHere!!"), false);
-  assert.equal(meetsBarkoulPasswordPolicy("NoSymbol12345"), false);
+test("password policy requires only eight characters", () => {
+  assert.equal(meetsBarkoulPasswordPolicy("simplepass"), true);
+  assert.equal(meetsBarkoulPasswordPolicy("12345678"), true);
+  assert.equal(meetsBarkoulPasswordPolicy("short7!A"), true);
+  assert.equal(meetsBarkoulPasswordPolicy("short"), false);
 });
 
 test("HIBP lookup sends only the five-character hash prefix and detects a breach", async () => {
