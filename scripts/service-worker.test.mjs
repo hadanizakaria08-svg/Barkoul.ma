@@ -116,6 +116,23 @@ describe("Barkoul service worker cache behavior", () => {
     }
   });
 
+  it("purges stale cached manifest and icon when a later install sees private responses", async () => {
+    const scope = "https://barkoul.test/app/";
+    const urls = [scope + "manifest.webmanifest", scope + "icon.svg"];
+    for (const headers of [
+      { "Content-Type": "application/manifest+json", "Cache-Control": "private, no-store" },
+      { "Content-Type": "image/svg+xml", "Set-Cookie": "session=secret" },
+      { "Content-Type": "image/svg+xml", "Vary": "Cookie" }
+    ]) {
+      const worker = bootWorker({
+        fetchImpl: async () => basicResponse("private asset", headers),
+        initialEntries: Object.fromEntries(urls.map(url => [url, "previous public asset"]))
+      });
+      await dispatchInstall(worker);
+      for (const url of urls) assert.equal(await worker.caches.match(url), undefined);
+    }
+  });
+
   it("pre-caches manifest and icon only when each response is public and correctly typed", async () => {
     const scope = "https://barkoul.test/app/";
     const urls = [
