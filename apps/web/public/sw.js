@@ -49,6 +49,9 @@ self.addEventListener("install", (event) => {
             const response = await fetch(assetUrl);
             if (isCacheablePublicResponse(response, new URL(assetUrl))) {
               await cache.put(assetUrl, response.clone());
+            } else {
+              // Remove a previously public copy if this asset is now personalized.
+              await cache.delete(assetUrl);
             }
           } catch {
             // A single unavailable asset must not prevent installation.
