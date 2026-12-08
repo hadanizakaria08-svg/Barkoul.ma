@@ -190,7 +190,7 @@ function MoroccoMark() {
 
 export default function App() {
   // Always share the public entry page, not a temporary preview or an internal route.
-  const shareUrl = `${window.location.origin}${window.location.pathname}`;
+  const shareUrl = `${window.location.origin}${window.location.pathname}#entry-account`;
   const shareText = "اكتشف منصة Barkoul.ma لربط أصحاب البضائع بسائقي الشاحنات";
   const shareBarkoulToPlatform = async (platformUrl: string) => {
     const shareData = { title: "Barkoul.ma", text: shareText, url: shareUrl };
