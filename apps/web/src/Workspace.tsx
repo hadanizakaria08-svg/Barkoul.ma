@@ -47,7 +47,7 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
     const [cargoRes,offerRes,tripRes,docRes,profileRes,chargeRes]=await Promise.all([
       role==="owner" ? db.from("cargos").select("id,title,origin_city,destination_city,status,loading_date,offered_price_mad,truck_type,goods_type,weight_text").eq("owner_id",userId).order("created_at",{ascending:false}) : Promise.resolve({data:[],error:null}),
       role==="driver" ? db.from("negotiations").select("id,cargo_id,proposed_price_mad,message,status,created_at").eq("proposer_id",userId).order("created_at",{ascending:false}) : Promise.resolve({data:[],error:null}),
-      db.from("trips").select("id,cargo_id,owner_id,driver_id,agreed_price_mad,status,last_latitude,last_longitude,location_updated_at,created_at").or("owner_id.eq."+userId+",driver_id.eq."+userId).order("created_at",{ascending:false}),
+      db.from("trips").select("id,cargo_id,owner_id,driver_id,agreed_price_mad,status,last_latitude,last_longitude,location_updated_at,created_at,cargo:cargos(truck_type)").or("owner_id.eq."+userId+",driver_id.eq."+userId).order("created_at",{ascending:false}),
       role==="driver" ? db.from("driver_documents").select("id,document_type,storage_path,review_status,uploaded_at").eq("driver_id",userId).order("uploaded_at",{ascending:false}) : Promise.resolve({data:[],error:null}),
       db.from("profiles").select("full_name,phone").eq("id",userId).maybeSingle(),
       db.from("commission_charges").select("id,trip_id,payer_role,amount_mad,status,payment_method,created_at").eq("payer_id",userId).order("created_at",{ascending:false})
@@ -195,6 +195,7 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
     </div>
     <div className="workspace-block"><h3>رحلاتي</h3>
       {trips.length===0?<p className="empty">لا توجد رحلات مرتبطة بحسابك حالياً.</p>:trips.map(t=><article className="cargo-card" key={t.id}>
+        <img className="cargo-vehicle-image" src={vehiclePhotoFor(t.cargo?.truck_type)} alt={t.cargo?.truck_type || "مركبة الرحلة"} loading="lazy" decoding="async"/>
         <h3>الرحلة #{t.id}</h3><p>{tripLabels[t.status]??t.status} · {Number(t.agreed_price_mad).toLocaleString("ar-MA")} درهم</p>
         {t.last_latitude!=null&&<p className="muted">آخر موقع: {t.last_latitude.toFixed(5)}, {t.last_longitude.toFixed(5)}</p>}
         <div className="hero-actions"><button className="button button-light" disabled={busy} onClick={()=>void revealContact(t.id)}>بيانات الطرف الآخر</button>
