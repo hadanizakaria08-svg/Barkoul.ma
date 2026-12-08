@@ -1,7 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import sharp from "sharp";
+import { pathToFileURL } from "node:url";
+
+const sharpEntry = path.join(root, ".sharp-tool", "node_modules", "sharp", "lib", "index.js");
+const { default: sharp } = await import(pathToFileURL(sharpEntry).href);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputDir = path.join(root, "apps", "web", "public", "vehicles");
