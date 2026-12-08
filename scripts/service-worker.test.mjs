@@ -36,14 +36,15 @@ function bootWorker({ fetchImpl, initialEntries = {}, failCacheWrite = false }) 
       return entries.delete(typeof request === "string" ? request : request.url);
     }
   };
+  const deletedCaches = [];
   const caches = {
     async open() { return cache; },
     async match(key) {
       const url = typeof key === "string" ? key : key.url;
       return entries.get(url)?.clone();
     },
-    async keys() { return ["barkoul-static-v2"]; },
-    async delete() { return true; }
+    async keys() { return ["barkoul-static-v2", "barkoul-static-v3", "barkoul-static-v4", "unrelated-cache"]; },
+    async delete(key) { deletedCaches.push(key); return true; }
   };
   const listeners = new Map();
   const self = {
@@ -54,12 +55,18 @@ function bootWorker({ fetchImpl, initialEntries = {}, failCacheWrite = false }) 
     skipWaiting: async () => {}
   };
   runInNewContext(source, { self, caches, fetch: fetchImpl, URL, Response, console });
-  return { listeners, entries, caches };
+  return { listeners, entries, caches, deletedCaches };
 }
 
 async function dispatchInstall(worker) {
   let task;
   worker.listeners.get("install")({ waitUntil(value) { task = value; } });
+  await task;
+}
+
+async function dispatchActivate(worker) {
+  let task;
+  worker.listeners.get("activate")({ waitUntil(value) { task = value; } });
   await task;
 }
 
@@ -70,6 +77,13 @@ async function dispatchFetch(worker, request) {
 }
 
 describe("Barkoul service worker cache behavior", () => {
+  it("bumps the cache namespace and removes all previous Barkoul cache versions on activation", async () => {
+    assert.match(source, /const CACHE_NAME = "barkoul-static-v4"/);
+    const worker = bootWorker({ fetchImpl: async () => basicResponse("unused") });
+    await dispatchActivate(worker);
+    assert.deepEqual(worker.deletedCaches.sort(), ["barkoul-static-v2", "barkoul-static-v3"]);
+  });
+
   it("pre-caches the app shell only when it is a public, non-personalized HTML response", async () => {
     const shell = "https://barkoul.test/app/";
     const publicHtml = basicResponse("<main>public shell</main>", {
