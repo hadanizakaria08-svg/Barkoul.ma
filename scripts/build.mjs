@@ -1,11 +1,40 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import esbuild from "esbuild";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const web = path.join(root, "apps", "web");
 const dist = path.join(web, "dist");
+
+const execFileAsync = promisify(execFile);
+
+async function ensureVehicleImageAssets() {
+  const outputDir = path.join(web, "public", "vehicles");
+  const required = ["large-truck", "small-truck", "coach-bus"].flatMap(name =>
+    [480, 960, 1440].map(width => path.join(outputDir, `${name}-${width}.webp`))
+  );
+  try {
+    await Promise.all(required.map(file => fs.access(file)));
+    return;
+  } catch {
+    // The static Pages builder may start without generated image assets.
+  }
+
+  try {
+    await import("sharp");
+  } catch {
+    console.log("Installing pinned build-only Sharp image processor...");
+    await execFileAsync("npm", ["install", "--no-save", "--no-package-lock", "sharp@0.34.5"], {
+      cwd: root,
+      maxBuffer: 10 * 1024 * 1024
+    });
+  }
+
+  await import("./optimize-vehicle-images.mjs");
+}
 
 export function getSourceMapMode(watch) {
   return watch ? "inline" : false;
@@ -35,6 +64,7 @@ async function readRootEnv() {
 
 export async function buildApp({ watch = false } = {}) {
   const env = await readRootEnv();
+  await ensureVehicleImageAssets();
   if (!watch) await fs.rm(dist, { recursive: true, force: true });
   await fs.mkdir(path.join(dist, "assets"), { recursive: true });
   await fs.cp(path.join(web, "public"), dist, { recursive: true, force: true });
