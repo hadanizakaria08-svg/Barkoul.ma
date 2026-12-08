@@ -23,11 +23,13 @@ async function ensureVehicleImageAssets() {
     // The static Pages builder may start without generated image assets.
   }
 
+  const sharpEntry = path.join(root, ".sharp-tool", "node_modules", "sharp", "lib", "index.js");
   try {
-    await import("sharp");
+    await fs.access(sharpEntry);
   } catch {
-    console.log("Installing pinned build-only Sharp image processor...");
-    await execFileAsync("npm", ["install", "--no-save", "--no-package-lock", "sharp@0.34.5"], {
+    console.log("Installing isolated, pinned Sharp build tool...");
+    const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
+    await execFileAsync(npmCommand, ["install", "--prefix", ".sharp-tool", "--no-save", "--no-package-lock", "sharp@0.34.5"], {
       cwd: root,
       maxBuffer: 10 * 1024 * 1024
     });
