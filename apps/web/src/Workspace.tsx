@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { getSupabase } from "@barkoul/data";
 import type { Cargo, ProfileRole } from "@barkoul/domain";
+import { vehiclePhotoFor } from "./vehiclePhotos";
 
 type Row = Record<string, any>;
 interface WorkspaceProps { userId: string; role: ProfileRole; openCargos: Cargo[]; }
@@ -19,7 +20,7 @@ function OfferCard({cargo,userId,onSent,canOffer}:{cargo:Cargo;userId:string;onS
       if(error)throw error;setMessage("تم إرسال عرضك لصاحب الشحنة.");setPrice("");setNote("");onSent();
     } catch { setMessage("تعذر إرسال العرض. تحقق من حالة الشحنة أو وجود عرض سابق."); } finally { setBusy(false); }
   }
-  return <form className="form-card" onSubmit={submit}><h3>{cargo.title}</h3><p>{cargo.origin_city} ← {cargo.destination_city}</p>
+  return <form className="form-card" onSubmit={submit}><img className="cargo-vehicle-image" src={vehiclePhotoFor(cargo.truck_type)} alt={cargo.truck_type || "مركبة الشحن"} loading="lazy" decoding="async"/><h3>{cargo.title}</h3><p>{cargo.origin_city} ← {cargo.destination_city}</p>
     <label>عرضك بالدرهم<input type="number" min="0.01" step="0.01" required value={price} onChange={e=>setPrice(e.target.value)}/></label>
     <label>رسالة لصاحب الشحنة<textarea maxLength={500} value={note} onChange={e=>setNote(e.target.value)}/></label>
     <button className="button button-primary" disabled={busy||!canOffer}>{busy?"جارٍ الإرسال…":canOffer?"إرسال عرض":"أكمل التحقق أولاً"}</button>
@@ -44,7 +45,7 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
     const requestVersion = ++loadVersion.current;
     if(!db)return;
     const [cargoRes,offerRes,tripRes,docRes,profileRes,chargeRes]=await Promise.all([
-      role==="owner" ? db.from("cargos").select("id,title,origin_city,destination_city,status,loading_date,offered_price_mad").eq("owner_id",userId).order("created_at",{ascending:false}) : Promise.resolve({data:[],error:null}),
+      role==="owner" ? db.from("cargos").select("id,title,origin_city,destination_city,status,loading_date,offered_price_mad,truck_type,goods_type,weight_text").eq("owner_id",userId).order("created_at",{ascending:false}) : Promise.resolve({data:[],error:null}),
       role==="driver" ? db.from("negotiations").select("id,cargo_id,proposed_price_mad,message,status,created_at").eq("proposer_id",userId).order("created_at",{ascending:false}) : Promise.resolve({data:[],error:null}),
       db.from("trips").select("id,cargo_id,owner_id,driver_id,agreed_price_mad,status,last_latitude,last_longitude,location_updated_at,created_at").or("owner_id.eq."+userId+",driver_id.eq."+userId).order("created_at",{ascending:false}),
       role==="driver" ? db.from("driver_documents").select("id,document_type,storage_path,review_status,uploaded_at").eq("driver_id",userId).order("uploaded_at",{ascending:false}) : Promise.resolve({data:[],error:null}),
@@ -164,6 +165,7 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
     <div className="section-heading"><div><p className="eyebrow">{role==="driver"?"بوابة السائق":"بوابة الزبون"}</p><h2>{role==="driver"?"مساحة السائق الخاصة":"مساحة الزبون الخاصة"}</h2><p className="muted">{role==="driver"?"هنا تجد الشحنات المناسبة، عروضك، وثائق التحقق ورحلاتك كسائق فقط.":"هنا تدير شحناتك، تستقبل عروض السائقين، وتتبع رحلاتك كزبون فقط."}</p></div><button className="button button-outline" onClick={()=>void load()} disabled={busy}>تحديث البيانات</button></div>
     {role==="owner"&&<div className="workspace-block"><h3>شحناتي وعروض السائقين</h3>
       {cargos.length===0?<p className="empty">لم تنشر شحنات بعد.</p>:cargos.map(c=><article className="cargo-card" key={c.id}>
+        <img className="cargo-vehicle-image" src={vehiclePhotoFor(c.truck_type)} alt={c.truck_type || "مركبة الشحن"} loading="lazy" decoding="async"/>
         <h3>{c.title}</h3><p>{c.origin_city} ← {c.destination_city} · الحالة: {c.status}</p>
         {c.status==="open"&&<button className="button button-outline" disabled={busy} onClick={()=>void cancelCargo(c.id)}>إلغاء الشحنة</button>}
         {incoming.filter(o=>o.cargo_id===c.id).map(o=><div className="offer-row" key={o.id}>
