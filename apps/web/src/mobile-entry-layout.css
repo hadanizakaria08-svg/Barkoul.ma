@@ -1,0 +1,125 @@
+/* Mobile entry layout: keep the Morocco mark, three vehicle photos, and brand in normal flow. */
+@media (max-width: 900px) {
+  .approved-entry-visual {
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-rows: auto auto auto !important;
+    align-content: start !important;
+    justify-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 12px !important;
+  }
+  .approved-entry-map {
+    position: relative !important;
+    inset: auto !important;
+    align-self: center !important;
+    justify-self: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+  }
+  .approved-entry-map .morocco-mark {
+    width: 42px !important;
+    height: 72px !important;
+    max-width: 42px !important;
+    flex: 0 0 42px !important;
+  }
+  .approved-entry-vehicles {
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .approved-entry-vehicles img,
+  .approved-entry-vehicles img + img {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: clamp(92px, 25vw, 150px) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 3px !important;
+    border-radius: 10px !important;
+  }
+  .approved-entry-brand {
+    position: relative !important;
+    inset: auto !important;
+    align-self: stretch !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 4px 4px !important;
+    margin: 0 !important;
+  }
+  .approved-entry-brand svg {
+    width: 62px !important;
+    height: 42px !important;
+  }
+  .approved-entry-brand strong {
+    font-size: clamp(34px, 9vw, 48px) !important;
+    line-height: 1.05 !important;
+  }
+  .approved-entry-brand b {
+    font-size: clamp(12px, 3.5vw, 16px) !important;
+    line-height: 1.5 !important;
+  }
+}
+@media (max-width: 380px) {
+  .approved-entry-visual { padding: 9px !important; gap: 9px !important; }
+  .approved-entry-vehicles { gap: 4px !important; }
+  .approved-entry-vehicles img,
+  .approved-entry-vehicles img + img { height: 88px !important; }
+}
+
+/* Keep the login panel in a separate, tappable row on narrow screens. */
+@media (max-width: 900px) {
+  .approved-entry-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .approved-login-card {
+    position: relative !important;
+    z-index: 5 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    align-self: stretch !important;
+    pointer-events: auto !important;
+    isolation: isolate !important;
+  }
+  .approved-login-form,
+  .approved-login-form button,
+  .approved-login-form input,
+  .approved-login-card button {
+    position: relative !important;
+    z-index: 6 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+}
