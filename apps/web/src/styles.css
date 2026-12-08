@@ -1372,3 +1372,31 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .approved-login-social .social-links{display:grid !important;grid-template-columns:repeat(5,40px) !important;justify-content:center !important;gap:8px !important}
  .approved-login-social .social-links a{width:40px !important;height:40px !important;min-width:40px !important;flex-basis:40px !important}
 }
+
+
+/* Sharp-generated vehicle photos: preserve source geometry on every viewport. */
+.approved-entry-vehicles img,
+.approved-hero-vehicle-card img,
+.vehicle-category-list img,
+.vehicle-feature img,
+.vehicle-subtype-card img {
+  display:block;
+  max-width:100%;
+  object-fit:contain !important;
+  object-position:center center !important;
+  image-orientation:from-image;
+}
+.approved-entry-vehicles img,
+.approved-hero-vehicle-card img {
+  width:100%;
+  height:100%;
+  background:#f4f8fd;
+}
+.vehicle-category-list img,
+.vehicle-feature img,
+.vehicle-subtype-card img {
+  width:100%;
+  height:auto;
+  aspect-ratio:4 / 3;
+  background:#f4f8fd;
+}
