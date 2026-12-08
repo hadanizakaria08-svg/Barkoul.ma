@@ -422,7 +422,7 @@ export default function App() {
       if (isAuthRateLimitError(error)) {
         const until = startAuthCooldown(email);
         setAuthCooldownUntil(until);
-        setAuthMessage("وصلت خدمة الحسابات إلى حد المحاولات المؤقت. أوقفنا إعادة المحاولة لمدة 15 دقيقة؛ وقد يستمر تقييد مزود البريد مدة أطول.");
+        setAuthMessage("وصلت خدمة الحسابات إلى حد المحاولات المؤقت. أوقفنا التكرار محلياً لمدة 30 ثانية فقط؛ وقد يستمر تقييد مزود البريد مدة أطول.");
       } else {
         setAuthMessage(authErrorMessage(error));
       }
@@ -559,7 +559,7 @@ export default function App() {
       if (isAuthRateLimitError(error)) {
         const until = startAuthCooldown(email);
         setAuthCooldownUntil(until);
-        setAuthMessage("تجاوزت طلبات الاستعادة الحد الذي تسمح به خدمة البريد حالياً. لن يُرسل رابط جديد الآن؛ لا تكرر المحاولة. إذا وصلتك رسالة استعادة سابقة، استخدم أحدث رسالة فقط. قد يستمر التقييد أكثر من 15 دقيقة.");
+        setAuthMessage("تجاوزت طلبات الاستعادة الحد الذي تسمح به خدمة البريد حالياً. أوقفنا التكرار محلياً لمدة 30 ثانية فقط؛ وقد يستمر تقييد مزود البريد مدة أطول. استخدم أحدث رسالة وصلتك فقط.");
       } else {
         setAuthMessage(authErrorMessage(error));
       }
