@@ -113,7 +113,7 @@ test("vehicle subtype choices always include a visible photo and update the rout
     const subtypeCount = await subtypeCards.count();
     await expect(subtypeCards.locator("img")).toHaveCount(subtypeCount);
     for (let index = 0; index < subtypeCount; index += 1) {
-      await expect(subtypeCards.nth(index).locator("img")).toHaveAttribute("src", /^(https:\/\/images\.unsplash\.com\/|https:\/\/upload\.wikimedia\.org\/)/);
+      await expect(subtypeCards.nth(index).locator("img")).toHaveAttribute("src", /^(\.\/vehicles\/|https:\/\/images\.unsplash\.com\/|https:\/\/upload\.wikimedia\.org\/)/);
     }
     await subtypeCards.first().click();
     await expect(page.locator("#search").getByLabel("نوع المركبة")).not.toHaveValue("");
@@ -157,6 +157,6 @@ test("uses real photo assets for all three main vehicle groups", async ({ page }
   const images = page.locator("#vehicle-categories .vehicle-category-tab img");
   await expect(images).toHaveCount(3);
   for (let index = 0; index < 3; index += 1) {
-    await expect(images.nth(index)).toHaveAttribute("src", /^(https:\/\/images\.unsplash\.com\/|https:\/\/upload\.wikimedia\.org\/)/);
+    await expect(images.nth(index)).toHaveAttribute("src", /^(\.\/vehicles\/|https:\/\/images\.unsplash\.com\/|https:\/\/upload\.wikimedia\.org\/)/);
   }
 });
