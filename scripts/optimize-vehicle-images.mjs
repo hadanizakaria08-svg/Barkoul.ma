@@ -17,21 +17,39 @@ const sources = [
   },
   {
     name: "coach-bus",
-    url: "https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg"
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ouibus_Irizar_i6_-_Paris_Bercy.jpg/1280px-Ouibus_Irizar_i6_-_Paris_Bercy.jpg"
   }
 ];
 
 await fs.mkdir(outputDir, { recursive: true });
 
 for (const source of sources) {
-  const response = await fetch(source.url, {
-    headers: { "User-Agent": "BarkoulVehicleImagePipeline/1.0 (static site build)" },
-    signal: AbortSignal.timeout(30000)
-  });
-  if (!response.ok) throw new Error(`Image download failed for ${source.name}: HTTP ${response.status}`);
-  const contentType = response.headers.get("content-type") || "";
-  if (!contentType.startsWith("image/")) throw new Error(`Unexpected content type for ${source.name}: ${contentType}`);
-  const input = Buffer.from(await response.arrayBuffer());
+  let input;
+  let lastError;
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    try {
+      const response = await fetch(source.url, {
+        headers: {
+          "User-Agent": "Barkoul.ma image optimizer/1.0 (https://github.com/hadanizakaria08-svg/Barkoul.ma)",
+          "Accept": "image/avif,image/webp,image/apng,image/jpeg,image/*,*/*;q=0.8"
+        },
+        signal: AbortSignal.timeout(45000)
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.startsWith("image/")) throw new Error(`Unexpected content type: ${contentType}`);
+      input = Buffer.from(await response.arrayBuffer());
+      if (input.length === 0) throw new Error("Empty image response");
+      break;
+    } catch (error) {
+      lastError = error;
+      if (attempt === 4) break;
+      const delay = attempt * 5000;
+      console.warn(`Download attempt ${attempt} failed for ${source.name}: ${error.message}; retrying in ${delay}ms`);
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+  }
+  if (!input) throw new Error(`Image download failed for ${source.name} after 4 attempts: ${lastError?.message}`);
   if (input.length === 0 || input.length > 25 * 1024 * 1024) {
     throw new Error(`Image size is invalid for ${source.name}: ${input.length} bytes`);
   }
