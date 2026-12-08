@@ -24,6 +24,7 @@ test("opens the separate services and publishing routes without exposing the car
   await expect(page.getByRole("heading", { name: "أنشر شحنتك" })).toBeVisible();
   await expect(page.getByLabel("البريد الإلكتروني")).toBeVisible();
   await expect(page.locator("#publish")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "الدخول بالبصمة أو مفتاح المرور" })).toHaveCount(0);
 });
 
 test("does not expose publisher-role refresh to signed-out visitors", async ({ page }) => {
