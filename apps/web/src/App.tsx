@@ -17,7 +17,7 @@ const initialDraft: CargoDraft = {
 const VEHICLE_GROUPS = [
   {
     key: "large", title: "شاحنات كبيرة", subtitle: "للحمولات الثقيلة والمسافات الطويلة",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg",
+    image: "./vehicles/large-truck-960.webp",
     types: [
       { name: "شاحنة كبيرة", detail: "حمولات كبيرة • نقل بين المدن" },
       { name: "جرار ومقطورة", detail: "حمولات ثقيلة • مقطورة طويلة" },
@@ -31,7 +31,7 @@ const VEHICLE_GROUPS = [
   },
   {
     key: "truck", title: "شاحنات", subtitle: "للنقل المتوسط والتوصيل داخل المدن",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg",
+    image: "./vehicles/small-truck-960.webp",
     types: [
       { name: "شاحنة متوسطة", detail: "حمولة متوسطة • توزيع جهوي" },
       { name: "شاحنة صغيرة", detail: "حمولات خفيفة • شوارع المدن" },
@@ -45,7 +45,7 @@ const VEHICLE_GROUPS = [
   },
   {
     key: "bus", title: "الحافلات", subtitle: "حافلة لنقل الركاب بمختلف المسافات",
-    image: "https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg",
+    image: "./vehicles/coach-bus-960.webp",
     types: [
       { name: "حافلة سياحية", detail: "رحلات سياحية • مقاعد مريحة" },
       { name: "حافلة بين المدن", detail: "خطوط طويلة • نقل بين المدن" },
@@ -59,24 +59,24 @@ const VEHICLE_GROUPS = [
 
 function vehiclePhoto(type: string): string {
   const photos: Record<string, string> = {
-    "شاحنة كبيرة": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg",
+    "شاحنة كبيرة": "./vehicles/large-truck-960.webp",
     "جرار ومقطورة": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Volvo_FH_Gas_Powered_2023.jpg/960px-Volvo_FH_Gas_Powered_2023.jpg",
     "شاحنة تبريد": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/2023_Hino_S5_Day_Cab_Refrigerator_Box_Truck_in_White%2C_Front_Right%2C_07-13-2023.jpg/960px-2023_Hino_S5_Day_Cab_Refrigerator_Box_Truck_in_White%2C_Front_Right%2C_07-13-2023.jpg",
     "شاحنة مسطحة": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/International_MV_Flatbed_Truck_Roseville_2025.jpg/960px-International_MV_Flatbed_Truck_Roseville_2025.jpg",
     "شاحنة مغطاة": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/DAF_XB%2C_IAA_2024%2C_Hanover_%28P1190880%29.jpg/960px-DAF_XB%2C_IAA_2024%2C_Hanover_%28P1190880%29.jpg",
-    "شاحنة بصندوق مغلق": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg",
+    "شاحنة بصندوق مغلق": "./vehicles/small-truck-960.webp",
     "شاحنة قلاب": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/FAW_Tiger_V_4x2_dump_truck.jpg/960px-FAW_Tiger_V_4x2_dump_truck.jpg",
     "شاحنة صهريج": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Tanker_truck_washing_Martinkyl%C3%A4ntie_in_April_2024.jpg/960px-Tanker_truck_washing_Martinkyl%C3%A4ntie_in_April_2024.jpg",
     "شاحنة متوسطة": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/DAF_XB%2C_IAA_2024%2C_Hanover_%28P1190880%29.jpg/960px-DAF_XB%2C_IAA_2024%2C_Hanover_%28P1190880%29.jpg",
-    "شاحنة صغيرة": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg",
-    "شاحنة صغيرة بصندوق مغلق": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg",
+    "شاحنة صغيرة": "./vehicles/small-truck-960.webp",
+    "شاحنة صغيرة بصندوق مغلق": "./vehicles/small-truck-960.webp",
     "شاحنة صغيرة سطحة": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/International_MV_Flatbed_Truck_Roseville_2025.jpg/960px-International_MV_Flatbed_Truck_Roseville_2025.jpg",
-    "شاحنة صغيرة مغطاة": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg",
+    "شاحنة صغيرة مغطاة": "./vehicles/small-truck-960.webp",
     "شاحنة صغيرة مبردة": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/2023_Hino_S5_Day_Cab_Refrigerator_Box_Truck_in_White%2C_Front_Right%2C_07-13-2023.jpg/960px-2023_Hino_S5_Day_Cab_Refrigerator_Box_Truck_in_White%2C_Front_Right%2C_07-13-2023.jpg",
     "بيك أب": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Moscow%2C_Hyundai_PorterII%2C_July_2025_02.jpg/960px-Moscow%2C_Hyundai_PorterII%2C_July_2025_02.jpg",
     "شاحنة صغيرة قلاب": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/FAW_Tiger_V_4x2_dump_truck.jpg/960px-FAW_Tiger_V_4x2_dump_truck.jpg",
-    "حافلة سياحية": "https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg",
-    "حافلة بين المدن": "https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg",
+    "حافلة سياحية": "./vehicles/coach-bus-960.webp",
+    "حافلة بين المدن": "./vehicles/coach-bus-960.webp",
     "حافلة النقل الحضري": "https://commons.wikimedia.org/wiki/Special:FilePath/Superbus_Golden_Dragon_electric_city_bus.jpg?width=960",
     "حافلة مدرسية": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_County_New_Breeze_2025.jpg?width=960",
     "حافلة نقل العمال": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_HD50s_GT_Class_2_Modern_Mini_Bus_2025.jpg?width=960",
@@ -131,8 +131,8 @@ const todayLocal = () => {
 };
 
 function isPasskeyOriginConfigured(): boolean {
-  // Supabase WebAuthn is currently configured for this exact HTTPS origin.
-  // Do not start a browser ceremony from preview/custom domains.
+  // Supabase is still configured for the legacy GitHub Pages RP ID/origin.
+  // Keep ceremonies restricted to that exact origin until Supabase is migrated.
   return window.isSecureContext
     && window.location.origin === "https://hadanizakaria08-svg.github.io";
 }
@@ -718,9 +718,9 @@ export default function App() {
               <span>خريطة المغرب كاملة</span>
             </div>
             <div className="approved-entry-vehicles">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg" alt="شاحنات كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg" alt="شاحنة صغيرة إيسوزو NPR-HD" fetchPriority="high"/>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg" alt="حافلة Irizar Volvo لنقل الركاب" fetchPriority="high"/>
+              <img src="./vehicles/large-truck-960.webp" srcSet="./vehicles/large-truck-480.webp 480w, ./vehicles/large-truck-960.webp 960w, ./vehicles/large-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنات كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
+              <img src="./vehicles/small-truck-960.webp" srcSet="./vehicles/small-truck-480.webp 480w, ./vehicles/small-truck-960.webp 960w, ./vehicles/small-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة صغيرة إيسوزو NPR-HD" fetchPriority="high"/>
+              <img src="./vehicles/coach-bus-960.webp" srcSet="./vehicles/coach-bus-480.webp 480w, ./vehicles/coach-bus-960.webp 960w, ./vehicles/coach-bus-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="حافلة Irizar Volvo لنقل الركاب" fetchPriority="high"/>
             </div>
             <div className="approved-entry-brand">
               <BrandTruck/><strong>Barkoul<span>.ma</span></strong>
@@ -738,7 +738,7 @@ export default function App() {
               <a className="button button-primary" href="?page=services">الدخول إلى الموقع</a>
             </div> : <>
               <div className="approved-login-heading"><span aria-hidden="true">♙</span><h1 id="entry-account-title">{recoveryMode ? "تعيين كلمة مرور جديدة" : resetMode ? "استعادة كلمة المرور" : authMode === "login" ? "تسجيل الدخول" : "إنشاء حساب جديد"}</h1></div>
-              {!recoveryMode && !resetMode && <div className="account-type-picker" role="group" aria-label="نوع الحساب">
+              {!recoveryMode && !resetMode && authMode === "signup" && <div className="account-type-picker" role="group" aria-label="نوع الحساب">
                 <h2>قبل المتابعة، اختر نوع حسابك</h2>
                 <div className="account-type-options">
                   <button type="button" className={selectedAccountType==="driver"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="driver"} onClick={()=>{setSelectedAccountType("driver");setAuthMode("signup");setAuthMessage("");}}><span aria-hidden="true">🚚</span><strong>أنا سائق</strong><small>أستقبل طلبات نقل الشحنات</small></button>
@@ -751,8 +751,9 @@ export default function App() {
                 {!resetMode && authMode === "signup" && <label>الاسم الكامل<input required maxLength={100} value={fullName} onChange={e=>setFullName(e.target.value)} autoComplete="name"/></label>}
                 {!recoveryMode && <label>البريد الإلكتروني<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" placeholder="البريد الإلكتروني"/></label>}
                 {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" placeholder="كلمة المرور الجديدة"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" placeholder="أعد كتابة كلمة المرور"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={authMode==="signup"?8:6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"} placeholder="كلمة المرور"/></label>}
-                <button className="button button-primary approved-login-submit" disabled={busy || !db || (!recoveryMode && !resetMode && !selectedAccountType) || (resetMode && getAuthCooldownRemaining(email) > 0)}>{busy?"جارٍ التنفيذ…":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode && getAuthCooldownRemaining(email) > 0?"الإرسال متوقف مؤقتاً":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"دخول":"إنشاء حساب"}</button>
-                {!recoveryMode && !resetMode && authMode === "login" && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
+                <button className="button button-primary approved-login-submit" disabled={busy || !db || (!recoveryMode && !resetMode && authMode === "signup" && !selectedAccountType) || (resetMode && getAuthCooldownRemaining(email) > 0)}>{busy?"جارٍ التنفيذ…":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode && getAuthCooldownRemaining(email) > 0?"الإرسال متوقف مؤقتاً":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"دخول":"إنشاء حساب"}</button>
+                {!recoveryMode && !resetMode && authMode === "login" && isPasskeyOriginConfigured() && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
+                {!recoveryMode && !resetMode && authMode === "login" && !isPasskeyOriginConfigured() && <p className="form-message" role="status">{passkeyOriginNotice()}</p>}
                 {passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
                 {!recoveryMode && !resetMode && authMode==="login" && <button type="button" className="approved-reset-button" onClick={()=>{setResetMode(true);setAuthMessage("");}}>نسيت كلمة المرور؟</button>}
                 <button type="button" className="text-button" onClick={()=>{if(recoveryMode || resetMode){if(recoveryMode) clearRecoveryMarker();setRecoveryMode(false);setResetMode(false);setPassword("");setConfirmPassword("");setAuthMode("login");}else{setAuthMode(authMode==="login"?"signup":"login");}setAuthMessage("");}}>{recoveryMode?"العودة إلى تسجيل الدخول":resetMode?"العودة إلى الدخول":authMode==="login"?"ليس لديك حساب؟ أنشئ حساباً":"لديك حساب؟ سجل الدخول"}</button>
@@ -812,7 +813,7 @@ export default function App() {
     <main>
       <section className="approved-services-hero">
         <div className="approved-services-hero-copy"><p className="home-kicker">منصتكم للنقل والشحن في المغرب</p><h1>Barkoul.ma</h1><h2>ربط أصحاب البضائع بسائقي الشاحنات</h2><div className="hero-actions"><a className="button button-primary" href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أنشر شحنة</a><a className="button button-light" href="#search">أبحث عن شحنة</a></div></div>
-        <div className="approved-services-hero-photo approved-hero-vehicle-showcase"><figure className="approved-hero-vehicle-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg" alt="شاحنة فولفو كبيرة للنقل الثقيل" fetchPriority="high" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryArtwork("smallTruck");}}/><figcaption>شاحنات كبيرة</figcaption></figure><figure className="approved-hero-vehicle-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg" alt="شاحنة إيسوزو NPR-HD حديثة" fetchPriority="high" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryArtwork("smallTruck");}}/><figcaption>شاحنات صغيرة</figcaption></figure><figure className="approved-hero-vehicle-card"><img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg" alt="حافلة Irizar i6 على هيكل Volvo" fetchPriority="high" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryArtwork("bus");}}/><figcaption>الحافلات</figcaption></figure></div>
+        <div className="approved-services-hero-photo approved-hero-vehicle-showcase"><figure className="approved-hero-vehicle-card"><img src="./vehicles/large-truck-960.webp" srcSet="./vehicles/large-truck-480.webp 480w, ./vehicles/large-truck-960.webp 960w, ./vehicles/large-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة فولفو كبيرة للنقل الثقيل" fetchPriority="high" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryArtwork("smallTruck");}}/><figcaption>شاحنات كبيرة</figcaption></figure><figure className="approved-hero-vehicle-card"><img src="./vehicles/small-truck-960.webp" srcSet="./vehicles/small-truck-480.webp 480w, ./vehicles/small-truck-960.webp 960w, ./vehicles/small-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة إيسوزو NPR-HD حديثة" fetchPriority="high" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryArtwork("smallTruck");}}/><figcaption>شاحنات صغيرة</figcaption></figure><figure className="approved-hero-vehicle-card"><img src="./vehicles/coach-bus-960.webp" srcSet="./vehicles/coach-bus-480.webp 480w, ./vehicles/coach-bus-960.webp 960w, ./vehicles/coach-bus-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="حافلة Irizar i6 على هيكل Volvo" fetchPriority="high" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryArtwork("bus");}}/><figcaption>الحافلات</figcaption></figure></div>
       </section>
       <section className="approved-search-panel" id="search"><div className="approved-search-actions"><a className="button button-primary" href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أنشر شحنة</a><a className="button button-light" href="#available-cargos">أبحث عن شحنة</a></div><div className="filters"><label>من مدينة<input value={origin} onChange={e=>setOrigin(e.target.value)} placeholder="مثلاً الدار البيضاء"/></label><label>إلى مدينة<input value={destination} onChange={e=>setDestination(e.target.value)} placeholder="مثلاً مراكش"/></label><label>نوع المركبة<select value={truck} onChange={e=>setTruck(e.target.value)}><option value="">جميع الأنواع</option>{TRUCK_TYPES.map(t=><option key={t}>{t}</option>)}<optgroup label="الحافلات">{BUS_TYPES.map(t=><option key={t}>{t}</option>)}</optgroup></select></label><button className="button button-primary" onClick={()=>document.getElementById("available-cargos")?.scrollIntoView({behavior:"smooth"})}>بحث الآن</button></div></section>
       <section className="approved-categories" id="categories" aria-label="جميع أنواع الشحنات"><div className="category-heading"><p className="eyebrow">كل أنواع النقل</p><h2>جميع أنواع الشحنات والبضائع</h2><p>اختر السلعة لعرض الشحنات المطابقة، أو استخدم «شحنات أخرى» إذا لم تجد نوع بضاعتك.</p></div><div className="approved-category-grid">{cargoCategories.map(([name])=><a key={name} href="#available-cargos" onClick={()=>setSelectedGoods(name)}><img src={categoryImages[name] || categoryImages["بضائع متنوعة"]} alt={name} loading="lazy" decoding="async" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryImages["بضائع متنوعة"];}}/><strong>{name}</strong></a>)}</div><div className="approved-other-note"><strong>شحنات أخرى</strong><span>لم تجد السلعة؟ يمكنك كتابة اسمها وإضافة صورتها عند نشر الشحنة.</span><a href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أضف شحنة أخرى</a></div></section>

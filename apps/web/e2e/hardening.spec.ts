@@ -36,10 +36,12 @@ test("allows switching between login, signup, and password recovery on the welco
   await page.getByRole("button", { name: "ليس لديك حساب؟ أنشئ حساباً" }).click();
   await expect(page.getByRole("heading", { name: "إنشاء حساب جديد" })).toBeVisible();
   await expect(page.getByLabel("الاسم الكامل")).toBeVisible();
+  await expect(page.locator(".account-type-picker")).toBeVisible();
   await expect(page.getByLabel("كلمة المرور")).toHaveAttribute("autocomplete", "new-password");
 
   await page.getByRole("button", { name: "لديك حساب؟ سجل الدخول" }).click();
   await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
+  await expect(page.locator(".account-type-picker")).toHaveCount(0);
   await expect(page.getByLabel("الاسم الكامل")).toHaveCount(0);
 
   await page.getByRole("button", { name: "نسيت كلمة المرور؟" }).click();
@@ -110,5 +112,5 @@ test("keeps all category image cards descriptive and sourced from the approved i
       src: image.getAttribute("src")
     }))
   );
-  expect(imageData.every(image => Boolean(image.alt) && (image.src?.startsWith("https://images.unsplash.com/") || image.src?.startsWith("https://upload.wikimedia.org/") || image.src?.startsWith("data:image/svg+xml;charset=UTF-8,")))).toBe(true);
+  expect(imageData.every(image => Boolean(image.alt) && (image.src?.startsWith("./vehicles/") || image.src?.startsWith("https://images.unsplash.com/") || image.src?.startsWith("https://upload.wikimedia.org/") || image.src?.startsWith("data:image/svg+xml;charset=UTF-8,")))).toBe(true);
 });

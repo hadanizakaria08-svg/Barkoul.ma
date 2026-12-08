@@ -10,6 +10,7 @@ test("renders the approved Arabic RTL welcome screen with Morocco map, truck, bu
   await expect(page.getByRole("img", { name: "خريطة المغرب" })).toBeVisible();
   await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
   await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
+  await expect(page.locator(".account-type-picker")).toHaveCount(0);
   await expect(page.getByLabel("البريد الإلكتروني")).toBeVisible();
   await expect(page.getByRole("link", { name: "تصفح خدمات الموقع كزائر" })).toHaveAttribute("href", "?page=services");
 });
@@ -23,6 +24,7 @@ test("opens the separate services and publishing routes without exposing the car
   await expect(page.getByRole("heading", { name: "أنشر شحنتك" })).toBeVisible();
   await expect(page.getByLabel("البريد الإلكتروني")).toBeVisible();
   await expect(page.locator("#publish")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "الدخول بالبصمة أو مفتاح المرور" })).toHaveCount(0);
 });
 
 test("does not expose publisher-role refresh to signed-out visitors", async ({ page }) => {
@@ -113,7 +115,7 @@ test("vehicle subtype choices always include a visible photo and update the rout
     const subtypeCount = await subtypeCards.count();
     await expect(subtypeCards.locator("img")).toHaveCount(subtypeCount);
     for (let index = 0; index < subtypeCount; index += 1) {
-      await expect(subtypeCards.nth(index).locator("img")).toHaveAttribute("src", /^(https:\/\/images\.unsplash\.com\/|https:\/\/upload\.wikimedia\.org\/)/);
+      await expect(subtypeCards.nth(index).locator("img")).toHaveAttribute("src", /^(\.\/vehicles\/|https:\/\/images\.unsplash\.com\/|https:\/\/upload\.wikimedia\.org\/)/);
     }
     await subtypeCards.first().click();
     await expect(page.locator("#search").getByLabel("نوع المركبة")).not.toHaveValue("");
@@ -157,6 +159,6 @@ test("uses real photo assets for all three main vehicle groups", async ({ page }
   const images = page.locator("#vehicle-categories .vehicle-category-tab img");
   await expect(images).toHaveCount(3);
   for (let index = 0; index < 3; index += 1) {
-    await expect(images.nth(index)).toHaveAttribute("src", /^(https:\/\/images\.unsplash\.com\/|https:\/\/upload\.wikimedia\.org\/)/);
+    await expect(images.nth(index)).toHaveAttribute("src", /^(\.\/vehicles\/|https:\/\/images\.unsplash\.com\/|https:\/\/upload\.wikimedia\.org\/)/);
   }
 });
