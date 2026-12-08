@@ -31,7 +31,7 @@ const VEHICLE_GROUPS = [
     ]
   },
   {
-    key: "truck", title: "شاحنات", subtitle: "للنقل المتوسط والتوصيل داخل المدن",
+    key: "truck", title: "شاحنات صغيرة", subtitle: "للنقل المتوسط والتوصيل داخل المدن",
     image: "./vehicles/small-truck-960.webp",
     types: [
       { name: "شاحنة متوسطة", detail: "حمولة متوسطة • توزيع جهوي" },
@@ -45,7 +45,7 @@ const VEHICLE_GROUPS = [
     ]
   },
   {
-    key: "bus", title: "الحافلات", subtitle: "حافلة لنقل الركاب بمختلف المسافات",
+    key: "bus", title: "حافلة", subtitle: "حافلة لنقل الركاب بمختلف المسافات",
     image: "./vehicles/coach-bus-960.webp",
     types: [
       { name: "حافلة سياحية", detail: "رحلات سياحية • مقاعد مريحة" },
@@ -185,7 +185,7 @@ function SocialLinks({ shareUrl, shareText, className = "social-links" }: { shar
 
 export default function App() {
   // Always share the public entry page, not a temporary preview or an internal route.
-  const shareUrl = `${window.location.origin}${window.location.pathname}#entry-account`;
+  const shareUrl = `${window.location.origin}${window.location.pathname}?join=1#entry-account`;
   const shareText = "اكتشف منصة Barkoul.ma لربط أصحاب البضائع بسائقي الشاحنات";
   useEffect(() => { window.dispatchEvent(new Event("barkoul:app-ready")); }, []);
   const db = getSupabase();
@@ -201,7 +201,7 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [password, setPassword] = useState("");
-  const [authMode, setAuthMode] = useState<"login"|"signup">("login");
+  const [authMode, setAuthMode] = useState<"login"|"signup">(() => new URLSearchParams(window.location.search).get("join") === "1" ? "signup" : "login");
   const [selectedAccountType, setSelectedAccountType] = useState<"driver"|"customer"|null>(null);
   const [authMessage, setAuthMessage] = useState("");
   const [authCooldownUntil, setAuthCooldownUntil] = useState(0);
@@ -422,7 +422,7 @@ export default function App() {
       if (isAuthRateLimitError(error)) {
         const until = startAuthCooldown(email);
         setAuthCooldownUntil(until);
-        setAuthMessage("وصلت خدمة الحسابات إلى حد المحاولات المؤقت. أوقفنا إعادة المحاولة لمدة 15 دقيقة؛ وقد يستمر تقييد مزود البريد مدة أطول.");
+        setAuthMessage("وصلت خدمة الحسابات إلى حد المحاولات المؤقت. أوقفنا التكرار محلياً لمدة 30 ثانية فقط؛ وقد يستمر تقييد مزود البريد مدة أطول.");
       } else {
         setAuthMessage(authErrorMessage(error));
       }
@@ -475,7 +475,7 @@ export default function App() {
       }
       // Passkey sign-in always lands on the services hub. Publishing remains
       // available there through the existing role-aware publish entry point.
-      window.location.assign(adminRoute ? "./#admin" : "?page=services");
+      window.location.assign(role === "admin" ? "./#admin" : role === "owner" ? "?page=publish#publish" : "?page=services");
     } catch (error) {
       setPasskeyMessage(passkeyErrorMessage(error));
     } finally { setPasskeyBusy(false); }
@@ -559,7 +559,7 @@ export default function App() {
       if (isAuthRateLimitError(error)) {
         const until = startAuthCooldown(email);
         setAuthCooldownUntil(until);
-        setAuthMessage("تجاوزت طلبات الاستعادة الحد الذي تسمح به خدمة البريد حالياً. لن يُرسل رابط جديد الآن؛ لا تكرر المحاولة. إذا وصلتك رسالة استعادة سابقة، استخدم أحدث رسالة فقط. قد يستمر التقييد أكثر من 15 دقيقة.");
+        setAuthMessage("تجاوزت طلبات الاستعادة الحد الذي تسمح به خدمة البريد حالياً. أوقفنا التكرار محلياً لمدة 30 ثانية فقط؛ وقد يستمر تقييد مزود البريد مدة أطول. استخدم أحدث رسالة وصلتك فقط.");
       } else {
         setAuthMessage(authErrorMessage(error));
       }

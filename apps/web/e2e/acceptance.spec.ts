@@ -107,7 +107,7 @@ test("vehicle subtype choices always include a visible photo and update the rout
   await page.goto("/?page=services");
   const groups = page.locator("#vehicle-categories .vehicle-category-tab");
   await expect(groups).toHaveCount(3);
-  for (const [index, groupName] of ["شاحنات كبيرة", "شاحنات", "الحافلات"].entries()) {
+  for (const [index, groupName] of ["شاحنات كبيرة", "شاحنات", "حافلة"].entries()) {
     await expect(groups.nth(index)).toContainText(groupName);
     await groups.nth(index).click();
     const subtypeCards = page.locator(".vehicle-subtype-card");
