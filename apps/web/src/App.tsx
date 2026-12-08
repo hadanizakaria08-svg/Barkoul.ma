@@ -189,6 +189,25 @@ function MoroccoMark() {
 }
 
 export default function App() {
+  const shareBarkoulToInstagram = async () => {
+    const shareData = {
+      title: "Barkoul.ma",
+      text: "اكتشف منصة Barkoul.ma لربط أصحاب البضائع بسائقي الشاحنات",
+      url: "https://6a1c15d6.barkoul-ma-3ik.pages.dev/"
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(shareData.url);
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+      }
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) {
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+      }
+    }
+  };
   useEffect(() => { window.dispatchEvent(new Event("barkoul:app-ready")); }, []);
   const db = getSupabase();
   const [cargos, setCargos] = useState<Cargo[]>([]);
@@ -684,7 +703,7 @@ export default function App() {
         <a className="brand home-brand" href="./" aria-label="Barkoul.ma الصفحة الرئيسية"><BrandTruck/><span className="brand-word">Barkoul<span>.ma</span></span></a>
         <strong className="entry-country">ربط أصحاب البضائع بسائقي الشاحنات</strong>
         <nav aria-label="روابط التواصل" className="entry-social-nav">
-          <a href="https://wa.me/" aria-label="واتساب">◉</a><a href="https://facebook.com/" aria-label="فيسبوك">f</a><a href="https://youtube.com/" aria-label="يوتيوب">▶</a><a href="https://linkedin.com/" aria-label="in LinkedIn لينكدإن">in</a><a href="https://x.com/" aria-label="X">𝕏</a>
+          <a href="https://wa.me/?text=%D8%A7%D9%83%D8%AA%D8%B4%D9%81%20Barkoul.ma%20%D9%84%D9%84%D9%86%D9%82%D9%84%20%D9%88%D8%A7%D9%84%D8%B4%D8%AD%D9%86%3A%20https%3A%2F%2F6a1c15d6.barkoul-ma-3ik.pages.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="مشاركة عبر واتساب">◉</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2F6a1c15d6.barkoul-ma-3ik.pages.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="مشاركة عبر فيسبوك">f</a><a href="https://www.instagram.com/" onClick={(event)=>{event.preventDefault();void shareBarkoulToInstagram();}} aria-label="مشاركة عبر إنستغرام">◎</a>
         </nav>
       </header>
       <main className="approved-entry-main">
@@ -738,7 +757,7 @@ export default function App() {
                 {resetMode && authCountdown > 0 && <p className="form-message" role="status" aria-live="polite">يمكنك إعادة المحاولة بعد <strong>{String(Math.floor(authCountdown / 60)).padStart(2, "0")}:{String(authCountdown % 60).padStart(2, "0")}</strong> دقيقة:ثانية.</p>}
                 {authMessage && <p className="form-message" role="status">{authMessage}</p>}
               </form>
-              <div className="approved-login-social"><span>أو تابعنا على وسائل التواصل الاجتماعي</span><div className="social-links"><a href="https://wa.me/" aria-label="واتساب">◉</a><a href="https://facebook.com/" aria-label="فيسبوك">f</a><a href="https://youtube.com/" aria-label="يوتيوب">▶</a><a href="https://linkedin.com/" aria-label="in LinkedIn لينكدإن">in</a><a href="https://x.com/" aria-label="X">𝕏</a></div></div>
+              <div className="approved-login-social"><span>أو تابعنا على وسائل التواصل الاجتماعي</span><div className="social-links"><a href="https://wa.me/?text=%D8%A7%D9%83%D8%AA%D8%B4%D9%81%20Barkoul.ma%20%D9%84%D9%84%D9%86%D9%82%D9%84%20%D9%88%D8%A7%D9%84%D8%B4%D8%AD%D9%86%3A%20https%3A%2F%2F6a1c15d6.barkoul-ma-3ik.pages.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="مشاركة عبر واتساب">◉</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2F6a1c15d6.barkoul-ma-3ik.pages.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="مشاركة عبر فيسبوك">f</a><a href="https://www.instagram.com/" onClick={(event)=>{event.preventDefault();void shareBarkoulToInstagram();}} aria-label="مشاركة عبر إنستغرام">◎</a></div></div>
             </>}
           </section>
         </section>
@@ -820,7 +839,7 @@ export default function App() {
       </section>
       {user && (profileRole === "owner" || profileRole === "driver") && <Workspace key={user.id} userId={user.id} role={profileRole} openCargos={cargos}/>}
     </main>
-    <footer className="reference-footer" id="footer"><div className="social-links" aria-label="روابط التواصل"><a href="https://wa.me/" aria-label="واتساب">◉</a><a href="https://facebook.com/" aria-label="فيسبوك">f</a><a href="https://youtube.com/" aria-label="يوتيوب">▶</a><a href="https://linkedin.com/" aria-label="in LinkedIn لينكدإن">in</a><a href="https://x.com/" aria-label="X">𝕏</a></div><small className="vehicle-photo-credits">صور المركبات: <a href="https://commons.wikimedia.org/wiki/File:Volvo_FH_(2024).jpg" target="_blank" rel="noreferrer">Volvo Trucks / Lars Ardarve</a> · <a href="https://commons.wikimedia.org/wiki/File:Volvo_FH_Gas_Powered_2023.jpg" target="_blank" rel="noreferrer">Volvo Trucks DE</a> · <a href="https://commons.wikimedia.org/wiki/File:2023_Hino_S5_Day_Cab_Refrigerator_Box_Truck_in_White,_Front_Right,_07-13-2023.jpg" target="_blank" rel="noreferrer">Elise240SX</a> · <a href="https://commons.wikimedia.org/wiki/File:DAF_XB,_IAA_2024,_Hanover_(P1190880).jpg" target="_blank" rel="noreferrer">Matti Blume</a> · <a href="https://commons.wikimedia.org/wiki/File:FAW_Tiger_V_4x2_dump_truck.jpg" target="_blank" rel="noreferrer">Jamshid Nurkulov</a> · <a href="https://commons.wikimedia.org/wiki/File:Tanker-truck.jpeg" target="_blank" rel="noreferrer">Grandmaster Huon</a> · <a href="https://commons.wikimedia.org/wiki/File:Newer_Prevost_H3-45_coach_bus_at_Mercyhurst_University.jpg" target="_blank" rel="noreferrer">Baron Maddock</a> · <a href="https://commons.wikimedia.org/wiki/File:Hyundai_HD50s_GT_Class_2_Modern_Mini_Bus_2025.jpg" target="_blank" rel="noreferrer">Captainmorlypogi1959</a> · <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Sprinter_City_65_minibus_of_EMT_Málaga_01.jpg" target="_blank" rel="noreferrer">Daniel Capilla</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> / CC0.</small><strong>Barkoul.ma — نقل آمن، تجارتك في أمان</strong><p className="footer-contact"><span>فريق Barkoul.ma</span> · البريد الرسمي: <a href="mailto:contact.barkoul@gmail.com">contact.barkoul@gmail.com</a></p></footer>
+    <footer className="reference-footer" id="footer"><div className="social-links" aria-label="روابط التواصل"><a href="https://wa.me/?text=%D8%A7%D9%83%D8%AA%D8%B4%D9%81%20Barkoul.ma%20%D9%84%D9%84%D9%86%D9%82%D9%84%20%D9%88%D8%A7%D9%84%D8%B4%D8%AD%D9%86%3A%20https%3A%2F%2F6a1c15d6.barkoul-ma-3ik.pages.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="مشاركة عبر واتساب">◉</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2F6a1c15d6.barkoul-ma-3ik.pages.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="مشاركة عبر فيسبوك">f</a><a href="https://www.instagram.com/" onClick={(event)=>{event.preventDefault();void shareBarkoulToInstagram();}} aria-label="مشاركة عبر إنستغرام">◎</a></div><small className="vehicle-photo-credits">صور المركبات: <a href="https://commons.wikimedia.org/wiki/File:Volvo_FH_(2024).jpg" target="_blank" rel="noreferrer">Volvo Trucks / Lars Ardarve</a> · <a href="https://commons.wikimedia.org/wiki/File:Volvo_FH_Gas_Powered_2023.jpg" target="_blank" rel="noreferrer">Volvo Trucks DE</a> · <a href="https://commons.wikimedia.org/wiki/File:2023_Hino_S5_Day_Cab_Refrigerator_Box_Truck_in_White,_Front_Right,_07-13-2023.jpg" target="_blank" rel="noreferrer">Elise240SX</a> · <a href="https://commons.wikimedia.org/wiki/File:DAF_XB,_IAA_2024,_Hanover_(P1190880).jpg" target="_blank" rel="noreferrer">Matti Blume</a> · <a href="https://commons.wikimedia.org/wiki/File:FAW_Tiger_V_4x2_dump_truck.jpg" target="_blank" rel="noreferrer">Jamshid Nurkulov</a> · <a href="https://commons.wikimedia.org/wiki/File:Tanker-truck.jpeg" target="_blank" rel="noreferrer">Grandmaster Huon</a> · <a href="https://commons.wikimedia.org/wiki/File:Newer_Prevost_H3-45_coach_bus_at_Mercyhurst_University.jpg" target="_blank" rel="noreferrer">Baron Maddock</a> · <a href="https://commons.wikimedia.org/wiki/File:Hyundai_HD50s_GT_Class_2_Modern_Mini_Bus_2025.jpg" target="_blank" rel="noreferrer">Captainmorlypogi1959</a> · <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Sprinter_City_65_minibus_of_EMT_Málaga_01.jpg" target="_blank" rel="noreferrer">Daniel Capilla</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> / CC0.</small><strong>Barkoul.ma — نقل آمن، تجارتك في أمان</strong><p className="footer-contact"><span>فريق Barkoul.ma</span> · البريد الرسمي: <a href="mailto:contact.barkoul@gmail.com">contact.barkoul@gmail.com</a></p></footer>
   </div>;
 
 }
