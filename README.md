@@ -40,3 +40,7 @@
 ## المنصات
 
 Android APK وWindows portable الحاليان حزم تحقق غير موقعة للإصدار النهائي. لا يوجد IPA أو MSI/NSIS موقّع حتى الآن. لا تعلن جاهزية المتاجر قبل التوقيع واختبار الأجهزة الفعلية.
+
+## Official contact
+
+For official Barkoul.ma inquiries and support, use: **contact.barkoul@gmail.com**.
