@@ -1351,3 +1351,24 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .approved-entry-vehicles img,
   .approved-entry-vehicles img + img { height: 88px !important; }
 }
+
+
+/* 2026-12-08: consistent high-contrast social controls and responsive vehicle images. */
+.entry-social-nav a,
+.approved-login-social .social-links a,
+.reference-footer .social-links a {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  box-sizing:border-box !important; border:1px solid #d5e3f0 !important; border-radius:12px !important;
+  background:#fff !important; box-shadow:0 2px 8px rgba(10,43,78,.10) !important;
+  font-family:Arial,sans-serif !important; font-size:22px !important; font-weight:900 !important;
+  line-height:1 !important; text-decoration:none !important; -webkit-tap-highlight-color:transparent;
+}
+.entry-social-nav a:focus-visible,.approved-login-social .social-links a:focus-visible,.reference-footer .social-links a:focus-visible {outline:3px solid #f0b429 !important;outline-offset:3px !important}
+.entry-social-nav a:hover,.approved-login-social .social-links a:hover,.reference-footer .social-links a:hover {transform:translateY(-2px);filter:saturate(1.2)}
+.approved-entry-vehicles img,.approved-entry-vehicles img+img,.vehicle-category-card img,.vehicle-subtype-card img {object-fit:contain !important;object-position:center center !important;max-width:100% !important}
+@media(max-width:600px){
+ .entry-social-nav{display:grid !important;grid-template-columns:repeat(5,38px) !important;justify-content:center !important;gap:7px !important}
+ .entry-social-nav a{width:38px !important;height:38px !important;min-width:38px !important;flex-basis:38px !important}
+ .approved-login-social .social-links{display:grid !important;grid-template-columns:repeat(5,40px) !important;justify-content:center !important;gap:8px !important}
+ .approved-login-social .social-links a{width:40px !important;height:40px !important;min-width:40px !important;flex-basis:40px !important}
+}
