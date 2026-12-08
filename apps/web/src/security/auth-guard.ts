@@ -7,7 +7,8 @@ type AuthErrorShape = {
 };
 
 const cooldownByEmail = new Map<string, number>();
-const DEFAULT_COOLDOWN_MS = 15 * 60_000;
+// Keep a brief client-side debounce only; Supabase remains responsible for its own rate limits.
+const DEFAULT_COOLDOWN_MS = 30_000;
 
 function normalizedEmail(email: string): string {
   return email.trim().toLowerCase();
