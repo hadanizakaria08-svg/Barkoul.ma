@@ -34,7 +34,7 @@ jobs:
       - name: Install exact dependency tree from committed lockfile
         run: npm ci --ignore-scripts
       - name: Install pinned Sharp image processor (build-only, no paid service)
-        run: npm install --no-save --no-package-lock sharp@0.34.5
+        run: npm install --prefix .sharp-tool --no-save --no-package-lock sharp@0.34.5
       - name: Generate high-quality responsive vehicle WebP images
         run: node scripts/optimize-vehicle-images.mjs
       - name: Verify removed vulnerable packages are absent
