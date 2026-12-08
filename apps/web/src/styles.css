@@ -1245,3 +1245,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .account-type-option.selected{border:2px solid #0878c9;background:#eaf5ff;box-shadow:0 0 0 3px #0878c91a}
 .account-type-hint{margin:0;color:#60758b;font-size:12px}
 @media(max-width:560px){.account-type-picker{padding:11px}.account-type-options{gap:6px}.account-type-option{min-height:112px;padding:10px 4px}.account-type-option strong{font-size:12px}.account-type-option small{font-size:10px}}
+
+
+/* 2026-12-08: stable three-vehicle hero row and usable social links on every screen. */
+.approved-entry-vehicles{grid-template-columns:repeat(3,minmax(0,1fr)) !important;align-items:stretch !important;gap:clamp(5px,1vw,12px) !important}
+.approved-entry-vehicles img,.approved-entry-vehicles img+img{display:block !important;width:100% !important;height:100% !important;min-width:0 !important;max-height:none !important;object-fit:contain !important;object-position:center bottom !important;padding:5px !important;background:#f5f9fd !important;border:1px solid #d8e6f2;border-radius:13px !important}
+.entry-social-nav{display:flex;flex-wrap:wrap !important;align-items:center;justify-content:center;gap:7px !important;max-width:100%}
+.entry-social-nav a{flex:0 0 35px;min-width:35px;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s}
+.entry-social-nav a:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.approved-login-social .social-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px}
+.approved-login-social .social-links a{flex:0 0 42px;width:42px;height:42px;min-width:42px;text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s}
+.approved-login-social .social-links a:hover{transform:translateY(-2px);filter:brightness(1.08)}
+@media(max-width:900px){.approved-entry-vehicles{height:40% !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important}.approved-entry-vehicles img,.approved-entry-vehicles img+img{height:100% !important;max-height:none !important}}
+@media(max-width:600px){.approved-entry-visual{min-height:500px}.approved-entry-vehicles{height:38% !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;padding:0 7px 7px !important;gap:5px !important}.approved-entry-vehicles img,.approved-entry-vehicles img+img{padding:3px !important;border-radius:9px !important}.entry-social-nav{gap:6px !important}.entry-social-nav a{width:33px;height:33px;flex-basis:33px;min-width:33px}}
