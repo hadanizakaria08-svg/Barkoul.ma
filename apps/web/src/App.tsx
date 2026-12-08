@@ -131,11 +131,10 @@ const todayLocal = () => {
 };
 
 function isPasskeyOriginConfigured(): boolean {
-  // Passkeys belong to the final Barkoul.ma relying-party domain.
-  // Preview and legacy GitHub Pages origins must never start a WebAuthn ceremony.
+  // Supabase is still configured for the legacy GitHub Pages RP ID/origin.
+  // Keep ceremonies restricted to that exact origin until Supabase is migrated.
   return window.isSecureContext
-    && (window.location.hostname === "barkoul.ma"
-      || window.location.hostname === "www.barkoul.ma");
+    && window.location.origin === "https://hadanizakaria08-svg.github.io";
 }
 
 function passkeyOriginNotice(): string {
