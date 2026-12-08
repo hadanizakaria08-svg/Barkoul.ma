@@ -115,3 +115,7 @@
 - تنفيذ الاتصال والوثائق والعمولات كعمليات خادمية/معاملات موثوقة.
 - اختبار مزود الدفع في وضع sandbox فقط بعد اختيار وموافقة.
 - لا تنشر أو تطبق migration على الإنتاج دون موافقة صريحة.
+
+## Official contact address
+
+The official public contact address for Barkoul.ma is **contact.barkoul@gmail.com**. Use this address in public contact materials; authentication-account email and transactional email sender settings are managed separately and must be verified with their providers before changing.
