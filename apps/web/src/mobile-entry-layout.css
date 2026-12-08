@@ -89,3 +89,37 @@
   .approved-entry-vehicles img,
   .approved-entry-vehicles img + img { height: 88px !important; }
 }
+
+/* Keep the login panel in a separate, tappable row on narrow screens. */
+@media (max-width: 900px) {
+  .approved-entry-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .approved-login-card {
+    position: relative !important;
+    z-index: 5 !important;
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    align-self: stretch !important;
+    pointer-events: auto !important;
+    isolation: isolate !important;
+  }
+  .approved-login-form,
+  .approved-login-form button,
+  .approved-login-form input,
+  .approved-login-card button {
+    position: relative !important;
+    z-index: 6 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+}
