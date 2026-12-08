@@ -738,7 +738,7 @@ export default function App() {
               <a className="button button-primary" href="?page=services">الدخول إلى الموقع</a>
             </div> : <>
               <div className="approved-login-heading"><span aria-hidden="true">♙</span><h1 id="entry-account-title">{recoveryMode ? "تعيين كلمة مرور جديدة" : resetMode ? "استعادة كلمة المرور" : authMode === "login" ? "تسجيل الدخول" : "إنشاء حساب جديد"}</h1></div>
-              {!recoveryMode && !resetMode && <div className="account-type-picker" role="group" aria-label="نوع الحساب">
+              {!recoveryMode && !resetMode && authMode === "signup" && <div className="account-type-picker" role="group" aria-label="نوع الحساب">
                 <h2>قبل المتابعة، اختر نوع حسابك</h2>
                 <div className="account-type-options">
                   <button type="button" className={selectedAccountType==="driver"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="driver"} onClick={()=>{setSelectedAccountType("driver");setAuthMode("signup");setAuthMessage("");}}><span aria-hidden="true">🚚</span><strong>أنا سائق</strong><small>أستقبل طلبات نقل الشحنات</small></button>
