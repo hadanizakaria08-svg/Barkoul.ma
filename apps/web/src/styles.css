@@ -962,7 +962,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   width:100%!important;
   min-width:0!important;
   height:clamp(110px,15vw,190px)!important;
-  object-fit:cover!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#eaf5fd!important;
+  padding:4px!important;
   border-radius:12px!important;
 }
 @media(max-width:600px){
