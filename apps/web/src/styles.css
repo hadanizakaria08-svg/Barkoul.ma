@@ -1403,3 +1403,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   aspect-ratio:4 / 3;
   background:#f4f8fd;
 }
+
+
+/* Shared vehicle image treatment: consistent proportions without cropping or stretching. */
+.cargo-vehicle-image {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
+  background: #f2f7fb;
+  border-radius: 14px;
+}

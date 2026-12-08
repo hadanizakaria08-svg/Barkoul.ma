@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ProfileRole } from "@barkoul/domain";
 import { getSupabase } from "@barkoul/data";
+import { vehiclePhotoFor } from "./vehiclePhotos";
 
 interface AdminRoomProps {
   user: { id: string } | null;
@@ -30,12 +31,6 @@ interface RoleRequest {
 }
 
 
-function vehiclePhotoFor(type?: string | null) {
-  const value = (type ?? "").toLowerCase();
-  if (value.includes("حافلة") || value.includes("bus")) return "https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg";
-  if (value.includes("صغير") || value.includes("متوسط") || value.includes("npr") || value.includes("box")) return "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg";
-  return "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg";
-}
 
 
 export default function AdminRoom({
@@ -231,9 +226,9 @@ export default function AdminRoom({
           <p>مركز مراقبة Barkoul.ma وإدارة عمليات النقل في المغرب</p>
         </div>
         <div className="owner-hero-vehicles" aria-label="مركبات النقل">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg" alt="شاحنة كبيرة"/>
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg" alt="شاحنة متوسطة"/>
-          <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg" alt="حافلة"/>
+          <img src={vehiclePhotoFor("شاحنة كبيرة")} alt="شاحنة كبيرة"/>
+          <img src={vehiclePhotoFor("شاحنة صغيرة")} alt="شاحنة متوسطة"/>
+          <img src={vehiclePhotoFor("حافلة سياحية")} alt="حافلة"/>
         </div>
       </section>
       <nav className="owner-admin-nav" aria-label="أقسام غرفة المدير">
