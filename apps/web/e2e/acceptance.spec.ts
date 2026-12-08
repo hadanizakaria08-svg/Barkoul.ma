@@ -10,6 +10,7 @@ test("renders the approved Arabic RTL welcome screen with Morocco map, truck, bu
   await expect(page.getByRole("img", { name: "خريطة المغرب" })).toBeVisible();
   await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
   await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
+  await expect(page.locator(".account-type-picker")).toHaveCount(0);
   await expect(page.getByLabel("البريد الإلكتروني")).toBeVisible();
   await expect(page.getByRole("link", { name: "تصفح خدمات الموقع كزائر" })).toHaveAttribute("href", "?page=services");
 });
