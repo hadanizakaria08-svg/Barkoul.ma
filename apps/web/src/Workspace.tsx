@@ -27,10 +27,24 @@ function OfferCard({cargo,userId,onSent,canOffer}:{cargo:Cargo;userId:string;onS
     {message&&<p className="form-message" role="status">{message}</p>}</form>;
 }
 
+function TripReviewForm({trip,busy,onSubmit}:{trip:Row;busy:boolean;onSubmit:(trip:Row,rating:number,message:string)=>void}){
+  const [rating,setRating]=useState(5);
+  const [reviewMessage,setReviewMessage]=useState("");
+  return <form className="trip-review-form" onSubmit={e=>{e.preventDefault();onSubmit(trip,rating,reviewMessage);}}>
+    <h4>قيّم السائق</h4><p className="muted">اختر من نجمة إلى خمس نجوم واكتب ملاحظتك إن أردت.</p>
+    <div className="trip-review-stars" role="radiogroup" aria-label="تقييم السائق من نجمة إلى خمس نجوم">
+      {[1,2,3,4,5].map(value=><button key={value} type="button" className={value<=rating?"trip-review-star selected":"trip-review-star"} aria-label={value+" من 5"} aria-pressed={rating===value} onClick={()=>setRating(value)}>★</button>)}
+      <span>{rating}/5</span>
+    </div>
+    <label>رسالتك للسائق<textarea maxLength={1000} rows={3} value={reviewMessage} onChange={e=>setReviewMessage(e.target.value)} placeholder="اكتب رأيك في التعامل وجودة الخدمة…"/></label>
+    <button className="button button-primary" type="submit" disabled={busy}>إرسال التقييم</button>
+  </form>;
+}
+
 export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
   const [cargos,setCargos]=useState<Row[]>([]); const [offers,setOffers]=useState<Row[]>([]);
   const [incoming,setIncoming]=useState<Row[]>([]); const [trips,setTrips]=useState<Row[]>([]);
-  const [documents,setDocuments]=useState<Row[]>([]); const [charges,setCharges]=useState<Row[]>([]);
+  const [documents,setDocuments]=useState<Row[]>([]); const [charges,setCharges]=useState<Row[]>([]); const [reviews,setReviews]=useState<Row[]>([]);
   const [profile,setProfile]=useState({full_name:"",phone:""});
   const [contacts,setContacts]=useState<Record<number,{full_name:string|null;phone:string|null;role:string|null}>>({});
   const [busy,setBusy]=useState(false); const [message,setMessage]=useState("");
@@ -55,7 +69,7 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
     if (requestVersion !== loadVersion.current) return;
     if(cargoRes.error||offerRes.error||tripRes.error||docRes.error||profileRes.error||chargeRes.error)throw new Error("تعذر تحميل بعض بيانات الحساب.");
     const mine=cargoRes.data??[]; setCargos(mine); setOffers(offerRes.data??[]);
-    setTrips(tripRes.data??[]); setDocuments(docRes.data??[]); setCharges(chargeRes.data??[]);
+    setTrips(tripRes.data??[]); setDocuments(docRes.data??[]); setCharges(chargeRes.data??[]);\n    const tripIds=(tripRes.data??[]).map((trip:any)=>trip.id);\n    if(tripIds.length){const reviewRes=await db.from("trip_reviews").select("id,trip_id,reviewer_id,driver_id,rating,message,created_at").in("trip_id",tripIds);if(reviewRes.error)throw reviewRes.error;if(requestVersion!==loadVersion.current)return;setReviews(reviewRes.data??[]);}else setReviews([]);
     setProfile({full_name:profileRes.data?.full_name??"",phone:profileRes.data?.phone??""});
     if(mine.length){
       const inc=await db.from("negotiations").select("id,cargo_id,proposer_id,proposed_price_mad,message,status,created_at").in("cargo_id",mine.map((x:any)=>x.id)).order("created_at",{ascending:false});
@@ -86,6 +100,19 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
       loadVersion.current += 1;
     };
   },[load]);
+
+  async function submitDriverReview(trip:Row,rating:number,reviewMessage:string){
+    if(!db||role!=="owner"||trip.owner_id!==userId||trip.status!=="delivered"||!trip.driver_id){setMessage("التقييم متاح لصاحب الرحلة بعد تأكيد التسليم فقط.");return;}
+    if(!Number.isInteger(rating)||rating<1||rating>5||reviewMessage.trim().length>1000){setMessage("اختر تقييماً من نجمة إلى خمس نجوم.");return;}
+    setBusy(true);setMessage("");
+    try{
+      const {error}=await db.from("trip_reviews").insert({trip_id:trip.id,reviewer_id:userId,driver_id:trip.driver_id,rating,message:reviewMessage.trim()||null});
+      if(error)throw error;
+      setMessage("شكراً لك، تم إرسال تقييم السائق بنجاح.");
+      await load();
+    }catch{setMessage("تعذر حفظ التقييم. ربما سبق أن قيّمت هذا السائق لهذه الرحلة.");}
+    finally{setBusy(false);}
+  }
 
   async function cancelCargo(id:number){
     if(!db)return;setBusy(true);setMessage("");
@@ -204,6 +231,10 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
           {t.status==="in_transit"&&t.driver_id===userId&&<button className="button button-primary" disabled={busy} onClick={()=>void progress(t,"delivered",true)}>تأكيد التسليم</button>}
           {(t.status==="agreed"||t.status==="loading")&&<button className="button button-outline" disabled={busy} onClick={()=>void progress(t,"cancelled")}>إلغاء الرحلة</button>}
         </div>
+        {role==="owner"&&t.status==="delivered"&&t.driver_id&&<div className="trip-review-panel">
+          {reviews.some(r=>r.trip_id===t.id&&r.reviewer_id===userId)?<p className="form-message">تقييمك للسائق: {"★".repeat(Number(reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.rating||0))} · {reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.message||"دون رسالة"}</p>:<TripReviewForm trip={t} busy={busy} onSubmit={submitDriverReview}/>}
+        </div>}
+        {role==="driver"&&reviews.filter(r=>r.trip_id===t.id).map(r=><p className="form-message" key={r.id}>تقييم الزبون: {"★".repeat(Number(r.rating))}{"☆".repeat(5-Number(r.rating))} · {r.message||"دون رسالة"}</p>)}
         {contacts[t.id]&&<p className="form-message">الاسم: {contacts[t.id].full_name||"غير متوفر"} · الهاتف: {contacts[t.id].phone||"لم يضف رقمه بعد"}</p>}
       </article>)}
     </div>
