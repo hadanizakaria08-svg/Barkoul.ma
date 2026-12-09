@@ -32,9 +32,9 @@ Deno.serve(async(req:Request)=>{
  if(targetError)return reply(500,{error:"تعذر التحقق من حساب السائق؛ أوقفنا العملية."},origin);
  if(!target)return reply(404,{error:"لم يتم العثور على حساب سائق."},origin);
  // Fail closed: preserve every operational, financial, identity, and review record.
- const checks=[["cargos","owner_id"],["cargos","driver_id"],["trips","driver_id"],["trips","owner_id"],["negotiations","proposer_id"],["commission_charges","payer_id"],["profile_role_requests","user_id"],["profile_role_requests","reviewed_by"],["trip_reviews","reviewer_id"],["trip_reviews","driver_id"]] as const;
+ const checks=[["cargos","owner_id"],["trips","driver_id"],["trips","owner_id"],["negotiations","proposer_id"],["commission_charges","payer_id"],["profile_role_requests","user_id"],["profile_role_requests","reviewed_by"],["trip_reviews","reviewer_id"],["trip_reviews","driver_id"]] as const;
  for(const [table,column] of checks){
-  const {data,error}=await admin.from(table).select("*").eq(column,target.id).limit(1);
+  const {data,error}=await admin.from(table).select("id").eq(column,target.id).limit(1);
   if(error)return reply(500,{error:"تعذر فحص ارتباطات السائق؛ أوقفنا العملية دون أي حذف."},origin);
   if(data?.length)return reply(409,{error:"هذا الحساب مرتبط بسجلات تشغيلية أو مالية أو تقييمات؛ تم منع الحذف حفاظاً على البيانات."},origin);
  }
