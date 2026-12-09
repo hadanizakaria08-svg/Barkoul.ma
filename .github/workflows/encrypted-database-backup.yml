@@ -1,0 +1,83 @@
+name: Encrypted database backups
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: barkoul-database-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check required backup secrets
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          AGE_RECIPIENT: ${{ secrets.AGE_RECIPIENT }}
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in SUPABASE_DB_URL AGE_RECIPIENT RCLONE_CONFIG_B64; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing repository secret: $name"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Install PostgreSQL client and age
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client age
+
+      - name: Create and encrypt logical backup
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          AGE_RECIPIENT: ${{ secrets.AGE_RECIPIENT }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/barkoul-backup"
+          trap 'rm -rf "$RUNNER_TEMP/barkoul-backup"' EXIT
+          pg_dump --no-owner --no-privileges --format=custom "$SUPABASE_DB_URL" \
+            --file "$RUNNER_TEMP/barkoul-backup/database.dump"
+          age --recipient "$AGE_RECIPIENT" \
+            --output "$RUNNER_TEMP/barkoul-backup/database.dump.age" \
+            "$RUNNER_TEMP/barkoul-backup/database.dump"
+          rm -f "$RUNNER_TEMP/barkoul-backup/database.dump"
+          cd "$RUNNER_TEMP/barkoul-backup"
+          sha256sum database.dump.age > SHA256SUMS
+          printf '%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > BACKUP_CREATED_UTC
+
+      - name: Upload encrypted backup to Google Drive
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+        run: |
+          set -euo pipefail
+          sudo -v
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          mkdir -p "$HOME/.config/rclone"
+          printf '%s' "$RCLONE_CONFIG_B64" | base64 --decode > "$HOME/.config/rclone/rclone.conf"
+          chmod 600 "$HOME/.config/rclone/rclone.conf"
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          rclone copy "$RUNNER_TEMP/barkoul-backup" "gdrive:Barkoul-ma-backups/$stamp" \
+            --immutable --transfers 2 --checkers 2 --retries 3
+          rclone check "$RUNNER_TEMP/barkoul-backup" "gdrive:Barkoul-ma-backups/$stamp" \
+            --one-way --download
+
+      - name: Keep short-lived encrypted recovery copy
+        uses: actions/upload-artifact@v4
+        with:
+          name: barkoul-encrypted-db-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/barkoul-backup/
+          if-no-files-found: error
+          retention-days: 7
