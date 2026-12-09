@@ -23,7 +23,7 @@ test("event envelope accepts allowlisted metadata and redacts by omission", () =
   const event = createSecurityEvent({
     source: "auth", eventType: "login_failed", severity: "medium",
     subjectPseudonym: SUBJECT, decision: "observe-only",
-    metadata: { attemptCount: 3, routeFingerprint: "abc123", statusCode: 401 }
+    metadata: { attemptCount: 3, routeFingerprint: "abcdef0123456789", statusCode: 401 }
   }, "2026-12-09T10:00:00.000Z");
   assert.equal(event.metadata.attemptCount, 3);
   assert.equal("password" in event.metadata, false);
