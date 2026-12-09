@@ -174,6 +174,17 @@ export default function AdminRoom({
   }
 
   useEffect(() => {
+    setAdminStepUpAt(null);
+    setAdminStepUpMessage("");
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (adminStepUpAt === null) return;
+    const timeout = window.setTimeout(() => setAdminStepUpAt(null), 5 * 60 * 1000);
+    return () => window.clearTimeout(timeout);
+  }, [adminStepUpAt]);
+
+  useEffect(() => {
     if (user && profileRole === "admin") { void loadRequests(); void loadAdminData(); }
     if (user?.id === "a3b23013-76e3-4132-9983-c30230b859b0") { void loadOwnerAccounts(); }
   }, [user?.id, profileRole, loadRequests, loadAdminData, loadOwnerAccounts]);
