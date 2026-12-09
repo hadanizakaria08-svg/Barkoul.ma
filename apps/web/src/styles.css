@@ -1441,3 +1441,23 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-evidence-list time{color:#60758b}
 .owner-evidence-list code{font-size:11px;color:#315b82}
 @media(max-width:700px){.owner-evidence-list li{grid-template-columns:1fr auto}.owner-evidence-list code{grid-column:1/-1}}
+
+
+/* Image-first admin navigation: large tap targets and clear owner actions. */
+.admin-visual-menu{margin:18px 0 22px;padding:clamp(14px,2vw,22px);border:1px solid #d8e5f2;border-radius:20px;background:#fff;box-shadow:0 8px 24px #173d680a}
+.admin-visual-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.admin-visual-menu-heading h2{margin:3px 0 5px;color:#123d66;font-size:clamp(19px,2.2vw,25px)}
+.admin-visual-menu-heading p:not(.eyebrow){margin:0;color:#60758b;font-size:13px}
+.admin-visual-actions{display:flex;flex-wrap:wrap;gap:8px}
+.admin-visual-actions .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;text-decoration:none;font-weight:850}
+.admin-visual-actions .button-danger{border:1px solid #f0c8c8;border-radius:10px;background:#fff2f2;color:#a32121}
+.admin-visual-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.admin-visual-tile{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #dce7f2;border-radius:15px;background:#f8fbff;color:#173b60;text-decoration:none;transition:transform .16s,border-color .16s,box-shadow .16s}
+.admin-visual-tile:hover,.admin-visual-tile:focus-visible{transform:translateY(-2px);border-color:#83b7e5;box-shadow:0 9px 22px #173d6817;outline:none}
+.admin-visual-tile img{display:block;width:100%;height:clamp(105px,13vw,155px);padding:8px;object-fit:contain;background:linear-gradient(135deg,#eaf4fc,#f8fbff);border-bottom:1px solid #e0eaf4}
+.admin-visual-tile>span{display:grid;gap:4px;padding:12px 13px 7px}
+.admin-visual-tile strong{font-size:16px;font-weight:950}
+.admin-visual-tile small{color:#60758b;font-size:12px;line-height:1.5}
+.admin-visual-tile>b{margin:auto 13px 12px;color:#0873bd;font-size:12px}
+@media(max-width:900px){.admin-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-visual-menu-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.admin-visual-grid{gap:9px}.admin-visual-tile img{height:105px}.admin-visual-tile>span{padding:9px}.admin-visual-tile strong{font-size:14px}.admin-visual-tile small{font-size:11px}.admin-visual-actions{width:100%}.admin-visual-actions .button{flex:1}}
