@@ -48,10 +48,25 @@ export function createSecurityEvent(input, now = new Date().toISOString()) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new TypeError("Metadata must be an object");
   for (const [key, value] of Object.entries(raw).slice(0, 16)) {
     if (!META_KEYS.has(key)) throw new TypeError("Metadata key is not allowlisted");
-    if (typeof value === "string") metadata[key] = value.slice(0, 96);
-    else if (typeof value === "number" && Number.isFinite(value)) metadata[key] = value;
-    else if (typeof value === "boolean") metadata[key] = value;
-    else throw new TypeError("Metadata values must be short scalar values");
+    if (["ruleId", "routeFingerprint", "backupId", "checksum", "reasonCode", "assetKind"].includes(key)) {
+      if (typeof value !== "string" || value.length > 96) throw new TypeError("Invalid metadata string");
+      const valid =
+        (key === "ruleId" && /^[A-Z0-9_-]{2,48}$/.test(value)) ||
+        (key === "routeFingerprint" && /^[a-f0-9]{16,64}$/.test(value)) ||
+        (key === "backupId" && /^[a-zA-Z0-9_-]{3,80}$/.test(value)) ||
+        (key === "checksum" && /^[a-f0-9]{64}$/.test(value)) ||
+        (key === "reasonCode" && REASONS.has(value)) ||
+        (key === "assetKind" && /^(document|image|backup|module|record)$/.test(value));
+      if (!valid) throw new TypeError("Metadata string does not match its allowlisted format");
+      metadata[key] = value;
+    } else if (["statusCode", "attemptCount", "windowSeconds"].includes(key)) {
+      if (!Number.isInteger(value) || value < 0 || value > 1_000_000) throw new TypeError("Invalid numeric metadata");
+      metadata[key] = value;
+    } else if (key === "synthetic" && typeof value === "boolean") {
+      metadata[key] = value;
+    } else {
+      throw new TypeError("Metadata value type is not allowed for this key");
+    }
   }
   if (input.eventType === "decoy_access" && metadata.synthetic !== true) {
     throw new TypeError("Decoy events must be explicitly synthetic");
