@@ -31,6 +31,7 @@ function phoneDigits(value:string|null|undefined){
   let digits=(value??"").replace(/\D/g,"");
   if(digits.startsWith("00"))digits=digits.slice(2);
   if(digits.startsWith("0")&&digits.length===10)digits="212"+digits.slice(1);
+  else if(digits.length===9)digits="212"+digits;
   return digits;
 }
 
@@ -38,7 +39,7 @@ function TripReviewForm({trip,busy,onSubmit}:{trip:Row;busy:boolean;onSubmit:(tr
   const [rating,setRating]=useState(5);
   const [reviewMessage,setReviewMessage]=useState("");
   return <form className="trip-review-form" onSubmit={e=>{e.preventDefault();onSubmit(trip,rating,reviewMessage);}}>
-    <h4>قيّم الخدمة والسائق</h4><p className="muted">اختر من نجمة إلى خمس نجوم واكتب ملاحظتك إن أردت.</p>
+    <h4>تقييم الرحلة</h4><p className="muted">قيّم الخدمة والسائق من نجمة إلى خمس نجوم، ويمكنك إضافة ملاحظة اختيارية.</p>
     <div className="trip-review-stars" role="radiogroup" aria-label="تقييم السائق من نجمة إلى خمس نجوم">
       {[1,2,3,4,5].map(value=><button key={value} type="button" className={value<=rating?"trip-review-star selected":"trip-review-star"} aria-label={value+" من 5"} aria-pressed={rating===value} onClick={()=>setRating(value)}>★</button>)}
       <span>{rating}/5</span>
@@ -232,9 +233,9 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
     <div className="workspace-block"><h3>رحلاتي</h3>
       {trips.length===0?<p className="empty">لا توجد رحلات مرتبطة بحسابك حالياً.</p>:trips.map(t=><article className="cargo-card" key={t.id}>
         <img className="cargo-vehicle-image" src={vehiclePhotoFor(t.cargo?.truck_type)} alt={t.cargo?.truck_type || "مركبة الرحلة"} loading="lazy" decoding="async"/>
-        <h3>الرحلة #{t.id}</h3><p>{tripLabels[t.status]??t.status} · {Number(t.agreed_price_mad).toLocaleString("ar-MA")} درهم</p>{role==="owner"&&t.status!=="delivered"&&t.status!=="cancelled"&&<p className="muted">سيظهر نموذج تقييم الرحلة بعد تأكيد التسليم.</p>}
+        <h3>الرحلة #{t.id}</h3><p>{tripLabels[t.status]??t.status} · {Number(t.agreed_price_mad).toLocaleString("ar-MA")} درهم</p>{role==="owner"&&t.status!=="delivered"&&t.status!=="cancelled"&&<div className="trip-review-panel"><strong>تقييم الرحلة</strong><p className="muted">سيظهر نموذج التقييم هنا مباشرة بعد تأكيد تسليم الشحنة.</p></div>}
         {t.last_latitude!=null&&<p className="muted">آخر موقع: {t.last_latitude.toFixed(5)}, {t.last_longitude.toFixed(5)}</p>}
-        <div className="hero-actions"><button className="button button-light" disabled={busy} onClick={()=>void revealContact(t.id)}>عرض رقم الزبون والاتصال والرسائل</button>
+        <div className="hero-actions"><button type="button" className="button button-light" disabled={busy} onClick={()=>void revealContact(t.id)}>{role==="owner"?"إظهار رقم السائق ووسائل الاتصال":"إظهار رقم الزبون ووسائل الاتصال"}</button>
           {t.status==="agreed"&&<button className="button button-primary" disabled={busy} onClick={()=>void progress(t,"loading")}>بدء التحميل</button>}
           {t.status==="loading"&&t.driver_id===userId&&<button className="button button-primary" disabled={busy} onClick={()=>void progress(t,"in_transit",true)}>بدء الرحلة وإرسال موقعي</button>}
           {t.status==="in_transit"&&t.driver_id===userId&&<button className="button button-primary" disabled={busy} onClick={()=>void progress(t,"delivered",true)}>تأكيد التسليم</button>}
@@ -244,7 +245,7 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
           {reviews.some(r=>r.trip_id===t.id&&r.reviewer_id===userId)?<p className="form-message">تقييم رحلتك: {"★".repeat(Number(reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.rating||0))} · {reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.message||"دون رسالة"}</p>:<TripReviewForm trip={t} busy={busy} onSubmit={submitDriverReview}/>}
         </div>}
         {role==="driver"&&reviews.filter(r=>r.trip_id===t.id).map(r=><p className="form-message" key={r.id}>تقييم الزبون: {"★".repeat(Number(r.rating))}{"☆".repeat(5-Number(r.rating))} · {r.message||"دون رسالة"}</p>)}
-        {contacts[t.id]&&<div className="trip-contact-panel"><p className="form-message">الاسم: {contacts[t.id].full_name||"غير متوفر"} · الهاتف: {contacts[t.id].phone||"لم يضف رقمه بعد"}</p>{contacts[t.id].phone&&<div className="hero-actions"><a className="button button-primary" href={"tel:"+contacts[t.id].phone}>اتصال بالزبون</a>{phoneDigits(contacts[t.id].phone).length>=8&&<a className="button button-outline" href={"https://wa.me/"+phoneDigits(contacts[t.id].phone)+"?text="+encodeURIComponent("السلام عليكم، أتواصل معك بخصوص الرحلة رقم "+t.id+" على Barkoul.ma.")} target="_blank" rel="noopener noreferrer">كتابة رسالة للزبون عبر واتساب</a>}</div>}</div>}
+        {contacts[t.id]&&<div className="trip-contact-panel"><p className="form-message">بيانات {role==="owner"?"السائق":"الزبون"} · الاسم: {contacts[t.id].full_name||"غير متوفر"} · الهاتف: {contacts[t.id].phone||"لم يضف رقمه بعد"}</p>{contacts[t.id].phone&&<div className="hero-actions">{phoneDigits(contacts[t.id].phone).length>=9&&<a className="button button-primary" href={"tel:+"+phoneDigits(contacts[t.id].phone)}>{role==="owner"?"اتصال بالسائق":"اتصال بالزبون"}</a>}{/^212[5-7]\d{8}$/.test(phoneDigits(contacts[t.id].phone))&&<a className="button button-outline" href={"https://wa.me/"+phoneDigits(contacts[t.id].phone)+"?text="+encodeURIComponent("السلام عليكم، أتواصل معك بخصوص الرحلة رقم "+t.id+" على Barkoul.ma.")} target="_blank" rel="noopener noreferrer">{role==="owner"?"كتابة رسالة للسائق عبر واتساب":"كتابة رسالة للزبون عبر واتساب"}</a>}</div>}</div>}
       </article>)}
     </div>
     {message&&<p className="form-message" role="status">{message}</p>}
