@@ -232,19 +232,19 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
     <div className="workspace-block"><h3>رحلاتي</h3>
       {trips.length===0?<p className="empty">لا توجد رحلات مرتبطة بحسابك حالياً.</p>:trips.map(t=><article className="cargo-card" key={t.id}>
         <img className="cargo-vehicle-image" src={vehiclePhotoFor(t.cargo?.truck_type)} alt={t.cargo?.truck_type || "مركبة الرحلة"} loading="lazy" decoding="async"/>
-        <h3>الرحلة #{t.id}</h3><p>{tripLabels[t.status]??t.status} · {Number(t.agreed_price_mad).toLocaleString("ar-MA")} درهم</p>
+        <h3>الرحلة #{t.id}</h3><p>{tripLabels[t.status]??t.status} · {Number(t.agreed_price_mad).toLocaleString("ar-MA")} درهم</p>{role==="owner"&&t.status!=="delivered"&&t.status!=="cancelled"&&<p className="muted">سيظهر نموذج تقييم الرحلة بعد تأكيد التسليم.</p>}
         {t.last_latitude!=null&&<p className="muted">آخر موقع: {t.last_latitude.toFixed(5)}, {t.last_longitude.toFixed(5)}</p>}
-        <div className="hero-actions"><button className="button button-light" disabled={busy} onClick={()=>void revealContact(t.id)}>بيانات الطرف الآخر</button>
+        <div className="hero-actions"><button className="button button-light" disabled={busy} onClick={()=>void revealContact(t.id)}>عرض رقم الزبون والاتصال والرسائل</button>
           {t.status==="agreed"&&<button className="button button-primary" disabled={busy} onClick={()=>void progress(t,"loading")}>بدء التحميل</button>}
           {t.status==="loading"&&t.driver_id===userId&&<button className="button button-primary" disabled={busy} onClick={()=>void progress(t,"in_transit",true)}>بدء الرحلة وإرسال موقعي</button>}
           {t.status==="in_transit"&&t.driver_id===userId&&<button className="button button-primary" disabled={busy} onClick={()=>void progress(t,"delivered",true)}>تأكيد التسليم</button>}
           {(t.status==="agreed"||t.status==="loading")&&<button className="button button-outline" disabled={busy} onClick={()=>void progress(t,"cancelled")}>إلغاء الرحلة</button>}
         </div>
         {role==="owner"&&t.status==="delivered"&&t.driver_id&&<div className="trip-review-panel">
-          {reviews.some(r=>r.trip_id===t.id&&r.reviewer_id===userId)?<p className="form-message">تقييمك للسائق: {"★".repeat(Number(reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.rating||0))} · {reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.message||"دون رسالة"}</p>:<TripReviewForm trip={t} busy={busy} onSubmit={submitDriverReview}/>}
+          {reviews.some(r=>r.trip_id===t.id&&r.reviewer_id===userId)?<p className="form-message">تقييم رحلتك: {"★".repeat(Number(reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.rating||0))} · {reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.message||"دون رسالة"}</p>:<TripReviewForm trip={t} busy={busy} onSubmit={submitDriverReview}/>}
         </div>}
         {role==="driver"&&reviews.filter(r=>r.trip_id===t.id).map(r=><p className="form-message" key={r.id}>تقييم الزبون: {"★".repeat(Number(r.rating))}{"☆".repeat(5-Number(r.rating))} · {r.message||"دون رسالة"}</p>)}
-        {contacts[t.id]&&<div className="trip-contact-panel"><p className="form-message">الاسم: {contacts[t.id].full_name||"غير متوفر"} · الهاتف: {contacts[t.id].phone||"لم يضف رقمه بعد"}</p>{contacts[t.id].phone&&<div className="hero-actions"><a className="button button-primary" href={"tel:"+contacts[t.id].phone}>اتصال بالطرف الآخر</a>{phoneDigits(contacts[t.id].phone).length>=8&&<a className="button button-outline" href={"https://wa.me/"+phoneDigits(contacts[t.id].phone)} target="_blank" rel="noopener noreferrer">مراسلة عبر واتساب</a>}</div>}</div>}
+        {contacts[t.id]&&<div className="trip-contact-panel"><p className="form-message">الاسم: {contacts[t.id].full_name||"غير متوفر"} · الهاتف: {contacts[t.id].phone||"لم يضف رقمه بعد"}</p>{contacts[t.id].phone&&<div className="hero-actions"><a className="button button-primary" href={"tel:"+contacts[t.id].phone}>اتصال بالزبون</a>{phoneDigits(contacts[t.id].phone).length>=8&&<a className="button button-outline" href={"https://wa.me/"+phoneDigits(contacts[t.id].phone)+"?text="+encodeURIComponent("السلام عليكم، أتواصل معك بخصوص الرحلة رقم "+t.id+" على Barkoul.ma.")} target="_blank" rel="noopener noreferrer">كتابة رسالة للزبون عبر واتساب</a>}</div>}</div>}
       </article>)}
     </div>
     {message&&<p className="form-message" role="status">{message}</p>}
