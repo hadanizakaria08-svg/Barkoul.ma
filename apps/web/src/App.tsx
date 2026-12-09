@@ -708,6 +708,9 @@ export default function App() {
             </form>
           </section>
         )}
+        {user && (profileRole === "owner" || profileRole === "driver") && (
+          <Workspace key={user.id} userId={user.id} role={profileRole} openCargos={cargos}/>
+        )}
       </main>
       <footer className="reference-footer"><strong>Barkoul.ma <span>—</span> معاً نحو نقل أسهل وأسرع</strong></footer>
     </div>;
