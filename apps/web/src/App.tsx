@@ -619,7 +619,7 @@ export default function App() {
         <p className="eyebrow">Barkoul Phantom · بيئة بيانات تجريبية</p>
         <h1>سجل النظام</h1>
         <p>{phantomMessage}</p>
-        {phantomData && <pre dir="ltr" style={{ textAlign: "left", whiteSpace: "pre-wrap", overflowWrap: "anywhere", background: "#f4f6f8", color: "#17212b", padding: "1rem", borderRadius: "0.75rem" }}>{JSON.stringify(phantomData, null, 2)}</pre>}
+        {phantomData !== null ? <pre dir="ltr" style={{ textAlign: "left", whiteSpace: "pre-wrap", overflowWrap: "anywhere", background: "#f4f6f8", color: "#17212b", padding: "1rem", borderRadius: "0.75rem" }}>{JSON.stringify(phantomData, null, 2)}</pre> : null}
         <p className="muted">هذه بيانات اصطناعية لا تمثل حسابات أو شحنات حقيقية.</p>
         <a className="button button-light" href="./">العودة إلى المنصة</a>
       </section>
