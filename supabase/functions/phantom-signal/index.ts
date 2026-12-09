@@ -3,7 +3,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const allowedOrigins = new Set([
   "https://hadanizakaria08-svg.github.io",
-  "https://barkoul.ma",
+  "https://barkoul-ma-3ik.pages.dev",
+  "https://feat-rebuild-auth-experience.barkoul-ma-3ik.pages.dev",
 ]);
 const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type",
