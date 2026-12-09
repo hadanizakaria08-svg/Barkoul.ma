@@ -10,7 +10,7 @@ export default function DriverManagement() {
   const [confirmation,setConfirmation]=useState("");
   const call = async (body:Record<string,unknown>) => {
     const db=getSupabase(); if(!db) throw new Error("خدمة الحسابات غير متاحة.");
-    const {data,error}=await db.functions.invoke("owner-account-control",{body});
+    const {data,error}=await db.functions.invoke("owner-driver-control",{body});
     if(error) throw new Error("تعذر الاتصال بخدمة إدارة الحسابات. تحقق من تسجيل دخول المالك ثم أعد المحاولة.");
     if(data?.error) throw new Error(String(data.error));
     return data;
@@ -19,14 +19,14 @@ export default function DriverManagement() {
     setBusy(true);setMessage("");
     try {
       const data=await call({action:"list"});
-      setDrivers(((data?.accounts??[]) as Driver[]).filter(d=>d.role==="driver"));
+      setDrivers(((data?.drivers??[]) as Driver[]).filter(d=>d.role==="driver"));
     } catch(e) {
       setMessage(e instanceof Error?e.message:"تعذر تحميل السائقين.");
     } finally { setBusy(false); }
   },[]);
   useEffect(()=>{void load();},[load]);
   async function removeSelected() {
-    if(!selected || confirmation!=="حذف نهائياً") return;
+    if(!selected || confirmation!=="حذف السائق") return;
     setBusy(true);setMessage("");
     try {
       const data=await call({action:"delete",userId:selected,confirmation});
@@ -61,10 +61,10 @@ export default function DriverManagement() {
           {drivers.map(d=><option key={d.id} value={d.id}>{d.full_name||d.phone||d.id.slice(0,8)} · {d.id.slice(0,8)}</option>)}
         </select>
       </label>
-      <label>اكتب حرفياً: حذف نهائياً
-        <input value={confirmation} onChange={e=>setConfirmation(e.target.value)} placeholder="حذف نهائياً"/>
+      <label>اكتب حرفياً: حذف السائق
+        <input value={confirmation} onChange={e=>setConfirmation(e.target.value)} placeholder="حذف السائق"/>
       </label>
-      <button className="button button-outline" disabled={busy||!selected||confirmation!=="حذف نهائياً"} onClick={()=>void removeSelected()}>
+      <button className="button button-outline" disabled={busy||!selected||confirmation!=="حذف السائق"} onClick={()=>void removeSelected()}>
         حذف السائق المحدد
       </button>
       <p className="notice notice-warn">لن يُحذف أي حساب مرتبط بسجلات تشغيلية، ولن تتوفر هنا خاصية الحذف الجماعي.</p>
