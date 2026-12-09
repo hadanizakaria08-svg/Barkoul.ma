@@ -646,6 +646,7 @@ export default function App() {
         <a className="brand home-brand" href="./" aria-label="Barkoul.ma الصفحة الرئيسية"><BrandTruck/><span className="brand-word">Barkoul<span>.ma</span></span></a>
         <nav aria-label="التنقل">
           <a className="home-nav-link" href="./">الصفحة الرئيسية</a>
+          {user && (profileRole === "owner" || profileRole === "driver") && <a className="home-nav-link" href="#workspace">الرحلات والاتصال والتقييم</a>}
           <a className="account-entry" href={user ? "#publish" : "#publish-account"}>{user ? "حسابي" : "دخول الحساب"}</a>
         </nav>
       </header>
