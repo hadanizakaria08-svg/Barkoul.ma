@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 const OWNER_ID="a3b23013-76e3-4132-9983-c30230b859b0";
-const origins=new Set(["https://hadanizakaria08-svg.github.io","https://barkoul.ma","https://lab-shield-x-isolated-interf.barkoul-ma-3ik.pages.dev","capacitor://localhost","http://localhost"]);
+const origins=new Set(["https://hadanizakaria08-svg.github.io","https://barkoul.ma","https://feature-manual-driver-manage.barkoul-ma-3ik.pages.dev","https://lab-shield-x-isolated-interf.barkoul-ma-3ik.pages.dev","capacitor://localhost","http://localhost"]);
 const headers=(origin:string|null):HeadersInit=>({...origin&&origins.has(origin)?{"Access-Control-Allow-Origin":origin,"Vary":"Origin"}:{}, "Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Content-Type":"application/json"});
 const reply=(status:number,body:Record<string,unknown>,origin:string|null)=>new Response(JSON.stringify(body),{status,headers:headers(origin)});
 Deno.serve(async(req:Request)=>{
