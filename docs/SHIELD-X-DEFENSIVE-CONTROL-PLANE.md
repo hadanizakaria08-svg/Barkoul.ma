@@ -9,7 +9,7 @@ Combine safe concepts extracted from the reviewed UnifiedSecurityGuard and FastA
 - HMAC pseudonyms for synthetic subject identifiers; raw usernames and IP addresses are not retained by the observer.
 - A strict, allowlisted event envelope with UTC timestamps and scalar metadata only.
 - A bounded sliding-window failed-login observer that emits a recommendation only. It never blocks an IP, disables an account, or changes authentication state.
-- SHA-256 backup manifests that verify a supplied backup byte stream without storing the backup itself.
+- SHA-256 backup manifests that verify a supplied backup byte stream without storing the backup itself. A hash proves byte consistency against a manifest, not who created the backup; trusted signing and protected storage are still required.
 - A metadata-only quarantine registry. It never moves, deletes, overwrites, or restores files; release requires an independent clean verification matching the original fingerprint.
 
 ## Explicit exclusions
