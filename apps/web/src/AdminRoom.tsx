@@ -24,6 +24,18 @@ interface AdminCargo { id:number; title:string; origin_city:string; destination_
 interface AdminTrip { id:number; cargo_id:number; owner_id:string; driver_id:string; agreed_price_mad:number|null; status:string; last_latitude:number|null; last_longitude:number|null; location_updated_at:string|null; created_at:string; owner?:AdminProfile|null; driver?:AdminProfile|null; cargo?:AdminCargo|null; }
 interface AdminNegotiation { id:number; cargo_id:number; proposer_id:string; proposed_price_mad:number; message:string|null; status:string; created_at:string; proposer?:AdminProfile|null; cargo?:AdminCargo|null; }
 interface CommissionCharge {id:number;trip_id:number;payer_id:string;payer_role:"owner"|"driver";amount_mad:number;status:"due"|"paid"|"waived";payment_method:string|null;payment_reference:string|null;created_at:string;}
+
+function whatsappContactUrl(phone: string | null | undefined, message: string): string | null {
+  const digits = (phone || "").replace(/\\D/g, "");
+  if (!digits) return null;
+  const international = digits.startsWith("00") ? digits.slice(2)
+    : digits.startsWith("212") ? digits
+    : digits.startsWith("0") ? "212" + digits.slice(1)
+    : digits.length === 9 ? "212" + digits : digits;
+  if (!/^212[5-7]\\d{8}$/.test(international)) return null;
+  return "https://wa.me/" + international + "?text=" + encodeURIComponent(message);
+}
+
 interface RoleRequest {
   id: number;
   user_id: string;
@@ -407,7 +419,7 @@ export default function AdminRoom({
           <img className="admin-vehicle-photo" src={vehiclePhotoFor(c.truck_type)} alt={c.truck_type || "مركبة الشحن"} loading="lazy"/>
           <div className="admin-visual-card-body"><h2>{c.title}</h2><p>{c.origin_city} ← {c.destination_city}</p><p>السلعة: {c.goods_type || "غير محدد"} · الوزن: {c.weight_text || "غير محدد"}</p>
           <p>المركبة: {c.truck_type || "غير محددة"} · السعر المقترح: {c.offered_price_mad == null ? "غير محدد" : Number(c.offered_price_mad).toLocaleString("ar-MA")+" د.م"}</p>
-          <p>صاحب البضاعة: {c.owner?.full_name || "غير متوفر"} · <bdi>{c.owner?.phone || "—"}</bdi></p><p>الحالة: {c.status} · #{c.id}</p></div>
+          <p>صاحب البضاعة: {c.owner?.full_name || "غير متوفر"} · <bdi>{c.owner?.phone || "—"}</bdi></p><p>الحالة: {c.status} · #{c.id}</p>{whatsappContactUrl(c.owner?.phone, `مرحباً ${c.owner?.full_name || ""}، نتواصل معك بخصوص الشحنة #${c.id} على Barkoul.ma لتقييم الخدمة. ما رأيك في تجربتك؟`) && <a className="admin-whatsapp-link" href={whatsappContactUrl(c.owner?.phone, `مرحباً ${c.owner?.full_name || ""}، نتواصل معك بخصوص الشحنة #${c.id} على Barkoul.ma لتقييم الخدمة. ما رأيك في تجربتك؟`)!} target="_blank" rel="noopener noreferrer" aria-label="التواصل مع صاحب الشحنة عبر واتساب لتقييم الخدمة">🟢 واتساب: تقييم خدمة الزبون</a>}</div>
         </article>)}</div>}
       </section>
       <section id="owner-trips" className="admin-section">
@@ -416,7 +428,7 @@ export default function AdminRoom({
           <img className="admin-vehicle-photo" src={vehiclePhotoFor(trip.cargo?.truck_type)} alt={trip.cargo?.truck_type || "مركبة الرحلة"} loading="lazy"/>
           <div className="admin-visual-card-body"><h2>رحلة #{trip.id} · {trip.status}</h2><p>{trip.cargo?.origin_city || "—"} ← {trip.cargo?.destination_city || "—"}</p>
           <p>الزبون: {trip.owner?.full_name || "غير متوفر"} · <bdi>{trip.owner?.phone || "—"}</bdi></p>
-          <p>السائق: {trip.driver?.full_name || "غير متوفر"} · <bdi>{trip.driver?.phone || "—"}</bdi></p>
+          <p>السائق: {trip.driver?.full_name || "غير متوفر"} · <bdi>{trip.driver?.phone || "—"}</bdi></p><div className="admin-whatsapp-actions">{whatsappContactUrl(trip.driver?.phone, `مرحباً ${trip.driver?.full_name || ""}، نتواصل معك بخصوص الرحلة #${trip.id} على Barkoul.ma لتقييم الخدمة. كيف كانت تجربتك؟`) && <a className="admin-whatsapp-link" href={whatsappContactUrl(trip.driver?.phone, `مرحباً ${trip.driver?.full_name || ""}، نتواصل معك بخصوص الرحلة #${trip.id} على Barkoul.ma لتقييم الخدمة. كيف كانت تجربتك؟`)!} target="_blank" rel="noopener noreferrer">🟢 واتساب السائق · تقييم الخدمة</a>}{whatsappContactUrl(trip.owner?.phone, `مرحباً ${trip.owner?.full_name || ""}، نتواصل معك بخصوص الرحلة #${trip.id} على Barkoul.ma لتقييم الخدمة. كيف كانت تجربتك؟`) && <a className="admin-whatsapp-link" href={whatsappContactUrl(trip.owner?.phone, `مرحباً ${trip.owner?.full_name || ""}، نتواصل معك بخصوص الرحلة #${trip.id} على Barkoul.ma لتقييم الخدمة. كيف كانت تجربتك؟`)!} target="_blank" rel="noopener noreferrer">🟢 واتساب الزبون · تقييم الخدمة</a>}</div>
           <p>المركبة: {trip.cargo?.truck_type || "غير محددة"} · السعر المتفق عليه: {trip.agreed_price_mad == null ? "—" : Number(trip.agreed_price_mad).toLocaleString("ar-MA")+" د.م"}</p>
           <p>آخر إحداثيات مسجلة: {trip.last_latitude == null || trip.last_longitude == null ? "لا يوجد تتبع GPS" : trip.last_latitude.toFixed(4)+", "+trip.last_longitude.toFixed(4)}</p>
           {trip.location_updated_at&&<p className="muted">آخر تحديث للموقع: {new Date(trip.location_updated_at).toLocaleString("ar-MA")}</p>}
