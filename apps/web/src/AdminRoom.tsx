@@ -26,13 +26,13 @@ interface AdminNegotiation { id:number; cargo_id:number; proposer_id:string; pro
 interface CommissionCharge {id:number;trip_id:number;payer_id:string;payer_role:"owner"|"driver";amount_mad:number;status:"due"|"paid"|"waived";payment_method:string|null;payment_reference:string|null;created_at:string;}
 
 function whatsappContactUrl(phone: string | null | undefined, message: string): string | null {
-  const digits = (phone || "").replace(/\\D/g, "");
+  const digits = (phone || "").replace(/\D/g, "");
   if (!digits) return null;
   const international = digits.startsWith("00") ? digits.slice(2)
     : digits.startsWith("212") ? digits
     : digits.startsWith("0") ? "212" + digits.slice(1)
     : digits.length === 9 ? "212" + digits : digits;
-  if (!/^212[5-7]\\d{8}$/.test(international)) return null;
+  if (!/^212[5-7]\d{8}$/.test(international)) return null;
   return "https://wa.me/" + international + "?text=" + encodeURIComponent(message);
 }
 
