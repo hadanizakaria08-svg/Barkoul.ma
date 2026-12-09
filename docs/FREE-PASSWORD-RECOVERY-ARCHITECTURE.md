@@ -40,3 +40,14 @@
 ## Current implementation gap
 
 The current client-side recovery path is functional in code, but its delivery depends on the configured Supabase Auth email provider. The repository does not yet contain an independently operated email transport or server-side recovery controller. This document records the safe migration boundary; it does not claim that an independent recovery service has been deployed.
+
+
+## Provider selection and verified blocker (2026-12-09)
+
+- Supabase's built-in SMTP is limited to 2 emails/hour, can change without notice, only sends to pre-authorized team addresses, and is explicitly not intended for production. This explains the observed recovery-email throttling.
+- Supabase custom SMTP is supported on the Free plan; it does not require upgrading Supabase.
+- Brevo advertises a free SMTP/transactional-email plan, but its sender must be verified. Its own documentation says Gmail/Yahoo sender domains cannot be authenticated; free sender domains may be replaced with a Brevo sending domain and may fail sender authentication requirements.
+- Brevo and Resend are therefore not a reliable production solution for Barkoul using only the current `contact.barkoul@gmail.com` sender and no owned sending domain.
+- The project's target domain `barkoul.ma` is not registered/verified yet. Do not buy it, change DNS, or substitute another domain without explicit approval.
+- Recommended path once an owned domain exists: verify a dedicated sender subdomain (for example `auth.<owned-domain>`) with a free SMTP provider, publish the exact SPF/DKIM/DMARC records supplied by that provider, then configure Supabase custom SMTP with secrets entered only in Supabase settings. Keep `contact.barkoul@gmail.com` as Reply-To/contact only, not the authenticated From identity.
+- Until then, keep the existing Supabase Auth recovery implementation as fallback and clearly disclose its 2/hour built-in SMTP limit. Do not create a custom password-token system as a workaround; it would unnecessarily duplicate credential security and create a takeover risk.
