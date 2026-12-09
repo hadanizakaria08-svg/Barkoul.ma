@@ -231,11 +231,17 @@ export default function App() {
   const [truck, setTruck] = useState("");
   const [selectedVehicleCategory, setSelectedVehicleCategory] = useState<string | null>(null);
   const [adminRoute, setAdminRoute] = useState(() => window.location.hash === "#admin");
+  const [phantomRoute, setPhantomRoute] = useState(() => window.location.hash.startsWith("#phantom-"));
+  const [phantomData, setPhantomData] = useState<unknown>(null);
+  const [phantomMessage, setPhantomMessage] = useState("جارٍ فتح السجل التجريبي…");
   const publishRoute = new URLSearchParams(window.location.search).get("page") === "publish";
   const servicesRoute = new URLSearchParams(window.location.search).get("page") === "services";
 
   useEffect(() => {
-    const syncRoute = () => setAdminRoute(window.location.hash === "#admin");
+    const syncRoute = () => {
+      setAdminRoute(window.location.hash === "#admin");
+      setPhantomRoute(window.location.hash.startsWith("#phantom-"));
+    };
     window.addEventListener("hashchange", syncRoute);
     return () => window.removeEventListener("hashchange", syncRoute);
   }, []);
@@ -580,6 +586,44 @@ export default function App() {
       await refresh();
     } catch { setPublishMessage("تعذر نشر الشحنة حالياً. تحقق من الاتصال والصلاحيات ثم حاول مجدداً."); }
     finally { setBusy(false); }
+  }
+
+  useEffect(() => {
+    if (!phantomRoute) return;
+    const decoyId = window.location.hash.slice(1);
+    const allowedDecoys = new Set(["phantom-cargo-ledger", "phantom-driver-vault", "phantom-config-keys"]);
+    if (!allowedDecoys.has(decoyId) || !db) {
+      setPhantomMessage("المورد التجريبي غير متاح.");
+      return;
+    }
+    let active = true;
+    setPhantomData(null);
+    setPhantomMessage("جارٍ تحميل السجل التجريبي…");
+    db.functions.invoke("phantom-signal", { body: { decoy_id: decoyId } })
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error || data?.error) {
+          setPhantomMessage("تعذر تحميل المورد التجريبي أو تسجيل الحدث.");
+          return;
+        }
+        setPhantomData(data?.decoy ?? null);
+        setPhantomMessage(data?.message ?? "تم فتح مورد تجريبي.");
+      })
+      .catch(() => { if (active) setPhantomMessage("المورد التجريبي غير متاح."); });
+    return () => { active = false; };
+  }, [phantomRoute, db]);
+
+  if (phantomRoute) {
+    return <main className="admin-gate" dir="rtl" style={{ minHeight: "100vh", background: "#fff", color: "#17212b" }}>
+      <section className="admin-gate-card" style={{ background: "#fff", color: "#17212b" }} aria-live="polite">
+        <p className="eyebrow">Barkoul Phantom · بيئة بيانات تجريبية</p>
+        <h1>سجل النظام</h1>
+        <p>{phantomMessage}</p>
+        {phantomData && <pre dir="ltr" style={{ textAlign: "left", whiteSpace: "pre-wrap", overflowWrap: "anywhere", background: "#f4f6f8", color: "#17212b", padding: "1rem", borderRadius: "0.75rem" }}>{JSON.stringify(phantomData, null, 2)}</pre>}
+        <p className="muted">هذه بيانات اصطناعية لا تمثل حسابات أو شحنات حقيقية.</p>
+        <a className="button button-light" href="./">العودة إلى المنصة</a>
+      </section>
+    </main>;
   }
 
   if (adminRoute) {
