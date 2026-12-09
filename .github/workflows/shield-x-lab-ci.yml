@@ -1,0 +1,55 @@
+name: Shield X isolated lab checks
+
+on:
+  push:
+    branches:
+      - lab/shield-x-isolated-interface-2026-12-09
+  pull_request:
+    branches:
+      - feature/admin-security-center-2026-12-09
+    paths:
+      - "apps/web/src/**"
+      - "packages/**"
+      - "scripts/**"
+      - ".github/workflows/shield-x-lab-ci.yml"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shield-x-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  isolated-build-test:
+    name: Typecheck, tests and static build (no deployment)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout isolated lab branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: TypeScript check
+        run: npm run typecheck
+      - name: Unit and security tests
+        run: npm test
+      - name: Source security checks
+        run: npm run security:source && npm run security:runtime-deps && npm run check:legacy-html
+      - name: Build static web app
+        run: npm run build
+      - name: Upload isolated static build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shield-x-lab-static-build
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 3
