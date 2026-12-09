@@ -27,11 +27,18 @@ function OfferCard({cargo,userId,onSent,canOffer}:{cargo:Cargo;userId:string;onS
     {message&&<p className="form-message" role="status">{message}</p>}</form>;
 }
 
+function phoneDigits(value:string){
+  let digits=value.replace(/\\D/g,"");
+  if(digits.startsWith("00"))digits=digits.slice(2);
+  if(digits.startsWith("0")&&digits.length===10)digits="212"+digits.slice(1);
+  return digits;
+}
+
 function TripReviewForm({trip,busy,onSubmit}:{trip:Row;busy:boolean;onSubmit:(trip:Row,rating:number,message:string)=>void}){
   const [rating,setRating]=useState(5);
   const [reviewMessage,setReviewMessage]=useState("");
   return <form className="trip-review-form" onSubmit={e=>{e.preventDefault();onSubmit(trip,rating,reviewMessage);}}>
-    <h4>قيّم السائق</h4><p className="muted">اختر من نجمة إلى خمس نجوم واكتب ملاحظتك إن أردت.</p>
+    <h4>قيّم الخدمة والسائق</h4><p className="muted">اختر من نجمة إلى خمس نجوم واكتب ملاحظتك إن أردت.</p>
     <div className="trip-review-stars" role="radiogroup" aria-label="تقييم السائق من نجمة إلى خمس نجوم">
       {[1,2,3,4,5].map(value=><button key={value} type="button" className={value<=rating?"trip-review-star selected":"trip-review-star"} aria-label={value+" من 5"} aria-pressed={rating===value} onClick={()=>setRating(value)}>★</button>)}
       <span>{rating}/5</span>
@@ -237,7 +244,7 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
           {reviews.some(r=>r.trip_id===t.id&&r.reviewer_id===userId)?<p className="form-message">تقييمك للسائق: {"★".repeat(Number(reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.rating||0))} · {reviews.find(r=>r.trip_id===t.id&&r.reviewer_id===userId)?.message||"دون رسالة"}</p>:<TripReviewForm trip={t} busy={busy} onSubmit={submitDriverReview}/>}
         </div>}
         {role==="driver"&&reviews.filter(r=>r.trip_id===t.id).map(r=><p className="form-message" key={r.id}>تقييم الزبون: {"★".repeat(Number(r.rating))}{"☆".repeat(5-Number(r.rating))} · {r.message||"دون رسالة"}</p>)}
-        {contacts[t.id]&&<p className="form-message">الاسم: {contacts[t.id].full_name||"غير متوفر"} · الهاتف: {contacts[t.id].phone||"لم يضف رقمه بعد"}</p>}
+        {contacts[t.id]&&<div className="trip-contact-panel"><p className="form-message">الاسم: {contacts[t.id].full_name||"غير متوفر"} · الهاتف: {contacts[t.id].phone||"لم يضف رقمه بعد"}</p>{contacts[t.id].phone&&<div className="hero-actions"><a className="button button-primary" href={"tel:"+contacts[t.id].phone}>اتصال بالطرف الآخر</a>{phoneDigits(contacts[t.id].phone).length>=8&&<a className="button button-outline" href={"https://wa.me/"+phoneDigits(contacts[t.id].phone)} target="_blank" rel="noopener noreferrer">مراسلة عبر واتساب</a>}</div>}</div>}
       </article>)}
     </div>
     {message&&<p className="form-message" role="status">{message}</p>}
