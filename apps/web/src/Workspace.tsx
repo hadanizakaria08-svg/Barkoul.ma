@@ -69,7 +69,9 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
     if (requestVersion !== loadVersion.current) return;
     if(cargoRes.error||offerRes.error||tripRes.error||docRes.error||profileRes.error||chargeRes.error)throw new Error("تعذر تحميل بعض بيانات الحساب.");
     const mine=cargoRes.data??[]; setCargos(mine); setOffers(offerRes.data??[]);
-    setTrips(tripRes.data??[]); setDocuments(docRes.data??[]); setCharges(chargeRes.data??[]);\n    const tripIds=(tripRes.data??[]).map((trip:any)=>trip.id);\n    if(tripIds.length){const reviewRes=await db.from("trip_reviews").select("id,trip_id,reviewer_id,driver_id,rating,message,created_at").in("trip_id",tripIds);if(reviewRes.error && reviewRes.error.code!=="42P01" && reviewRes.error.code!=="PGRST205")throw reviewRes.error;if(requestVersion!==loadVersion.current)return;setReviews(reviewRes.data??[]);}else setReviews([]);
+    setTrips(tripRes.data??[]); setDocuments(docRes.data??[]); setCharges(chargeRes.data??[]);
+    const tripIds=(tripRes.data??[]).map((trip:any)=>trip.id);
+    if(tripIds.length){const reviewRes=await db.from("trip_reviews").select("id,trip_id,reviewer_id,driver_id,rating,message,created_at").in("trip_id",tripIds);if(reviewRes.error && reviewRes.error.code!=="42P01" && reviewRes.error.code!=="PGRST205")throw reviewRes.error;if(requestVersion!==loadVersion.current)return;setReviews(reviewRes.data??[]);}else setReviews([]);
     setProfile({full_name:profileRes.data?.full_name??"",phone:profileRes.data?.phone??""});
     if(mine.length){
       const inc=await db.from("negotiations").select("id,cargo_id,proposer_id,proposed_price_mad,message,status,created_at").in("cargo_id",mine.map((x:any)=>x.id)).order("created_at",{ascending:false});
