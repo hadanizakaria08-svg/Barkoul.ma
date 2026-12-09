@@ -139,3 +139,54 @@ $$;
 
 revoke all on function public.verify_security_evidence_chain() from public, anon, authenticated;
 grant execute on function public.verify_security_evidence_chain() to service_role;
+
+
+-- Automatically mirror new administrative audit events into the hash chain.
+create or replace function public.capture_admin_audit_as_security_evidence()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_previous_hash text;
+  v_event_id uuid := gen_random_uuid();
+  v_occurred_at timestamptz := coalesce(new.created_at, clock_timestamp());
+  v_event_type text := left('admin.audit.' || coalesce(new.action, 'unknown'), 100);
+  v_data jsonb := jsonb_build_object(
+    'audit_id', new.id,
+    'action', new.action,
+    'target_table', new.target_table,
+    'target_id', new.target_id
+  );
+  v_hash text;
+begin
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtext('barkoul-security-evidence-chain'));
+  select c.event_hash into v_previous_hash
+  from public.security_evidence_chain c
+  order by c.sequence_id desc limit 1;
+  v_previous_hash := coalesce(v_previous_hash, 'GENESIS');
+  v_hash := encode(
+    extensions.digest(
+      convert_to(
+        v_previous_hash || E'\\n' || v_event_id::text || E'\\n' ||
+        v_occurred_at::text || E'\\n' || coalesce(new.admin_id::text, '') ||
+        E'\\n' || v_event_type || E'\\n' || v_data::text,
+        'UTF8'
+      ),
+      'sha256'
+    ),
+    'hex'
+  );
+  insert into public.security_evidence_chain
+    (event_id, occurred_at, actor_id, event_type, event_data, previous_hash, event_hash)
+  values
+    (v_event_id, v_occurred_at, new.admin_id, v_event_type, v_data, v_previous_hash, v_hash);
+  return new;
+end;
+$$;
+
+drop trigger if exists admin_audit_to_security_evidence on public.admin_audit_log;
+create trigger admin_audit_to_security_evidence
+after insert on public.admin_audit_log
+for each row execute function public.capture_admin_audit_as_security_evidence();
