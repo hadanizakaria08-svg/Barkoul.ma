@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { ProfileRole } from "@barkoul/domain";
 import { getSupabase } from "@barkoul/data";
 import { vehiclePhotoFor } from "./vehiclePhotos";
+import { passkeySecurityController, type PasskeyClient } from "./security/passkey-controller";
 
 interface AdminRoomProps {
   user: { id: string } | null;
@@ -56,6 +57,9 @@ export default function AdminRoom({
   const [deleteConfirmation, setDeleteConfirmation] = useState("");
   const [accountControlMessage, setAccountControlMessage] = useState("");
   const [accountControlBusy, setAccountControlBusy] = useState(false);
+  const [adminStepUpAt, setAdminStepUpAt] = useState<number | null>(null);
+  const [adminStepUpBusy, setAdminStepUpBusy] = useState(false);
+  const [adminStepUpMessage, setAdminStepUpMessage] = useState("");
   const isSoleOwner = user?.id === "a3b23013-76e3-4132-9983-c30230b859b0";
   const authConfigured = Boolean(getSupabase());
   const homeLink = <a className="button button-light" href="#">العودة إلى المنصة</a>;
@@ -144,6 +148,42 @@ export default function AdminRoom({
     } finally { setAccountControlBusy(false); }
   }
 
+  async function verifyAdminBiometricStepUp() {
+    const db = getSupabase();
+    if (!db || !user || !isSoleOwner || profileRole !== "admin") return;
+    setAdminStepUpBusy(true);
+    setAdminStepUpMessage("");
+    try {
+      // WebAuthn delegates fingerprint/face matching to the device. Barkoul
+      // receives only the authenticated account ID, never biometric samples.
+      const verified = await passkeySecurityController.signIn(
+        db as unknown as PasskeyClient
+      );
+      if (verified.id !== user.id) {
+        await db.auth.signOut();
+        throw new Error("تم رفض التحقق: مفتاح المرور لا يخص حساب المدير الحالي.");
+      }
+      setAdminStepUpAt(Date.now());
+      setAdminStepUpMessage("تم التحقق من هوية المدير على هذا الجهاز.");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      setAdminStepUpMessage(message || "تعذر التحقق بمفتاح المرور. لم يتم فتح غرفة المدير.");
+    } finally {
+      setAdminStepUpBusy(false);
+    }
+  }
+
+  useEffect(() => {
+    setAdminStepUpAt(null);
+    setAdminStepUpMessage("");
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (adminStepUpAt === null) return;
+    const timeout = window.setTimeout(() => setAdminStepUpAt(null), 5 * 60 * 1000);
+    return () => window.clearTimeout(timeout);
+  }, [adminStepUpAt]);
+
   useEffect(() => {
     if (user && profileRole === "admin") { void loadRequests(); void loadAdminData(); }
     if (user?.id === "a3b23013-76e3-4132-9983-c30230b859b0") { void loadOwnerAccounts(); }
@@ -209,6 +249,27 @@ export default function AdminRoom({
       <div className="admin-gate-actions">
         <button className="button button-outline" onClick={onRefreshRole}>إعادة التحقق من الصلاحية</button>
         <button className="button button-primary" onClick={onSignOut}>تسجيل الخروج وتبديل الحساب</button>
+        {homeLink}
+      </div>
+    </section></main>;
+  }
+
+  const adminStepUpValid = adminStepUpAt !== null && Date.now() - adminStepUpAt < 5 * 60 * 1000;
+  if (!adminStepUpValid) {
+    return <main className="admin-gate" dir="rtl"><section className="admin-gate-card">
+      <div className="admin-lock" aria-hidden="true">👁️</div>
+      <p className="eyebrow">تحقق بيومتري إضافي</p>
+      <h1>تأكيد هوية المدير</h1>
+      <p>قبل فتح غرفة المدير، أكّد هويتك بمفتاح المرور. سيستخدم الهاتف بصمة الإصبع أو الوجه أو وسيلة القفل الآمنة المتاحة لديه. لا تُرسل صورة العين أو البصمة إلى Barkoul.</p>
+      <p>صلاحية هذا التحقق خمس دقائق فقط، ويجب أن يعود مفتاح المرور لنفس حساب المدير.</p>
+      <div className="admin-gate-actions">
+        <button type="button" className="button button-primary" onClick={() => void verifyAdminBiometricStepUp()} disabled={adminStepUpBusy || passkeyBusy || !authConfigured}>
+          {adminStepUpBusy ? "جارٍ التحقق…" : "تأكيد الهوية بالبصمة أو الوجه"}
+        </button>
+        {adminStepUpMessage && <p className="form-message" role="status">{adminStepUpMessage}</p>}
+        {passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
+        {!authConfigured && <p className="form-message" role="status">خدمة الهوية غير متاحة في هذه المعاينة.</p>}
+        <button type="button" className="button button-outline" onClick={onSignOut}>تسجيل الخروج</button>
         {homeLink}
       </div>
     </section></main>;

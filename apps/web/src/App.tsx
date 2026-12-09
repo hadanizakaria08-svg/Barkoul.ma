@@ -6,6 +6,7 @@ import { vehiclePhotoFor } from "./vehiclePhotos";
 import Workspace from "./Workspace";
 import { meetsBarkoulPasswordPolicy } from "./security/pwned-password";
 import { authErrorMessage, clearAuthCooldown, getAuthCooldownRemaining, isAuthRateLimitError, startAuthCooldown } from "./security/auth-guard";
+import { currentPasskeyEnvironment, evaluatePasskeyEnvironment, passkeyEnvironmentMessage, passkeySecurityController } from "./security/passkey-controller";
 
 const initialDraft: CargoDraft = {
   title: "", origin_city: "", destination_city: "", goods_type: "",
@@ -106,14 +107,12 @@ const todayLocal = () => {
 };
 
 function isPasskeyOriginConfigured(): boolean {
-  // Supabase is still configured for the legacy GitHub Pages RP ID/origin.
-  // Keep ceremonies restricted to that exact origin until Supabase is migrated.
-  return window.isSecureContext
-    && window.location.origin === "https://hadanizakaria08-svg.github.io";
+  return evaluatePasskeyEnvironment(currentPasskeyEnvironment()).allowed;
 }
 
 function passkeyOriginNotice(): string {
-  return "الدخول بالبصمة متوقف مؤقتاً على هذا النطاق لتجنب خطأ WebAuthn. استخدم البريد وكلمة المرور؛ سيُعاد تفعيله بعد تثبيت النطاق النهائي وضبطه في Supabase.";
+  const result = evaluatePasskeyEnvironment(currentPasskeyEnvironment());
+  return passkeyEnvironmentMessage(result.reason);
 }
 
 function passkeyErrorMessage(error: unknown): string {
@@ -435,9 +434,8 @@ export default function App() {
     if (!db || !user) { setPasskeyStatus("none"); return; }
     setPasskeyStatus("checking");
     try {
-      const { data, error } = await db.auth.passkey.list();
-      if (error) throw error;
-      setPasskeyStatus(Array.isArray(data) && data.length > 0 ? "registered" : "none");
+      const data = await passkeySecurityController.list(db);
+      setPasskeyStatus(data.length > 0 ? "registered" : "none");
     } catch {
       setPasskeyStatus("error");
     }
@@ -457,13 +455,9 @@ export default function App() {
     }
     setPasskeyBusy(true); setPasskeyMessage("");
     try {
-      const { error } = await db.auth.signInWithPasskey();
-      if (error) throw error;
-      // Confirm the persisted session, then resolve the account role before routing.
-      const { data: sessionData, error: sessionError } = await db.auth.getSession();
-      if (sessionError) throw sessionError;
-      const authenticatedUser = sessionData.session?.user;
-      if (!authenticatedUser) throw new Error("Passkey sign-in returned without an authenticated session.");
+      // The central security controller owns the passkey ceremony and verifies
+      // that Supabase Auth issued a persisted session before the app continues.
+      const authenticatedUser = await passkeySecurityController.signIn(db);
       setUser({ id: authenticatedUser.id });
       let role: ProfileRole | null = null;
       try {
@@ -491,8 +485,7 @@ export default function App() {
     }
     setPasskeyBusy(true); setPasskeyMessage("");
     try {
-      const { data, error } = await db.auth.registerPasskey();
-      if (error) throw error;
+      const data = await passkeySecurityController.register(db);
       setPasskeyStatus("registered");
       setPasskeyMessage(data?.id ? "تم تسجيل مفتاح المرور على هذا الجهاز بنجاح." : "اكتملت عملية تسجيل مفتاح المرور.");
     } catch (error) {
