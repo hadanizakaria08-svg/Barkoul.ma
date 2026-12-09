@@ -52,10 +52,9 @@ Deno.serve(async (req: Request) => {
   if (origin && !allowedOrigins.has(origin)) return reply({ error: "Origin not allowed" }, 403, origin);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const rateSalt = Deno.env.get("PHANTOM_RATE_SALT");
-  if (!supabaseUrl || !anonKey || !serviceRoleKey || !rateSalt) {
+  if (!supabaseUrl || !serviceRoleKey || !rateSalt) {
     return reply({ error: "Signal receiver unavailable" }, 503, origin);
   }
 
