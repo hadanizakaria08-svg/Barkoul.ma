@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { getSupabase } from "@barkoul/data";
+import { passkeySecurityController } from "./security/passkey-controller";
 
 type PasskeyItem = {
   id: string;
@@ -20,9 +21,8 @@ export default function PasskeySettings() {
     setBusy(true);
     setMessage("");
     try {
-      const { data, error } = await db.auth.passkey.list();
-      if (error) throw error;
-      setItems((data ?? []) as PasskeyItem[]);
+      const data = await passkeySecurityController.list(db);
+      setItems(data as PasskeyItem[]);
     } catch {
       setMessage("تعذر تحميل مفاتيح المرور. قد تكون الميزة غير مفعلة على خادم المصادقة بعد.");
     } finally {
@@ -41,17 +41,17 @@ export default function PasskeySettings() {
     setBusy(true);
     setMessage("");
     try {
-      const { data, error } = await db.auth.registerPasskey();
-      if (error) throw error;
+      const data = await passkeySecurityController.register(db);
       setMessage(data?.id
         ? "تم تسجيل مفتاح المرور. يمكنك الآن استخدام البصمة أو التعرف على الوجه أو رمز قفل الجهاز."
         : "اكتمل طلب التسجيل. حدّث قائمة المفاتيح للتأكد من ظهوره.");
       await refresh();
     } catch (error) {
+      const message = error instanceof Error ? error.message : "";
       const code = String((error as { code?: string })?.code ?? "").toLowerCase();
-      setMessage(code.includes("passkey_disabled")
+      setMessage(message || (code.includes("passkey_disabled")
         ? "ميزة Passkeys غير مفعلة بعد في إعدادات Supabase."
-        : "لم يكتمل التسجيل. تأكد من تأكيد بريدك الإلكتروني ومن إعداد البصمة أو الوجه أو قفل الشاشة في جهازك.");
+        : "لم يكتمل التسجيل. تأكد من تأكيد بريدك الإلكتروني ومن إعداد البصمة أو الوجه أو قفل الشاشة في جهازك."));
     } finally {
       setBusy(false);
     }
@@ -62,8 +62,7 @@ export default function PasskeySettings() {
     setBusy(true);
     setMessage("");
     try {
-      const { error } = await db.auth.passkey.delete({ passkeyId });
-      if (error) throw error;
+      await passkeySecurityController.revoke(db, passkeyId);
       setMessage("تم حذف مفتاح المرور من هذا الحساب.");
       await refresh();
     } catch {
