@@ -234,8 +234,21 @@ export default function AdminRoom({
       <nav className="owner-admin-nav" aria-label="أقسام غرفة المدير">
         <a href="#owner-overview">الرئيسية</a><a href="#owner-accounts">الحسابات</a><a href="#owner-users">المستخدمون</a>
         <a href="#owner-requests">الطلبات</a><a href="#owner-documents">السائقون والوثائق</a><a href="#owner-cargos">الشحنات</a>
-        <a href="#owner-trips">الرحلات</a><a href="#owner-negotiations">المفاوضات</a><a href="#owner-commissions">العمولات</a><a href="#owner-audit">سجل التدقيق</a>
+        <a href="#owner-security">مركز الحماية</a><a href="#owner-trips">الرحلات</a><a href="#owner-negotiations">المفاوضات</a><a href="#owner-commissions">العمولات</a><a href="#owner-audit">سجل التدقيق</a>
       </nav>
+      <section id="owner-security" className="admin-section owner-security-center" aria-labelledby="owner-security-title">
+        <div className="section-heading"><div><p className="eyebrow">Barkoul Security Controller</p><h2 id="owner-security-title">مركز الحماية والتحكم الأمني</h2><p className="muted">لوحة مراقبة مركزية داخل غرفة المدير. تعرض الحالة الفعلية المعروفة دون اختلاق تنبيهات أو سجلات غير متوفرة.</p></div>
+          <button className="button button-outline" onClick={()=>{onRefreshRole();void loadAdminData();}}>إعادة فحص الصلاحية والبيانات</button></div>
+        <div className="owner-security-grid">
+          <article className="owner-security-card owner-security-primary"><span className="owner-security-icon" aria-hidden="true">🛡️</span><div><small>المتحكم الأمني المركزي</small><h3>موجود في مسار المصادقة</h3><p>طلبات تسجيل الدخول بالبصمة ومفاتيح المرور وإدارتها تمر عبر وحدة التحكم المركزية.</p></div><span className="owner-security-state">مفعّل برمجياً</span></article>
+          <article className="owner-security-card"><span className="owner-security-icon" aria-hidden="true">🔐</span><div><small>الهوية والجلسات</small><h3>Supabase Auth</h3><p>يبقى المرجع المعتمد للتحقق من الحساب وإصدار الجلسة؛ لا تستبدله لوحة المدير.</p></div><span className="owner-security-state">مصدر الهوية</span></article>
+          <article className="owner-security-card"><span className="owner-security-icon" aria-hidden="true">👆</span><div><small>البصمة والتعرّف على الوجه</small><h3>على جهاز المستخدم</h3><p>يتولى الهاتف المطابقة محلياً. لا يستطيع الموقع قراءة البصمة أو صورة الوجه أو عرضها في هذه اللوحة.</p></div><span className="owner-security-state">خصوصية الجهاز</span></article>
+          <article className="owner-security-card owner-security-warning"><span className="owner-security-icon" aria-hidden="true">🌐</span><div><small>نطاق مفاتيح المرور</small><h3>النطاق النهائي غير مثبت</h3><p>المفاتيح مقيدة حالياً بالنطاق القديم المهيأ. لن نفعّلها على barkoul.ma قبل ضبط النطاق وRP ID في خدمة المصادقة.</p></div><span className="owner-security-state">يحتاج إعداداً</span></article>
+          <article className="owner-security-card owner-security-warning"><span className="owner-security-icon" aria-hidden="true">✉️</span><div><small>استعادة كلمة المرور</small><h3>عبر خدمة المصادقة</h3><p>مسار الاستعادة يعتمد على Supabase Auth والبريد الموثق. إعداد مزود إرسال مستقل لم يكتمل بعد.</p></div><span className="owner-security-state">بانتظار البريد</span></article>
+          <article className="owner-security-card owner-security-muted"><span className="owner-security-icon" aria-hidden="true">📡</span><div><small>مراقبة الهجمات المباشرة</small><h3>غير موصولة بعد</h3><p>لا توجد حالياً تغذية أحداث مباشرة أو نظام WAF نشط. سجل التدقيق يعرض الأحداث الإدارية التي تصل من الخادم فقط.</p></div><span className="owner-security-state">غير متاح حالياً</span></article>
+        </div>
+        <div className="owner-security-boundary"><strong>حدود التحكم الآمن</strong><p>هذه اللوحة للمراقبة وعرض الحالة. لا تغيّر إعدادات Supabase أو DNS أو مفاتيح التشفير، ولا توقف وسائل الدخول تلقائياً. أي تغيير حساس يجب أن يمر بتحقق خادمي واختبار قبل اعتماده.</p></div>
+      </section>
       <section id="owner-overview" className="owner-kpi-grid" aria-label="ملخص المنصة">
         <article className="owner-kpi owner-kpi-blue"><span>💰</span><div><small>إجمالي العمولات المسجلة</small><strong>{charges.reduce((sum, charge) => sum + Number(charge.amount_mad || 0), 0).toLocaleString("ar-MA")} د.م</strong><small>حسب سجلات العمولات الحالية</small></div></article>
         <article className="owner-kpi owner-kpi-green"><span>🤝</span><div><small>الشحنات المنشورة</small><strong>{adminCargos.length.toLocaleString("ar-MA")}</strong><small>المعروضة في سجل المنصة</small></div></article>
