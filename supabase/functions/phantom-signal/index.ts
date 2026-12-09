@@ -5,6 +5,7 @@ const allowedOrigins = new Set([
   "https://hadanizakaria08-svg.github.io",
   "https://barkoul-ma-3ik.pages.dev",
   "https://feat-rebuild-auth-experience.barkoul-ma-3ik.pages.dev",
+  "https://feature-manual-driver-manage.barkoul-ma-3ik.pages.dev",
 ]);
 const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type",
