@@ -1466,3 +1466,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .admin-whatsapp-actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
 .admin-whatsapp-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid #b8e5c7;border-radius:11px;background:#effbf3;color:#116b35;text-decoration:none;font-size:13px;font-weight:850}
 .admin-whatsapp-link:hover,.admin-whatsapp-link:focus-visible{background:#ddf7e6;outline:2px solid #72c990;outline-offset:2px}
+
+.admin-call-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid #bfd5f3;border-radius:11px;background:#eff6ff;color:#174b88;text-decoration:none;font-size:13px;font-weight:850}
+.admin-call-link:hover,.admin-call-link:focus-visible{background:#e0edff;outline:2px solid #82afe8;outline-offset:2px}
