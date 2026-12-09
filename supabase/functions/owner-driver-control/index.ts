@@ -26,28 +26,28 @@ Deno.serve(async(req:Request)=>{
   return reply(200,{success:true,message:"تم إنشاء دعوة السائق وإرسال رسالة التفعيل."},origin);
  }
  const confirmation=body.confirmation;
- if(body.action==="delete"&&(confirmation!=="حذف السائق"||!body.userId))return reply(400,{error:"تأكيد حذف السائق غير صحيح."},origin);
- if(body.action==="delete_all"&&confirmation!=="حذف جميع السائقين")return reply(400,{error:"تأكيد الحذف الجماعي غير صحيح."},origin);
- if(!["delete","delete_all"].includes(body.action??""))return reply(400,{error:"عملية غير مدعومة."},origin);
- const {data:rows,error:listError}=await admin.from("profiles").select("id").eq("role","driver").limit(500);
- if(listError)return reply(500,{error:"تعذر فحص السائقين."},origin);
- const targets=(rows??[]).filter(row=>body.action==="delete_all"||row.id===body.userId);
- if(!targets.length)return reply(404,{error:"لم يتم العثور على السائق."},origin);
- const deleted:string[]=[],blocked:string[]=[];
- for(const target of targets){
-  const checks=[["cargos","owner_id"],["trips","driver_id"],["trips","owner_id"],["negotiations","proposer_id"],["commission_charges","payer_id"],["profile_role_requests","user_id"],["profile_role_requests","reviewed_by"]] as const;
-  let linked=false;
-  for(const [table,column] of checks){const {data,error}=await admin.from(table).select("id").eq(column,target.id).limit(1);if(error)return reply(500,{error:"تعذر التحقق من ارتباطات السائق؛ أوقفنا العملية دون متابعة."},origin);if(data?.length){linked=true;break;}}
-  if(linked){blocked.push(target.id);continue;}
-  const {data:docs,error:docError}=await admin.from("driver_documents").select("id,driver_id,document_type,storage_path,review_status,uploaded_at").eq("driver_id",target.id);
-  if(docError)return reply(500,{error:"تعذر فحص وثائق السائق؛ أوقفنا العملية."},origin);
-  const audit=await admin.from("admin_audit_log").insert({admin_id:OWNER_ID,action:"driver_deletion_started",target_table:"auth.users",target_id:target.id}).select("id").single();
-  if(audit.error||!audit.data)return reply(500,{error:"تعذر تسجيل الحذف؛ أوقفنا العملية."},origin);
-  if(docs?.length){const {error}=await admin.from("driver_documents").delete().eq("driver_id",target.id);if(error)return reply(500,{error:"تعذر تجهيز الوثائق؛ لم يُحذف الحساب."},origin);}
-  const {error:deleteError}=await admin.auth.admin.deleteUser(target.id);
-  if(deleteError){if(docs?.length)await admin.from("driver_documents").insert(docs);await admin.from("admin_audit_log").update({action:"driver_deletion_failed"}).eq("id",audit.data.id);return reply(500,{error:"تعذر حذف أحد الحسابات؛ راجع سجل التدقيق."},origin);}
-  if(docs?.length)await admin.storage.from("driver-documents").remove(docs.map((d:{storage_path:string})=>d.storage_path));
-  await admin.from("admin_audit_log").update({action:"driver_deleted"}).eq("id",audit.data.id);deleted.push(target.id);
+ if(body.action!=="delete"||confirmation!=="حذف السائق"||!body.userId||! /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.userId))
+  return reply(400,{error:"عملية غير مدعومة أو تأكيد الحذف غير صحيح."},origin);
+ const {data:target,error:targetError}=await admin.from("profiles").select("id").eq("id",body.userId).eq("role","driver").maybeSingle();
+ if(targetError)return reply(500,{error:"تعذر التحقق من حساب السائق؛ أوقفنا العملية."},origin);
+ if(!target)return reply(404,{error:"لم يتم العثور على حساب سائق."},origin);
+ // Fail closed: preserve every operational, financial, identity, and review record.
+ const checks=[["cargos","owner_id"],["cargos","driver_id"],["trips","driver_id"],["trips","owner_id"],["negotiations","proposer_id"],["commission_charges","payer_id"],["profile_role_requests","user_id"],["profile_role_requests","reviewed_by"],["trip_reviews","reviewer_id"],["trip_reviews","driver_id"]] as const;
+ for(const [table,column] of checks){
+  const {data,error}=await admin.from(table).select("*").eq(column,target.id).limit(1);
+  if(error)return reply(500,{error:"تعذر فحص ارتباطات السائق؛ أوقفنا العملية دون أي حذف."},origin);
+  if(data?.length)return reply(409,{error:"هذا الحساب مرتبط بسجلات تشغيلية أو مالية أو تقييمات؛ تم منع الحذف حفاظاً على البيانات."},origin);
  }
- return reply(200,{success:true,message:body.action==="delete_all"?`تم حذف ${deleted.length} سائق يدوياً. بقي ${blocked.length} حساباً مرتبطاً ومحفوظاً.`:"تم حذف السائق المحدد يدوياً.",deletedCount:deleted.length,blockedCount:blocked.length},origin);
+ const {data:docs,error:docError}=await admin.from("driver_documents").select("id").eq("driver_id",target.id).limit(1);
+ if(docError)return reply(500,{error:"تعذر فحص وثائق السائق؛ أوقفنا العملية دون أي حذف."},origin);
+ if(docs?.length)return reply(409,{error:"للسائق وثائق محفوظة؛ لن نحذف الحساب أو الوثائق تلقائياً. استخدم الأرشفة بعد مراجعة يدوية."},origin);
+ const audit=await admin.from("admin_audit_log").insert({admin_id:OWNER_ID,action:"driver_deletion_started",target_table:"auth.users",target_id:target.id}).select("id").single();
+ if(audit.error||!audit.data)return reply(500,{error:"تعذر تسجيل العملية؛ أوقفنا الحذف."},origin);
+ // Revoke refreshable sessions before deletion. Existing JWTs may remain valid until expiry.
+ const {error:revokeError}=await admin.auth.admin.signOut(target.id,"global");
+ if(revokeError){await admin.from("admin_audit_log").update({action:"driver_deletion_blocked_session_revoke"}).eq("id",audit.data.id);return reply(500,{error:"تعذر إبطال جلسات السائق؛ لم يُحذف الحساب."},origin);}
+ const {error:deleteError}=await admin.auth.admin.deleteUser(target.id);
+ if(deleteError){await admin.from("admin_audit_log").update({action:"driver_deletion_failed"}).eq("id",audit.data.id);return reply(500,{error:"تعذر حذف الحساب؛ راجع سجل التدقيق."},origin);}
+ await admin.from("admin_audit_log").update({action:"driver_deleted"}).eq("id",audit.data.id);
+ return reply(200,{success:true,message:"تم حذف حساب السائق المحدد بعد فحص الارتباطات وإبطال جلساته."},origin);
 });
