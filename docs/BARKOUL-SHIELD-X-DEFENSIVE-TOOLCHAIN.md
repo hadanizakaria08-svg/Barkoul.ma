@@ -21,6 +21,16 @@ Unify the previously requested Barkoul security concepts in one owner-visible se
 - **Evidence Chain** — append-only event sequence with SHA-256 chaining, timestamps, event IDs, and restricted owner access. A hash chain helps reveal later changes but does not itself prove that an event is true.
 - **Recovery System** — tested backups, restore drills, deployment rollback, credential/session revocation, and post-incident review.
 
+## Requested advanced-defense concepts: Pegasus, fortress firewall, and military-style radar
+These are defensive design references only. They do not authorize spyware, offensive intrusion, interception of third-party communications, or weapon-system behavior.
+
+- **Pegasus-inspired threat awareness (defense only):** treat Pegasus as a high-end spyware threat model, not as software to install or imitate. Priorities are phishing-resistant passkeys, OS/browser patch hygiene, least privilege, short-lived sessions, re-authentication for admin actions, CSP and dependency integrity, suspicious account/session telemetry, and a documented incident-response checklist. A web app cannot reliably detect every mobile zero-click exploit or inspect the phone's operating system.
+- **Fortress Firewall:** layered controls at CDN/edge, API gateway/Edge Functions, application authorization, Supabase RLS and database grants. Default-deny for sensitive operations, server-side rate limits, origin checks as supplemental controls (not authentication), strict CORS, request-size/schema validation, and immutable security evidence. A WAF is marked inactive until a provider confirms it is configured and tested.
+- **Submarine / aircraft radar metaphor:** a software sensor-fusion dashboard that correlates independent signals: network/API (RF), identity/session (IR), file/document integrity (UV), database/storage audit, deployment/dependency alerts, and honeypot events. It shows source, timestamp, confidence, severity, and reason; it does not claim to detect physical submarines, aircraft, radio emissions, or military targets.
+- **Tank / armored-vehicle defense metaphor:** hardened application and data boundaries: private storage, minimal database grants, RLS policy tests, encrypted backups, restore drills, signed short-lived URLs, and reversible server-side quarantine for verified suspicious files or sessions. No destructive counterattack or automatic permanent account lockout.
+- **Radar response workflow:** collect → correlate → score → preserve evidence → notify owner → reversible containment after validation → recover and review. A single decoy hit or anomaly is not proof of compromise.
+- **Zero-cost boundary:** use existing GitHub/Supabase/Cloudflare capabilities only where the current plan supports them. Do not claim a free WAF, mobile spyware detector, military radar, or hardware sensor where none exists; do not enable paid features or purchase equipment without explicit approval.
+
 ## The seven-spectrum visualization
 The dashboard may represent seven spectrum bands/colors as seven logical monitoring lanes. Each lane maps to a software signal category (identity, network, application, files, database, deception, recovery). Do not claim that visible light, UV, IR, lasers, or fiber optics can detect remote cyber attackers without dedicated physical instrumentation and a validated measurement path.
 
