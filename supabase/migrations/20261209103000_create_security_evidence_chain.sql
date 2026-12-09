@@ -91,3 +91,51 @@ drop trigger if exists security_evidence_chain_immutable on public.security_evid
 create trigger security_evidence_chain_immutable
 before update or delete on public.security_evidence_chain
 for each row execute function public.reject_security_evidence_mutation();
+
+
+create or replace function public.verify_security_evidence_chain()
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  r record;
+  v_expected_previous text := 'GENESIS';
+  v_expected_hash text;
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then
+    raise exception 'service role required' using errcode = '42501';
+  end if;
+  for r in
+    select sequence_id, event_id, occurred_at, actor_id, event_type, event_data,
+           previous_hash, event_hash
+    from public.security_evidence_chain
+    order by sequence_id asc
+  loop
+    if r.previous_hash <> v_expected_previous then
+      return false;
+    end if;
+    v_expected_hash := encode(
+      extensions.digest(
+        convert_to(
+          v_expected_previous || E'\\n' || r.event_id::text || E'\\n' ||
+          r.occurred_at::text || E'\\n' || coalesce(r.actor_id::text, '') ||
+          E'\\n' || r.event_type || E'\\n' || r.event_data::text,
+          'UTF8'
+        ),
+        'sha256'
+      ),
+      'hex'
+    );
+    if r.event_hash <> v_expected_hash then
+      return false;
+    end if;
+    v_expected_previous := r.event_hash;
+  end loop;
+  return true;
+end;
+$$;
+
+revoke all on function public.verify_security_evidence_chain() from public, anon, authenticated;
+grant execute on function public.verify_security_evidence_chain() to service_role;
