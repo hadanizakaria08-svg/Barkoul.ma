@@ -28,7 +28,9 @@ test("central sign-in controller verifies a session and returns its authenticate
       registerPasskey: async () => ({ data: { id: "new-key" }, error: null }),
     },
   };
-  const user = await passkeySecurityController.signIn(client);
+  const user = await passkeySecurityController.signIn(client, {
+    origin: PASSKEY_ALLOWED_ORIGIN, secure: true, supported: true,
+  });
   assert.equal(signInCalls, 1);
   assert.deepEqual(user, { id: "verified-user" });
 });
@@ -42,5 +44,7 @@ test("central controller propagates authentication errors and fails closed witho
       registerPasskey: async () => ({ data: null, error: null }),
     },
   };
-  await assert.rejects(() => passkeySecurityController.signIn(noSession), /without an authenticated session/);
+  await assert.rejects(() => passkeySecurityController.signIn(noSession, {
+    origin: PASSKEY_ALLOWED_ORIGIN, secure: true, supported: true,
+  }), /without an authenticated session/);
 });
