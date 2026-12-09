@@ -39,7 +39,7 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const [profiles, cargos, trips, negotiations, charges, documents, requests, audit] = await Promise.all([
+  const [profiles, cargos, trips, negotiations, charges, documents, requests, audit, evidence, chainIntegrity] = await Promise.all([
     db.from("profiles").select("id,full_name,phone,role,created_at").order("created_at", { ascending: false }).limit(500),
     db.from("cargos").select("id,title,origin_city,destination_city,goods_type,weight_text,truck_type,loading_date,offered_price_mad,notes,status,created_at,owner_id").order("created_at", { ascending: false }).limit(500),
     db.from("trips").select("id,cargo_id,owner_id,driver_id,agreed_price_mad,status,last_latitude,last_longitude,location_updated_at,created_at").order("created_at", { ascending: false }).limit(500),
@@ -48,9 +48,10 @@ Deno.serve(async (req: Request) => {
     db.from("driver_documents").select("id,driver_id,document_type,storage_path,review_status,uploaded_at").order("uploaded_at", { ascending: false }).limit(500),
     db.from("profile_role_requests").select("id,user_id,requested_role,status,created_at,reviewed_at,reviewed_by").order("created_at", { ascending: false }).limit(500),
     db.from("admin_audit_log").select("id,admin_id,action,target_table,target_id,created_at").order("created_at", { ascending: false }).limit(200),
+    db.from("security_evidence_chain").select("sequence_id,event_id,occurred_at,actor_id,event_type,event_data,previous_hash,event_hash").order("sequence_id", { ascending: false }).limit(100),\n    db.rpc("verify_security_evidence_chain"),
   ]);
 
-  const results = [profiles, cargos, trips, negotiations, charges, documents, requests, audit];
+  const results = [profiles, cargos, trips, negotiations, charges, documents, requests, audit, evidence, chainIntegrity];
   const failed = results.find((result) => result.error);
   if (failed?.error) {
     console.error("owner-admin-dashboard query failed", failed.error.message);
@@ -84,5 +85,7 @@ Deno.serve(async (req: Request) => {
     driver_documents: documents.data ?? [],
     role_requests: requests.data ?? [],
     audit_log: audit.data ?? [],
+    security_evidence_chain: evidence.data ?? [],
+    security_evidence_chain_integrity: chainIntegrity.data === true,
   });
 });

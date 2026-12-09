@@ -8,9 +8,11 @@ on:
       - "apps/**/package.json"
       - "packages/**/package.json"
       - "scripts/**"
+      - "supabase/**"
+      - "apps/web/src/**"
       - ".github/workflows/dependency-remediation.yml"
   pull_request:
-    branches: [main]
+    branches: [main, "security/central-passkey-controller-2026-12-09"]
     paths:
       - "package.json"
       - "package-lock.json"

@@ -18,6 +18,7 @@ interface AdminRoomProps {
 
 interface DriverDocument { id:number; driver_id:string; document_type:string; storage_path:string; review_status:"pending"|"verified"|"rejected"; uploaded_at:string; signed_url?:string; }
 interface AuditEntry { id:number; admin_id:string|null; action:string; target_table:string|null; target_id:string|null; created_at:string; }
+interface SecurityEvidenceEntry { sequence_id:number; event_id:string; occurred_at:string; event_type:string; event_hash:string; previous_hash:string; }
 interface AdminProfile { id:string; full_name:string|null; phone:string|null; role:string; created_at:string; }
 interface AdminCargo { id:number; title:string; origin_city:string; destination_city:string; goods_type?:string|null; weight_text?:string|null; truck_type?:string|null; loading_date?:string|null; offered_price_mad?:number|null; status:string; created_at:string; owner_id?:string; owner?:{id:string;full_name:string|null;phone:string|null;role:string}|null; }
 interface AdminTrip { id:number; cargo_id:number; owner_id:string; driver_id:string; agreed_price_mad:number|null; status:string; last_latitude:number|null; last_longitude:number|null; location_updated_at:string|null; created_at:string; owner?:AdminProfile|null; driver?:AdminProfile|null; cargo?:AdminCargo|null; }
@@ -45,6 +46,8 @@ export default function AdminRoom({
   const [actionMessage, setActionMessage] = useState("");
   const [documents,setDocuments]=useState<DriverDocument[]>([]);
   const [audit,setAudit]=useState<AuditEntry[]>([]);
+  const [securityEvidence,setSecurityEvidence]=useState<SecurityEvidenceEntry[]>([]);
+  const [evidenceChainValid,setEvidenceChainValid]=useState<boolean|null>(null);
   const [adminCargos,setAdminCargos]=useState<AdminCargo[]>([]);
   const [adminProfiles,setAdminProfiles]=useState<AdminProfile[]>([]);
   const [adminTrips,setAdminTrips]=useState<AdminTrip[]>([]);
@@ -88,6 +91,8 @@ export default function AdminRoom({
       }));
       setDocuments(signed as DriverDocument[]);
       setAudit((data?.audit_log ?? []) as AuditEntry[]);
+      setSecurityEvidence((data?.security_evidence_chain ?? []) as SecurityEvidenceEntry[]);
+      setEvidenceChainValid(typeof data?.security_evidence_chain_integrity === "boolean" ? data.security_evidence_chain_integrity : null);
       setAdminCargos((data?.cargos ?? []) as AdminCargo[]);
       setCharges((data?.commission_charges ?? []) as CommissionCharge[]);
       setAdminProfiles((data?.profiles ?? []) as AdminProfile[]);
@@ -295,8 +300,39 @@ export default function AdminRoom({
       <nav className="owner-admin-nav" aria-label="أقسام غرفة المدير">
         <a href="#owner-overview">الرئيسية</a><a href="#owner-accounts">الحسابات</a><a href="#owner-users">المستخدمون</a>
         <a href="#owner-requests">الطلبات</a><a href="#owner-documents">السائقون والوثائق</a><a href="#owner-cargos">الشحنات</a>
-        <a href="#owner-trips">الرحلات</a><a href="#owner-negotiations">المفاوضات</a><a href="#owner-commissions">العمولات</a><a href="#owner-audit">سجل التدقيق</a>
+        <a href="#owner-security">مركز الحماية</a><a href="#owner-trips">الرحلات</a><a href="#owner-negotiations">المفاوضات</a><a href="#owner-commissions">العمولات</a><a href="#owner-audit">سجل التدقيق</a>
       </nav>
+      <section id="owner-security" className="admin-section owner-security-center" aria-labelledby="owner-security-title">
+        <div className="section-heading"><div><p className="eyebrow">Barkoul Security Controller</p><h2 id="owner-security-title">مركز الحماية والتحكم الأمني</h2><p className="muted">لوحة مراقبة مركزية داخل غرفة المدير. تعرض الحالة الفعلية المعروفة دون اختلاق تنبيهات أو سجلات غير متوفرة.</p></div>
+          <button className="button button-outline" onClick={()=>{onRefreshRole();void loadAdminData();}}>إعادة فحص الصلاحية والبيانات</button></div>
+        <div className="owner-security-grid">
+          <article className="owner-security-card owner-security-primary"><span className="owner-security-icon" aria-hidden="true">🛡️</span><div><small>المتحكم الأمني المركزي</small><h3>موجود في مسار المصادقة</h3><p>طلبات تسجيل الدخول بالبصمة ومفاتيح المرور وإدارتها تمر عبر وحدة التحكم المركزية.</p></div><span className="owner-security-state">مفعّل برمجياً</span></article>
+          <article className="owner-security-card"><span className="owner-security-icon" aria-hidden="true">🔐</span><div><small>الهوية والجلسات</small><h3>Supabase Auth</h3><p>يبقى المرجع المعتمد للتحقق من الحساب وإصدار الجلسة؛ لا تستبدله لوحة المدير.</p></div><span className="owner-security-state">مصدر الهوية</span></article>
+          <article className="owner-security-card"><span className="owner-security-icon" aria-hidden="true">👆</span><div><small>البصمة والتعرّف على الوجه</small><h3>على جهاز المستخدم</h3><p>يتولى الهاتف المطابقة محلياً. لا يستطيع الموقع قراءة البصمة أو صورة الوجه أو عرضها في هذه اللوحة.</p></div><span className="owner-security-state">خصوصية الجهاز</span></article>
+          <article className="owner-security-card owner-security-warning"><span className="owner-security-icon" aria-hidden="true">🌐</span><div><small>نطاق مفاتيح المرور</small><h3>النطاق النهائي غير مثبت</h3><p>المفاتيح مقيدة حالياً بالنطاق القديم المهيأ. لن نفعّلها على barkoul.ma قبل ضبط النطاق وRP ID في خدمة المصادقة.</p></div><span className="owner-security-state">يحتاج إعداداً</span></article>
+          <article className="owner-security-card owner-security-warning"><span className="owner-security-icon" aria-hidden="true">✉️</span><div><small>استعادة كلمة المرور</small><h3>عبر خدمة المصادقة</h3><p>مسار الاستعادة يعتمد على Supabase Auth والبريد الموثق. إعداد مزود إرسال مستقل لم يكتمل بعد.</p></div><span className="owner-security-state">بانتظار البريد</span></article>
+          <article className="owner-security-card owner-security-muted"><span className="owner-security-icon" aria-hidden="true">📡</span><div><small>مراقبة الهجمات المباشرة</small><h3>غير موصولة بعد</h3><p>لا توجد حالياً تغذية أحداث مباشرة أو نظام WAF نشط. سجل التدقيق يعرض الأحداث الإدارية التي تصل من الخادم فقط.</p></div><span className="owner-security-state">غير متاح حالياً</span></article>
+        </div>
+          <article className="owner-security-card owner-security-warning">
+            <span className="owner-security-icon" aria-hidden="true">🪤</span>
+            <div><small>Phantom Room · بيانات وأكواد طُعمية</small><h3>ثلاثة موارد اصطناعية معزولة</h3>
+              <p>سجل شحنات وهمي، خزنة وثائق وهمية، ومفاتيح تضليل غير صالحة. الوصول يسجل حدثاً خادمياً في سلسلة الأدلة؛ لا توجد بيانات مستخدمين حقيقية داخلها.</p>
+              <p><code dir="ltr">phantom-cargo-ledger</code> · <code dir="ltr">phantom-driver-vault</code> · <code dir="ltr">phantom-config-keys</code></p>
+              <p>يتطلب تفعيلها تطبيق ترحيل قاعدة البيانات ونشر وظيفة الاستقبال. لا تُعد المراقبة حية قبل ذلك.</p>
+            </div><span className="owner-security-state">الكود جاهز · بانتظار النشر</span>
+          </article>
+        <article className="owner-security-card owner-evidence-chain" aria-labelledby="owner-evidence-title">
+          <span className="owner-security-icon" aria-hidden="true">⛓️</span>
+          <div>
+            <small>Evidence Chain · SHA-256</small><h3 id="owner-evidence-title">سلسلة الأدلة الأمنية</h3>
+            <p>{evidenceChainValid === true ? "تم التحقق من ترابط البصمات دون اكتشاف تغيير." : evidenceChainValid === false ? "فشل التحقق من سلامة السلسلة؛ يلزم التحقيق." : "لم تصل نتيجة التحقق من الخادم بعد."}</p>
+            <p>الأحداث المسجلة: {securityEvidence.length.toLocaleString("ar-MA")} · آخر 100 حدث كحد أقصى.</p>
+            {securityEvidence.length > 0 && <ul className="owner-evidence-list">{securityEvidence.slice(0,5).map(item => <li key={item.event_id}><strong>{item.event_type}</strong><time dateTime={item.occurred_at}>{new Date(item.occurred_at).toLocaleString("ar-MA")}</time><code dir="ltr">{item.event_hash.slice(0,16)}…</code></li>)}</ul>}
+          </div>
+          <span className="owner-security-state">{evidenceChainValid === true ? "سليمة" : evidenceChainValid === false ? "تحذير" : "بانتظار التحقق"}</span>
+        </article>
+        <div className="owner-security-boundary"><strong>حدود التحكم الآمن</strong><p>هذه اللوحة للمراقبة وعرض الحالة. لا تغيّر إعدادات Supabase أو DNS أو مفاتيح التشفير، ولا توقف وسائل الدخول تلقائياً. أي تغيير حساس يجب أن يمر بتحقق خادمي واختبار قبل اعتماده.</p></div>
+      </section>
       <section id="owner-overview" className="owner-kpi-grid" aria-label="ملخص المنصة">
         <article className="owner-kpi owner-kpi-blue"><span>💰</span><div><small>إجمالي العمولات المسجلة</small><strong>{charges.reduce((sum, charge) => sum + Number(charge.amount_mad || 0), 0).toLocaleString("ar-MA")} د.م</strong><small>حسب سجلات العمولات الحالية</small></div></article>
         <article className="owner-kpi owner-kpi-green"><span>🤝</span><div><small>الشحنات المنشورة</small><strong>{adminCargos.length.toLocaleString("ar-MA")}</strong><small>المعروضة في سجل المنصة</small></div></article>

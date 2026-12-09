@@ -1416,3 +1416,28 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   background: #f2f7fb;
   border-radius: 14px;
 }
+
+
+/* Central security overview inside the owner admin room. */
+.owner-security-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.owner-security-card{display:flex;align-items:flex-start;gap:14px;padding:18px;border:1px solid #dce7f2;border-radius:16px;background:#fff;min-width:0}
+.owner-security-card>div{flex:1;min-width:0}
+.owner-security-icon{font-size:26px;line-height:1.2}
+.owner-security-card small{color:#60758b;font-weight:700}
+.owner-security-card h3{margin:5px 0 7px;font-size:17px;color:#173b60}
+.owner-security-card p,.owner-security-boundary p{margin:0;color:#52677d;line-height:1.7;font-size:13px}
+.owner-security-state{white-space:nowrap;padding:5px 9px;border-radius:999px;background:#e7f5ed;color:#17633c;font-size:11px;font-weight:800}
+.owner-security-warning{border-color:#f0d7a5;background:#fffdf8}
+.owner-security-warning .owner-security-state{background:#fff0cf;color:#87550a}
+.owner-security-muted{background:#f7f9fc}
+.owner-security-muted .owner-security-state{background:#e9edf2;color:#536273}
+.owner-security-boundary{padding:16px 18px;border-right:4px solid #2675b8;border-radius:10px;background:#f1f7fd}
+.owner-security-boundary strong{display:block;margin-bottom:5px;color:#173b60}
+@media(max-width:700px){.owner-security-grid{grid-template-columns:1fr}.owner-security-card{flex-wrap:wrap}.owner-security-state{margin-right:auto}}
+
+.owner-evidence-chain{grid-column:1/-1;align-items:flex-start}
+.owner-evidence-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.owner-evidence-list li{display:grid;grid-template-columns:minmax(90px,1fr) auto auto;align-items:center;gap:10px;padding:9px 10px;border:1px solid #e4ebf2;border-radius:9px;background:#f8fbfe;font-size:12px}
+.owner-evidence-list time{color:#60758b}
+.owner-evidence-list code{font-size:11px;color:#315b82}
+@media(max-width:700px){.owner-evidence-list li{grid-template-columns:1fr auto}.owner-evidence-list code{grid-column:1/-1}}

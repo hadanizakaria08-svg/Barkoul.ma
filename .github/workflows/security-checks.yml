@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, "security/central-passkey-controller-2026-12-09"]
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:

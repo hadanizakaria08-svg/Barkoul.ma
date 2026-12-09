@@ -1,7 +1,7 @@
 name: Barkoul CI
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "security/central-passkey-controller-2026-12-09"]
   push:
     branches: [main, "rebuild/**"]
 permissions:
