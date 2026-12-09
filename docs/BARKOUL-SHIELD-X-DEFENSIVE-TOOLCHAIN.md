@@ -42,16 +42,22 @@ The dashboard may represent seven spectrum bands/colors as seven logical monitor
 Use the separate `DRIVER-DOCUMENT-IMAGE-AUTHENTICITY.md` policy. File validation, duplicate checks, OCR consistency, and visual tampering hints are weak signals. Output only clear/no obvious issue, needs human review, or invalid file. Do not label a document AI-generated as fact and do not auto-reject a driver based only on a detector.
 
 ## Decoy and Phantom Flash workflow
-Use the separate `SECURITY-DECOY-IMAGES-WHITE-WARNING.md` policy. Decoy requests must be detected and logged server-side before a neutral white warning page is returned. A browser-only flash is not an intrusion sensor. Decoys are synthetic and isolated from real driver-document storage.
+Use the separate `SECURITY-DECOY-IMAGES-WHITE-WARNING.md` policy. The implementation now includes:
+- Three hash-routed synthetic resources: `#phantom-cargo-ledger`, `#phantom-driver-vault`, and `#phantom-config-keys`. Their sample cargo, document labels, and key-like strings are fabricated and confer no access.
+- `supabase/functions/phantom-signal` accepts only an allowlisted decoy ID, enforces POST and a small request body, rejects unapproved browser origins, and returns synthetic content only.
+- The function hashes the proxy-provided client address immediately and stores only the hash for a database-enforced limit of 10 requests per minute. Raw IP addresses are not written to the evidence chain. Configure a private `PHANTOM_RATE_SALT` secret before deployment to strengthen pseudonymization; the fallback uses the project URL and is not a secret.
+- Successful decoy access appends `deception.phantom.access` to the SHA-256 Evidence Chain. A steady white warning page is returned; it does not control, scan, disable, or trace the visitor's device.
+- The admin dashboard labels this feature as code-ready but pending deployment. The SQL migration must be reviewed and applied, and the Edge Function must be deployed before any live detection is claimed. Do not test by visiting the decoy URLs on production before the deployment and event logging are verified.
+A browser-only flash is not an intrusion sensor. Decoys are synthetic and isolated from real driver-document storage.
 
 ## Deployment order
 Phase 0 — read-only dashboard and architecture visibility.
 Phase 1 — tests and event schema in a non-production environment.
 Phase 2 — server-side telemetry for external attacks, account anomalies, and database/storage access.
-Phase 3 — isolated Phantom Room and decoy endpoint with verified owner-only alerts.
+Phase 3 — deploy and verify the isolated Phantom Room and decoy endpoint; then add verified owner-only alerts.
 Phase 4 — document screening pipeline and manual-review UI.
 Phase 5 — Cyber Cage containment and recovery drills, enabled only after false-positive testing and rollback validation.
 Phase 6 — optional local AI model/hardware exploration only if compatible with zero budget and explicit approval.
 
 ## Current status and honest limits
-This document is an architecture/specification, not an enabled security product. The names above do not imply that sensors, WAF, DDoS mitigation, optical hardware, AI models, honeypots, quarantine, alert delivery, or automated recovery are currently active. Each implementation must be separately committed, tested, reviewed, and reported as active only after verification. No production database, DNS, Supabase settings, user documents, or secrets are changed by this specification.
+This document includes committed implementation code for the synthetic Phantom Room and signal receiver, but the feature is not live until its SQL migration is reviewed/applied and the Edge Function is deployed and tested. The names above do not imply that sensors, WAF, DDoS mitigation, optical hardware, AI models, quarantine, alert delivery, or automated recovery are currently active. Each implementation must be separately reviewed and reported as active only after verification. No production database, DNS, Supabase settings, user documents, or secrets are changed by this work.
