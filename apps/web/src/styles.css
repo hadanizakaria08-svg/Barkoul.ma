@@ -1461,3 +1461,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .admin-visual-tile>b{margin:auto 13px 12px;color:#0873bd;font-size:12px}
 @media(max-width:900px){.admin-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-visual-menu-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.admin-visual-grid{gap:9px}.admin-visual-tile img{height:105px}.admin-visual-tile>span{padding:9px}.admin-visual-tile strong{font-size:14px}.admin-visual-tile small{font-size:11px}.admin-visual-actions{width:100%}.admin-visual-actions .button{flex:1}}
+
+/* Free WhatsApp contact and service-feedback shortcuts. */
+.admin-whatsapp-actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.admin-whatsapp-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid #b8e5c7;border-radius:11px;background:#effbf3;color:#116b35;text-decoration:none;font-size:13px;font-weight:850}
+.admin-whatsapp-link:hover,.admin-whatsapp-link:focus-visible{background:#ddf7e6;outline:2px solid #72c990;outline-offset:2px}
