@@ -43,7 +43,7 @@ function bootWorker({ fetchImpl, initialEntries = {}, failCacheWrite = false }) 
       const url = typeof key === "string" ? key : key.url;
       return entries.get(url)?.clone();
     },
-    async keys() { return ["barkoul-static-v2", "barkoul-static-v3", "barkoul-static-v4", "unrelated-cache"]; },
+    async keys() { return ["barkoul-static-v1", "barkoul-static-v2", "barkoul-static-v3", "barkoul-runtime-v1", "barkoul-static-v4", "unrelated-cache"]; },
     async delete(key) { deletedCaches.push(key); return true; }
   };
   const listeners = new Map();
@@ -81,7 +81,7 @@ describe("Barkoul service worker cache behavior", () => {
     assert.match(source, /const CACHE_NAME = "barkoul-static-v4"/);
     const worker = bootWorker({ fetchImpl: async () => basicResponse("unused") });
     await dispatchActivate(worker);
-    assert.deepEqual(worker.deletedCaches.sort(), ["barkoul-static-v2", "barkoul-static-v3"]);
+    assert.deepEqual(worker.deletedCaches.sort(), ["barkoul-runtime-v1", "barkoul-static-v1", "barkoul-static-v2", "barkoul-static-v3"]);\n    assert.equal(worker.deletedCaches.includes("unrelated-cache"), false);\n    assert.equal(worker.deletedCaches.includes("barkoul-static-v4"), false);
   });
 
   it("pre-caches the app shell only when it is a public, non-personalized HTML response", async () => {
