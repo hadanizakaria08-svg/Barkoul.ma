@@ -252,6 +252,14 @@ export default function AdminRoom({
           <article className="owner-security-card owner-security-warning"><span className="owner-security-icon" aria-hidden="true">✉️</span><div><small>استعادة كلمة المرور</small><h3>عبر خدمة المصادقة</h3><p>مسار الاستعادة يعتمد على Supabase Auth والبريد الموثق. إعداد مزود إرسال مستقل لم يكتمل بعد.</p></div><span className="owner-security-state">بانتظار البريد</span></article>
           <article className="owner-security-card owner-security-muted"><span className="owner-security-icon" aria-hidden="true">📡</span><div><small>مراقبة الهجمات المباشرة</small><h3>غير موصولة بعد</h3><p>لا توجد حالياً تغذية أحداث مباشرة أو نظام WAF نشط. سجل التدقيق يعرض الأحداث الإدارية التي تصل من الخادم فقط.</p></div><span className="owner-security-state">غير متاح حالياً</span></article>
         </div>
+          <article className="owner-security-card owner-security-warning">
+            <span className="owner-security-icon" aria-hidden="true">🪤</span>
+            <div><small>Phantom Room · بيانات وأكواد طُعمية</small><h3>ثلاثة موارد اصطناعية معزولة</h3>
+              <p>سجل شحنات وهمي، خزنة وثائق وهمية، ومفاتيح تضليل غير صالحة. الوصول يسجل حدثاً خادمياً في سلسلة الأدلة؛ لا توجد بيانات مستخدمين حقيقية داخلها.</p>
+              <p><code dir="ltr">phantom-cargo-ledger</code> · <code dir="ltr">phantom-driver-vault</code> · <code dir="ltr">phantom-config-keys</code></p>
+              <p>يتطلب تفعيلها تطبيق ترحيل قاعدة البيانات ونشر وظيفة الاستقبال. لا تُعد المراقبة حية قبل ذلك.</p>
+            </div><span className="owner-security-state">الكود جاهز · بانتظار النشر</span>
+          </article>
         <article className="owner-security-card owner-evidence-chain" aria-labelledby="owner-evidence-title">
           <span className="owner-security-icon" aria-hidden="true">⛓️</span>
           <div>
