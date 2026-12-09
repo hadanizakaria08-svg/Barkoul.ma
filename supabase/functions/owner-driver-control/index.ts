@@ -43,9 +43,8 @@ Deno.serve(async(req:Request)=>{
  if(docs?.length)return reply(409,{error:"للسائق وثائق محفوظة؛ لن نحذف الحساب أو الوثائق تلقائياً. استخدم الأرشفة بعد مراجعة يدوية."},origin);
  const audit=await admin.from("admin_audit_log").insert({admin_id:OWNER_ID,action:"driver_deletion_started",target_table:"auth.users",target_id:target.id}).select("id").single();
  if(audit.error||!audit.data)return reply(500,{error:"تعذر تسجيل العملية؛ أوقفنا الحذف."},origin);
- // Revoke refreshable sessions before deletion. Existing JWTs may remain valid until expiry.
- const {error:revokeError}=await admin.auth.admin.signOut(target.id,"global");
- if(revokeError){await admin.from("admin_audit_log").update({action:"driver_deletion_blocked_session_revoke"}).eq("id",audit.data.id);return reply(500,{error:"تعذر إبطال جلسات السائق؛ لم يُحذف الحساب."},origin);}
+ // Deleting the Auth user removes refreshable sessions, but issued access JWTs
+ // remain valid until expiry; sensitive RLS paths must validate session_id.
  const {error:deleteError}=await admin.auth.admin.deleteUser(target.id);
  if(deleteError){await admin.from("admin_audit_log").update({action:"driver_deletion_failed"}).eq("id",audit.data.id);return reply(500,{error:"تعذر حذف الحساب؛ راجع سجل التدقيق."},origin);}
  await admin.from("admin_audit_log").update({action:"driver_deleted"}).eq("id",audit.data.id);
