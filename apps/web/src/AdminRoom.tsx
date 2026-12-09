@@ -237,6 +237,33 @@ export default function AdminRoom({
           <img src={vehiclePhotoFor("حافلة سياحية")} alt="حافلة"/>
         </div>
       </section>
+      <section className="admin-visual-menu" aria-labelledby="admin-visual-menu-title">
+        <div className="admin-visual-menu-heading">
+          <div><p className="eyebrow">إدارة بالصور</p><h2 id="admin-visual-menu-title">اختر القسم بالضغط على صورته</h2><p>واجهة مباشرة وبسيطة، دون قوائم تقنية مزدحمة.</p></div>
+          <div className="admin-visual-actions">
+            <a className="button button-primary" href="#owner-requests">＋ طلبات الإضافة</a>
+            {isSoleOwner && <a className="button button-danger" href="#owner-accounts">حذف حساب</a>}
+          </div>
+        </div>
+        <div className="admin-visual-grid">
+          <a className="admin-visual-tile" href="#owner-driver-management">
+            <img src={vehiclePhotoFor("شاحنة كبيرة")} alt="إدارة السائقين" loading="lazy"/>
+            <span><strong>السائقون</strong><small>عرض الحسابات وإدارتها</small></span><b>فتح القسم ←</b>
+          </a>
+          <a className="admin-visual-tile" href="#owner-cargos">
+            <img src={vehiclePhotoFor("شاحنة صغيرة")} alt="إدارة الشحنات" loading="lazy"/>
+            <span><strong>الشحنات</strong><small>الطلبات والأسعار والمسارات</small></span><b>فتح القسم ←</b>
+          </a>
+          <a className="admin-visual-tile" href="#owner-trips">
+            <img src={vehiclePhotoFor("حافلة سياحية")} alt="إدارة الرحلات" loading="lazy"/>
+            <span><strong>الرحلات</strong><small>السائق والمركبة وحالة الرحلة</small></span><b>فتح القسم ←</b>
+          </a>
+          <a className="admin-visual-tile" href="#owner-users">
+            <img src={vehiclePhotoFor("شاحنة كبيرة")} alt="إدارة الحسابات" loading="lazy"/>
+            <span><strong>الحسابات</strong><small>المستخدمون وطلبات تفعيل الأدوار</small></span><b>فتح القسم ←</b>
+          </a>
+        </div>
+      </section>
       <nav className="owner-admin-nav" aria-label="أقسام غرفة المدير">
         <a href="#owner-overview">الرئيسية</a><a href="#owner-accounts">الحسابات</a><a href="#owner-users">المستخدمون</a>
         <a href="#owner-requests">الطلبات</a><a href="#owner-documents">السائقون والوثائق</a><a href="#owner-cargos">الشحنات</a>
