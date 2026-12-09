@@ -2,7 +2,7 @@ name: Validate Barkoul pages
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "security/central-passkey-controller-2026-12-09"]
   push:
     branches: [main, "fix/security-and-ui-2026-11-20"]
 
