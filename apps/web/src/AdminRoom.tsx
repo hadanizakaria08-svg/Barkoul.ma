@@ -17,6 +17,7 @@ interface AdminRoomProps {
 
 interface DriverDocument { id:number; driver_id:string; document_type:string; storage_path:string; review_status:"pending"|"verified"|"rejected"; uploaded_at:string; signed_url?:string; }
 interface AuditEntry { id:number; admin_id:string|null; action:string; target_table:string|null; target_id:string|null; created_at:string; }
+interface SecurityEvidenceEntry { sequence_id:number; event_id:string; occurred_at:string; event_type:string; event_hash:string; previous_hash:string; }
 interface AdminProfile { id:string; full_name:string|null; phone:string|null; role:string; created_at:string; }
 interface AdminCargo { id:number; title:string; origin_city:string; destination_city:string; goods_type?:string|null; weight_text?:string|null; truck_type?:string|null; loading_date?:string|null; offered_price_mad?:number|null; status:string; created_at:string; owner_id?:string; owner?:{id:string;full_name:string|null;phone:string|null;role:string}|null; }
 interface AdminTrip { id:number; cargo_id:number; owner_id:string; driver_id:string; agreed_price_mad:number|null; status:string; last_latitude:number|null; last_longitude:number|null; location_updated_at:string|null; created_at:string; owner?:AdminProfile|null; driver?:AdminProfile|null; cargo?:AdminCargo|null; }
@@ -44,6 +45,8 @@ export default function AdminRoom({
   const [actionMessage, setActionMessage] = useState("");
   const [documents,setDocuments]=useState<DriverDocument[]>([]);
   const [audit,setAudit]=useState<AuditEntry[]>([]);
+  const [securityEvidence,setSecurityEvidence]=useState<SecurityEvidenceEntry[]>([]);
+  const [evidenceChainValid,setEvidenceChainValid]=useState<boolean|null>(null);
   const [adminCargos,setAdminCargos]=useState<AdminCargo[]>([]);
   const [adminProfiles,setAdminProfiles]=useState<AdminProfile[]>([]);
   const [adminTrips,setAdminTrips]=useState<AdminTrip[]>([]);
@@ -84,6 +87,8 @@ export default function AdminRoom({
       }));
       setDocuments(signed as DriverDocument[]);
       setAudit((data?.audit_log ?? []) as AuditEntry[]);
+      setSecurityEvidence((data?.security_evidence_chain ?? []) as SecurityEvidenceEntry[]);
+      setEvidenceChainValid(typeof data?.security_evidence_chain_integrity === "boolean" ? data.security_evidence_chain_integrity : null);
       setAdminCargos((data?.cargos ?? []) as AdminCargo[]);
       setCharges((data?.commission_charges ?? []) as CommissionCharge[]);
       setAdminProfiles((data?.profiles ?? []) as AdminProfile[]);
@@ -247,6 +252,16 @@ export default function AdminRoom({
           <article className="owner-security-card owner-security-warning"><span className="owner-security-icon" aria-hidden="true">✉️</span><div><small>استعادة كلمة المرور</small><h3>عبر خدمة المصادقة</h3><p>مسار الاستعادة يعتمد على Supabase Auth والبريد الموثق. إعداد مزود إرسال مستقل لم يكتمل بعد.</p></div><span className="owner-security-state">بانتظار البريد</span></article>
           <article className="owner-security-card owner-security-muted"><span className="owner-security-icon" aria-hidden="true">📡</span><div><small>مراقبة الهجمات المباشرة</small><h3>غير موصولة بعد</h3><p>لا توجد حالياً تغذية أحداث مباشرة أو نظام WAF نشط. سجل التدقيق يعرض الأحداث الإدارية التي تصل من الخادم فقط.</p></div><span className="owner-security-state">غير متاح حالياً</span></article>
         </div>
+        <article className="owner-security-card owner-evidence-chain" aria-labelledby="owner-evidence-title">
+          <span className="owner-security-icon" aria-hidden="true">⛓️</span>
+          <div>
+            <small>Evidence Chain · SHA-256</small><h3 id="owner-evidence-title">سلسلة الأدلة الأمنية</h3>
+            <p>{evidenceChainValid === true ? "تم التحقق من ترابط البصمات دون اكتشاف تغيير." : evidenceChainValid === false ? "فشل التحقق من سلامة السلسلة؛ يلزم التحقيق." : "لم تصل نتيجة التحقق من الخادم بعد."}</p>
+            <p>الأحداث المسجلة: {securityEvidence.length.toLocaleString("ar-MA")} · آخر 100 حدث كحد أقصى.</p>
+            {securityEvidence.length > 0 && <ul className="owner-evidence-list">{securityEvidence.slice(0,5).map(item => <li key={item.event_id}><strong>{item.event_type}</strong><time dateTime={item.occurred_at}>{new Date(item.occurred_at).toLocaleString("ar-MA")}</time><code dir="ltr">{item.event_hash.slice(0,16)}…</code></li>)}</ul>}
+          </div>
+          <span className="owner-security-state">{evidenceChainValid === true ? "سليمة" : evidenceChainValid === false ? "تحذير" : "بانتظار التحقق"}</span>
+        </article>
         <div className="owner-security-boundary"><strong>حدود التحكم الآمن</strong><p>هذه اللوحة للمراقبة وعرض الحالة. لا تغيّر إعدادات Supabase أو DNS أو مفاتيح التشفير، ولا توقف وسائل الدخول تلقائياً. أي تغيير حساس يجب أن يمر بتحقق خادمي واختبار قبل اعتماده.</p></div>
       </section>
       <section id="owner-overview" className="owner-kpi-grid" aria-label="ملخص المنصة">
