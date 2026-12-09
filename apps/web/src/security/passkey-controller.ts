@@ -54,8 +54,8 @@ export function passkeyEnvironmentMessage(reason: ReturnType<typeof evaluatePass
   return "";
 }
 
-function assertPasskeyEnvironment(): void {
-  const result = evaluatePasskeyEnvironment(currentPasskeyEnvironment());
+function assertPasskeyEnvironment(environment: PasskeyEnvironment = currentPasskeyEnvironment()): void {
+  const result = evaluatePasskeyEnvironment(environment);
   if (!result.allowed) throw new Error(passkeyEnvironmentMessage(result.reason));
 }
 
@@ -71,15 +71,15 @@ export const passkeySecurityController = {
     return data ?? [];
   },
 
-  async register(client: PasskeyClient): Promise<{ id?: string } | null> {
-    assertPasskeyEnvironment();
+  async register(client: PasskeyClient, environment?: PasskeyEnvironment): Promise<{ id?: string } | null> {
+    assertPasskeyEnvironment(environment);
     const { data, error } = await client.auth.registerPasskey();
     if (error) throw error;
     return data;
   },
 
-  async signIn(client: PasskeyClient): Promise<{ id: string }> {
-    assertPasskeyEnvironment();
+  async signIn(client: PasskeyClient, environment?: PasskeyEnvironment): Promise<{ id: string }> {
+    assertPasskeyEnvironment(environment);
     const { error } = await client.auth.signInWithPasskey();
     if (error) throw error;
     const { data, error: sessionError } = await client.auth.getSession();
