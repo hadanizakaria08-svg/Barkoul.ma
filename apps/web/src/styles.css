@@ -1441,3 +1441,35 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-evidence-list time{color:#60758b}
 .owner-evidence-list code{font-size:11px;color:#315b82}
 @media(max-width:700px){.owner-evidence-list li{grid-template-columns:1fr auto}.owner-evidence-list code{grid-column:1/-1}}
+
+
+/* Isolated Shield X lab — intentionally separate from the public Barkoul UI. */
+.shield-lab{max-width:1180px;margin:24px auto;padding:clamp(16px,3vw,32px);color:#142b46;background:#f4f8fd;min-height:100vh}
+.shield-lab-head,.shield-lab-detail-panel,.shield-lab-events-head{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.shield-lab-head{padding:26px;border-radius:20px;background:linear-gradient(120deg,#062f68,#0875c9);color:#fff}
+.shield-lab-head h1{margin:5px 0;font-size:clamp(26px,4vw,40px)}
+.shield-lab-head p{margin:4px 0;color:#e3f2ff}
+.shield-lab-kicker{font-size:11px;font-weight:950;letter-spacing:.12em;color:#78c8ff!important}
+.shield-lab-badge{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;background:#e6f4ff;color:#07539b;font-size:12px;font-weight:950;white-space:nowrap}
+.shield-lab-warning{display:grid;gap:5px;margin:16px 0;padding:16px;border:1px solid #edcf82;border-radius:14px;background:#fff8e7;color:#76520b;line-height:1.7}
+.shield-lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.shield-lab-card{display:grid;gap:13px;min-width:0;padding:17px;border:1px solid #d9e6f2;border-radius:16px;background:#fff;color:#142b46;text-align:right;box-shadow:0 5px 18px #153e680c}
+.shield-lab-card.is-active{border:2px solid #168be2;background:#f2f9ff}
+.shield-lab-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.shield-lab-card-top b{color:#073b78}
+.shield-lab-card-top small{color:#8a6414;font-size:9px;font-weight:900}
+.shield-lab-metric{font-size:29px;color:#0873c6}
+.shield-lab-detail{font-size:12px;color:#52677f}
+.shield-lab-detail-panel,.shield-lab-events{margin-top:16px;padding:20px;border:1px solid #d9e6f2;border-radius:16px;background:#fff}
+.shield-lab-detail-panel h2,.shield-lab-events h2{margin:3px 0;color:#073b78}
+.shield-lab-detail-panel p,.shield-lab-events-head p{margin:5px 0;color:#52677f}
+.shield-lab-events-head label{min-width:130px}
+.shield-lab-event-list{display:grid;gap:9px;margin-top:15px}
+.shield-lab-event{display:grid;grid-template-columns:90px 1fr auto;gap:8px 14px;align-items:center;padding:13px;border-radius:12px;background:#f6faff}
+.shield-lab-event time{font-variant-numeric:tabular-nums;color:#52677f}
+.shield-lab-event b{color:#073b78}
+.shield-lab-event span{padding:4px 8px;border-radius:20px;background:#e5f2ff;color:#07539b;font-size:11px;font-weight:900}
+.shield-lab-event p{grid-column:2/4;margin:0;color:#52677f;font-size:13px}
+.shield-lab-foot{padding:18px 4px;color:#52677f;font-size:12px;text-align:center}
+@media(max-width:760px){.shield-lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shield-lab-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.shield-lab-grid{grid-template-columns:1fr}.shield-lab-events-head{align-items:flex-start;flex-direction:column}.shield-lab-event{grid-template-columns:1fr auto}.shield-lab-event time{grid-column:1/3}.shield-lab-event p{grid-column:1/3}}
