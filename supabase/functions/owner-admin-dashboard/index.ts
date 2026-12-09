@@ -47,7 +47,8 @@ Deno.serve(async (req: Request) => {
     db.from("commission_charges").select("id,trip_id,payer_id,payer_role,amount_mad,status,payment_method,payment_reference,paid_at,created_at").order("created_at", { ascending: false }).limit(500),
     db.from("driver_documents").select("id,driver_id,document_type,storage_path,review_status,uploaded_at").order("uploaded_at", { ascending: false }).limit(500),
     db.from("profile_role_requests").select("id,user_id,requested_role,status,created_at,reviewed_at,reviewed_by").order("created_at", { ascending: false }).limit(500),
-    db.from("admin_audit_log").select("id,admin_id,action,target_table,target_id,created_at").order("created_at", { ascending: false }).limit(200),\n    db.from("security_evidence_chain").select("sequence_id,event_id,occurred_at,actor_id,event_type,event_data,previous_hash,event_hash").order("sequence_id", { ascending: false }).limit(100),\n    db.rpc("verify_security_evidence_chain"),
+    db.from("admin_audit_log").select("id,admin_id,action,target_table,target_id,created_at").order("created_at", { ascending: false }).limit(200),
+    db.from("security_evidence_chain").select("sequence_id,event_id,occurred_at,actor_id,event_type,event_data,previous_hash,event_hash").order("sequence_id", { ascending: false }).limit(100),\n    db.rpc("verify_security_evidence_chain"),
   ]);
 
   const results = [profiles, cargos, trips, negotiations, charges, documents, requests, audit, evidence, chainIntegrity];
@@ -83,6 +84,8 @@ Deno.serve(async (req: Request) => {
     commission_charges: charges.data ?? [],
     driver_documents: documents.data ?? [],
     role_requests: requests.data ?? [],
-    audit_log: audit.data ?? [],\n    security_evidence_chain: evidence.data ?? [],\n    security_evidence_chain_integrity: chainIntegrity.data === true,
+    audit_log: audit.data ?? [],
+    security_evidence_chain: evidence.data ?? [],
+    security_evidence_chain_integrity: chainIntegrity.data === true,
   });
 });
