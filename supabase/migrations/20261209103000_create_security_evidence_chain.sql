@@ -119,9 +119,9 @@ begin
     v_expected_hash := encode(
       extensions.digest(
         convert_to(
-          v_expected_previous || E'\\n' || r.event_id::text || E'\\n' ||
-          r.occurred_at::text || E'\\n' || coalesce(r.actor_id::text, '') ||
-          E'\\n' || r.event_type || E'\\n' || r.event_data::text,
+          v_expected_previous || E'\n' || r.event_id::text || E'\n' ||
+          r.occurred_at::text || E'\n' || coalesce(r.actor_id::text, '') ||
+          E'\n' || r.event_type || E'\n' || r.event_data::text,
           'UTF8'
         ),
         'sha256'
@@ -169,9 +169,9 @@ begin
   v_hash := encode(
     extensions.digest(
       convert_to(
-        v_previous_hash || E'\\n' || v_event_id::text || E'\\n' ||
-        v_occurred_at::text || E'\\n' || coalesce(new.admin_id::text, '') ||
-        E'\\n' || v_event_type || E'\\n' || v_data::text,
+        v_previous_hash || E'\n' || v_event_id::text || E'\n' ||
+        v_occurred_at::text || E'\n' || coalesce(new.admin_id::text, '') ||
+        E'\n' || v_event_type || E'\n' || v_data::text,
         'UTF8'
       ),
       'sha256'
