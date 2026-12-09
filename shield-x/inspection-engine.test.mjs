@@ -90,3 +90,4 @@ test("invalid evidence timestamps are rejected", () => {
   const ledger = new ShieldEvidenceLedger();
   assert.throws(() => ledger.append({ event: "test" }, "not-a-date"), TypeError);
 });
+import "./defensive-control-plane.test.mjs";

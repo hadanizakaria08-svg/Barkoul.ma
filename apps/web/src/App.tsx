@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react
 import { canPublishCargo, filterCargos, matchesGoodsCategory, normalizeCargoDraft, TRUCK_TYPES, BUS_TYPES, validateCargoDraft, type Cargo, type CargoDraft, type ProfileRole } from "@barkoul/domain";
 import { getCurrentProfileRole, getSupabase, listOpenCargos, publishCargo } from "@barkoul/data";
 import AdminRoom from "./AdminRoom";
+import ShieldLab from "./ShieldLab";
 import { vehiclePhotoFor } from "./vehiclePhotos";
 import Workspace from "./Workspace";
 import { meetsBarkoulPasswordPolicy } from "./security/pwned-password";
@@ -234,6 +235,7 @@ export default function App() {
   const [phantomRoute, setPhantomRoute] = useState(() => window.location.hash.startsWith("#phantom-"));
   const [phantomData, setPhantomData] = useState<unknown>(null);
   const [phantomMessage, setPhantomMessage] = useState("جارٍ فتح السجل التجريبي…");
+  const [shieldLabRoute, setShieldLabRoute] = useState(() => window.location.hash === "#shield-x-lab");
   const publishRoute = new URLSearchParams(window.location.search).get("page") === "publish";
   const servicesRoute = new URLSearchParams(window.location.search).get("page") === "services";
 
@@ -241,6 +243,7 @@ export default function App() {
     const syncRoute = () => {
       setAdminRoute(window.location.hash === "#admin");
       setPhantomRoute(window.location.hash.startsWith("#phantom-"));
+      setShieldLabRoute(window.location.hash === "#shield-x-lab");
     };
     window.addEventListener("hashchange", syncRoute);
     return () => window.removeEventListener("hashchange", syncRoute);
@@ -613,13 +616,19 @@ export default function App() {
     return () => { active = false; };
   }, [phantomRoute, db]);
 
+  if (shieldLabRoute) {
+    if (!user || profileLoading) return <main className="admin-gate" dir="rtl"><section className="admin-gate-card" aria-live="polite"><p className="eyebrow">Barkoul Shield X · مختبر الاختبار</p><h1>التحقق من الصلاحية</h1><p>يلزم تسجيل الدخول والتحقق من دور المدير لعرض واجهة المختبر.</p><a className="button button-light" href="./">العودة إلى المنصة</a></section></main>;
+    if (profileError || profileRole !== "admin") return <main className="admin-gate" dir="rtl"><section className="admin-gate-card" aria-live="polite"><p className="eyebrow">Barkoul Shield X · مختبر الاختبار</p><h1>الوصول غير متاح</h1><p>لم يتم إثبات صلاحية المدير. لا توجد بيانات إنتاج داخل هذه الواجهة.</p><a className="button button-light" href="./">العودة إلى المنصة</a></section></main>;
+    return <ShieldLab />;
+  }
+
   if (phantomRoute) {
     return <main className="admin-gate" dir="rtl" style={{ minHeight: "100vh", background: "#fff", color: "#17212b" }}>
       <section className="admin-gate-card" style={{ background: "#fff", color: "#17212b" }} aria-live="polite">
         <p className="eyebrow">Barkoul Phantom · بيئة بيانات تجريبية</p>
         <h1>سجل النظام</h1>
         <p>{phantomMessage}</p>
-        {phantomData && <pre dir="ltr" style={{ textAlign: "left", whiteSpace: "pre-wrap", overflowWrap: "anywhere", background: "#f4f6f8", color: "#17212b", padding: "1rem", borderRadius: "0.75rem" }}>{JSON.stringify(phantomData, null, 2)}</pre>}
+        {phantomData !== null ? <pre dir="ltr" style={{ textAlign: "left", whiteSpace: "pre-wrap", overflowWrap: "anywhere", background: "#f4f6f8", color: "#17212b", padding: "1rem", borderRadius: "0.75rem" }}>{JSON.stringify(phantomData, null, 2)}</pre> : null}
         <p className="muted">هذه بيانات اصطناعية لا تمثل حسابات أو شحنات حقيقية.</p>
         <a className="button button-light" href="./">العودة إلى المنصة</a>
       </section>

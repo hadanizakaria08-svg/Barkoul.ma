@@ -1,0 +1,141 @@
+import json
+import time
+from collections import defaultdict, deque
+from pathlib import Path
+import psutil
+
+
+class UnifiedSecurityGuard:
+    def __init__(
+        self,
+        allowed_ports=None,
+        max_failed_attempts=5,
+        window_seconds=60,
+        block_seconds=300,
+        log_file="security_guard.log",
+    ):
+        self.allowed_ports = allowed_ports if allowed_ports is not None else {80, 443, 53}
+        self.max_failed_attempts = max_failed_attempts
+        self.window_seconds = window_seconds
+        self.block_seconds = block_seconds
+        self.log_path = Path(log_file)
+
+        self.seen_connections = set()
+        self.failed_logins = defaultdict(deque)
+        self.blocked_ips = {}  # {ip: unblock_timestamp}
+
+    def log_event(self, level: str, event_type: str, details: dict):
+        record = {
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()),
+            "level": level,
+            "event": event_type,
+            "details": details,
+        }
+        line = json.dumps(record, ensure_ascii=False)
+        print(line)
+        with self.log_path.open("a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+    def is_ip_blocked(self, ip: str) -> bool:
+        now = time.time()
+        unblock_at = self.blocked_ips.get(ip)
+        if unblock_at is None:
+            return False
+        if now >= unblock_at:
+            del self.blocked_ips[ip]
+            self.log_event("INFO", "IP_UNBLOCKED", {"ip": ip})
+            return False
+        return True
+
+    def record_failed_login(self, ip: str, username: str = "unknown") -> bool:
+        now = time.time()
+        q = self.failed_logins[ip]
+
+        while q and now - q[0] > self.window_seconds:
+            q.popleft()
+
+        q.append(now)
+
+        if len(q) >= self.max_failed_attempts:
+            self.blocked_ips[ip] = now + self.block_seconds
+            q.clear()
+            self.log_event(
+                "ALERT",
+                "BRUTE_FORCE_BLOCKED",
+                {
+                    "ip": ip,
+                    "username": username,
+                    "block_seconds": self.block_seconds,
+                },
+            )
+            return True
+
+        self.log_event(
+            "WARN",
+            "FAILED_LOGIN",
+            {
+                "ip": ip,
+                "username": username,
+                "attempts_in_window": len(q),
+            },
+        )
+        return False
+
+    def scan_connections_once(self):
+        try:
+            for conn in psutil.net_connections(kind="inet"):
+                if not conn.raddr:
+                    continue
+
+                remote_ip = conn.raddr.ip
+                remote_port = conn.raddr.port
+                pid = conn.pid
+                proc_name = "unknown"
+
+                if pid:
+                    try:
+                        proc_name = psutil.Process(pid).name()
+                    except (psutil.NoSuchProcess, psutil.AccessDenied):
+                        pass
+
+                sig = (proc_name, remote_ip, remote_port, conn.status)
+                if sig not in self.seen_connections and remote_port not in self.allowed_ports:
+                    self.seen_connections.add(sig)
+                    self.log_event(
+                        "ALERT",
+                        "UNUSUAL_CONNECTION",
+                        {
+                            "process": proc_name,
+                            "pid": pid,
+                            "remote_ip": remote_ip,
+                            "remote_port": remote_port,
+                            "status": conn.status,
+                        },
+                    )
+        except Exception as e:
+            self.log_event("ERROR", "CONNECTION_SCAN_FAILED", {"error": str(e)})
+
+    def run_monitor_loop(self, interval: int = 3):
+        self.log_event("INFO", "GUARD_STARTED", {"allowed_ports": sorted(self.allowed_ports)})
+        while True:
+            self.scan_connections_once()
+            time.sleep(interval)
+
+
+if __name__ == "__main__":
+    guard = UnifiedSecurityGuard(
+        allowed_ports={80, 443, 53},
+        max_failed_attempts=4,
+        window_seconds=30,
+        block_seconds=120,
+    )
+
+    # اختبار كشف الدخول المتكرر
+    test_ip = "203.0.113.10"
+    for _ in range(4):
+        guard.record_failed_login(test_ip, username="admin")
+
+    print("حالة الحظر للعنوان:", guard.is_ip_blocked(test_ip))
+
+    # تشغيل مراقبة الشبكة المستمرة (أوقفها بـ Ctrl+C)
+    guard.run_monitor_loop(interval=3)
