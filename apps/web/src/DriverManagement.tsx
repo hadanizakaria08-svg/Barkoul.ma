@@ -7,7 +7,8 @@ export default function DriverManagement() {
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   const [selected,setSelected]=useState("");
-  const [confirm,setConfirm]=useState("");
+  const [singleConfirm,setSingleConfirm]=useState("");
+  const [bulkConfirm,setBulkConfirm]=useState("");
   const [email,setEmail]=useState("");
   const [fullName,setFullName]=useState("");
   const call = async (body:Record<string,unknown>) => {
@@ -19,7 +20,7 @@ export default function DriverManagement() {
   useEffect(()=>{void load();},[load]);
   async function run(action:string, extra:Record<string,unknown>={}) {
     setBusy(true);setMessage("");
-    try { const data=await call({action,...extra}); setMessage(data?.message || "اكتملت العملية.");setConfirm("");setSelected("");if(action==="invite"){setEmail("");setFullName("");}await load(); }
+    try { const data=await call({action,...extra}); setMessage(data?.message || "اكتملت العملية.");setSingleConfirm("");setBulkConfirm("");setSelected("");if(action==="invite"){setEmail("");setFullName("");}await load(); }
     catch(e){setMessage(e instanceof Error?e.message:"تعذر تنفيذ العملية.");}
     finally{setBusy(false);}
   }
@@ -41,12 +42,12 @@ export default function DriverManagement() {
     <div className="admin-card">
       <h3>حذف يدوي</h3>
       <label>اختر سائقاً للحذف<select value={selected} onChange={e=>setSelected(e.target.value)} disabled={busy}><option value="">— اختر سائقاً —</option>{drivers.map(d=><option key={d.id} value={d.id}>{d.full_name||d.phone||d.id.slice(0,8)} · {d.id.slice(0,8)}</option>)}</select></label>
-      <label>اكتب: حذف السائق<input value={confirm} onChange={e=>setConfirm(e.target.value)} placeholder="حذف السائق"/></label>
-      <button className="button button-outline" disabled={busy||!selected||confirm!=="حذف السائق"} onClick={()=>void run("delete",{userId:selected,confirmation:confirm})}>حذف السائق المحدد يدوياً</button>
+      <label>اكتب: حذف السائق<input value={singleConfirm} onChange={e=>setSingleConfirm(e.target.value)} placeholder="حذف السائق"/></label>
+      <button className="button button-outline" disabled={busy||!selected||singleConfirm!=="حذف السائق"} onClick={()=>void run("delete",{userId:selected,confirmation:singleConfirm})}>حذف السائق المحدد يدوياً</button>
       <hr/>
       <p className="notice notice-warn">حذف جميع السائقين إجراء جماعي نهائي. ستبقى الحسابات المرتبطة برحلات أو شحنات أو عمولات محفوظة ولن تُحذف.</p>
-      <label>للتأكيد اكتب: حذف جميع السائقين<input value={confirm} onChange={e=>setConfirm(e.target.value)} placeholder="حذف جميع السائقين"/></label>
-      <button className="button button-primary" disabled={busy||confirm!=="حذف جميع السائقين"||drivers.length===0} onClick={()=>void run("delete_all",{confirmation:confirm})}>حذف جميع السائقين المؤهلين يدوياً</button>
+      <label>للتأكيد اكتب: حذف جميع السائقين<input value={bulkConfirm} onChange={e=>setBulkConfirm(e.target.value)} placeholder="حذف جميع السائقين"/></label>
+      <button className="button button-primary" disabled={busy||bulkConfirm!=="حذف جميع السائقين"||drivers.length===0} onClick={()=>void run("delete_all",{confirmation:bulkConfirm})}>حذف جميع السائقين المؤهلين يدوياً</button>
     </div>
     {message&&<p className="form-message" role="status">{message}</p>}
   </section>;
