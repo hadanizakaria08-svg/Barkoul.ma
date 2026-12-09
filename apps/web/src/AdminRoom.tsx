@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { ProfileRole } from "@barkoul/domain";
 import { getSupabase } from "@barkoul/data";
 import { vehiclePhotoFor } from "./vehiclePhotos";
+import DriverManagement from "./DriverManagement";
 
 interface AdminRoomProps {
   user: { id: string } | null;
@@ -241,6 +242,7 @@ export default function AdminRoom({
         <a href="#owner-requests">الطلبات</a><a href="#owner-documents">السائقون والوثائق</a><a href="#owner-cargos">الشحنات</a>
         <a href="#owner-security">مركز الحماية</a><a href="#owner-trips">الرحلات</a><a href="#owner-negotiations">المفاوضات</a><a href="#owner-commissions">العمولات</a><a href="#owner-audit">سجل التدقيق</a>
       </nav>
+      <DriverManagement />
       <section id="owner-security" className="admin-section owner-security-center" aria-labelledby="owner-security-title">
         <div className="section-heading"><div><p className="eyebrow">Barkoul Security Controller</p><h2 id="owner-security-title">مركز الحماية والتحكم الأمني</h2><p className="muted">لوحة مراقبة مركزية داخل غرفة المدير. تعرض الحالة الفعلية المعروفة دون اختلاق تنبيهات أو سجلات غير متوفرة.</p></div>
           <button className="button button-outline" onClick={()=>{onRefreshRole();void loadAdminData();}}>إعادة فحص الصلاحية والبيانات</button></div>
