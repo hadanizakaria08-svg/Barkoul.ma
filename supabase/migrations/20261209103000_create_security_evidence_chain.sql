@@ -190,3 +190,63 @@ drop trigger if exists admin_audit_to_security_evidence on public.admin_audit_lo
 create trigger admin_audit_to_security_evidence
 after insert on public.admin_audit_log
 for each row execute function public.capture_admin_audit_as_security_evidence();
+
+
+-- Privacy-preserving rate limit for the public synthetic decoy endpoint.
+-- Only a one-way fingerprint is stored; raw client IP addresses are never persisted.
+create table if not exists public.phantom_signal_limits (
+  fingerprint_hash text primary key check (length(fingerprint_hash) = 64),
+  window_started_at timestamptz not null,
+  request_count integer not null default 0 check (request_count >= 0)
+);
+alter table public.phantom_signal_limits enable row level security;
+revoke all on public.phantom_signal_limits from public, anon, authenticated;
+grant select, insert, update, delete on public.phantom_signal_limits to service_role;
+
+create or replace function public.claim_phantom_signal_slot(p_fingerprint_hash text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_now timestamptz := clock_timestamp();
+  v_started timestamptz;
+  v_count integer;
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then
+    raise exception 'service role required' using errcode = '42501';
+  end if;
+  if p_fingerprint_hash is null or p_fingerprint_hash !~ '^[a-f0-9]{64}$' then
+    raise exception 'invalid fingerprint' using errcode = '22023';
+  end if;
+
+  insert into public.phantom_signal_limits (fingerprint_hash, window_started_at, request_count)
+  values (p_fingerprint_hash, v_now, 1)
+  on conflict (fingerprint_hash) do nothing;
+
+  select window_started_at, request_count
+    into v_started, v_count
+  from public.phantom_signal_limits
+  where fingerprint_hash = p_fingerprint_hash
+  for update;
+
+  if v_started < v_now - interval '1 minute' then
+    update public.phantom_signal_limits
+       set window_started_at = v_now, request_count = 1
+     where fingerprint_hash = p_fingerprint_hash;
+    return true;
+  end if;
+
+  if v_count >= 10 then
+    return false;
+  end if;
+
+  update public.phantom_signal_limits
+     set request_count = request_count + 1
+   where fingerprint_hash = p_fingerprint_hash;
+  return true;
+end;
+$$;
+revoke all on function public.claim_phantom_signal_slot(text) from public, anon, authenticated;
+grant execute on function public.claim_phantom_signal_slot(text) to service_role;
