@@ -221,6 +221,9 @@ begin
     raise exception 'invalid fingerprint' using errcode = '22023';
   end if;
 
+  delete from public.phantom_signal_limits
+   where window_started_at < v_now - interval '24 hours';
+
   insert into public.phantom_signal_limits (fingerprint_hash, window_started_at, request_count)
   values (p_fingerprint_hash, v_now, 1)
   on conflict (fingerprint_hash) do nothing;
