@@ -234,12 +234,12 @@ export default function App() {
     const requested = new URLSearchParams(window.location.search).get("vehicle");
     return VEHICLE_GROUPS.some(group => group.key === requested) ? requested : null;
   });
-  const [adminRoute, setAdminRoute] = useState(() => window.location.hash === "#admin");
+  const [adminRoute, setAdminRoute] = useState(() => window.location.hash === "#owner-console");
   const publishRoute = new URLSearchParams(window.location.search).get("page") === "publish";
   const servicesRoute = new URLSearchParams(window.location.search).get("page") === "services";
 
   useEffect(() => {
-    const syncRoute = () => setAdminRoute(window.location.hash === "#admin");
+    const syncRoute = () => setAdminRoute(window.location.hash === "#owner-console");
     window.addEventListener("hashchange", syncRoute);
     return () => window.removeEventListener("hashchange", syncRoute);
   }, []);
@@ -417,7 +417,7 @@ export default function App() {
         } catch {
           // A confirmed session is sufficient to enter the public services area.
         }
-        window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" && role === "admin" ? "./#admin" : role === "owner" ? "?page=publish#publish" : "?page=services");
+        window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" && role === "admin" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
         return;
       }
       setAuthMessage("تم إنشاء الحساب بنجاح، لكن لم يبدأ الدخول بعد. افتح رسالة تأكيد البريد الإلكتروني لإكمال التسجيل. إذا لم تجدها، تحقق من الرسائل غير المرغوب فيها.");
@@ -478,7 +478,7 @@ export default function App() {
       }
       // Passkey sign-in always lands on the services hub. Publishing remains
       // available there through the existing role-aware publish entry point.
-      window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" && role === "admin" ? "./#admin" : role === "owner" ? "?page=publish#publish" : "?page=services");
+      window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" && role === "admin" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
     } catch (error) {
       setPasskeyMessage(passkeyErrorMessage(error));
     } finally { setPasskeyBusy(false); }
