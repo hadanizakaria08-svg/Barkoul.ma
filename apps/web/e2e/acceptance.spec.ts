@@ -82,6 +82,11 @@ test("ships a restrictive browser security policy and referrer policy", async ({
   await expect(page.locator('meta[name="referrer"]')).toHaveAttribute("content", "strict-origin-when-cross-origin");
 });
 
+test("does not show the admin-room entry in the public services navigation", async ({ page }) => {
+  await page.goto("/?page=services");
+  await expect(page.getByRole("link", { name: /غرفة المدير/ })).toHaveCount(0);
+});
+
 test("blocks direct access to the private admin room for signed-out visitors", async ({ page }) => {
   await page.goto("/#admin");
   await expect(page.getByRole("heading", { name: "غرفة المدير" })).toBeVisible();
