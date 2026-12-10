@@ -230,7 +230,10 @@ export default function App() {
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
   const [truck, setTruck] = useState("");
-  const [selectedVehicleCategory, setSelectedVehicleCategory] = useState<string | null>(null);
+  const [selectedVehicleCategory, setSelectedVehicleCategory] = useState<string | null>(() => {
+    const requested = new URLSearchParams(window.location.search).get("vehicle");
+    return VEHICLE_GROUPS.some(group => group.key === requested) ? requested : null;
+  });
   const [adminRoute, setAdminRoute] = useState(() => window.location.hash === "#admin");
   const publishRoute = new URLSearchParams(window.location.search).get("page") === "publish";
   const servicesRoute = new URLSearchParams(window.location.search).get("page") === "services";
@@ -692,11 +695,20 @@ export default function App() {
               </div>
               <span>خريطة المغرب كاملة</span>
             </div>
-            <div className="approved-entry-vehicles">
-              <img src="./vehicles/large-truck-960.webp" srcSet="./vehicles/large-truck-480.webp 480w, ./vehicles/large-truck-960.webp 960w, ./vehicles/large-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنات كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
-              <img src="./vehicles/small-truck-960.webp" srcSet="./vehicles/small-truck-480.webp 480w, ./vehicles/small-truck-960.webp 960w, ./vehicles/small-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة صغيرة إيسوزو NPR-HD" fetchPriority="high"/>
-              <img src="./vehicles/coach-bus-960.webp" srcSet="./vehicles/coach-bus-480.webp 480w, ./vehicles/coach-bus-960.webp 960w, ./vehicles/coach-bus-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="حافلة Irizar Volvo لنقل الركاب" fetchPriority="high"/>
-            </div>
+            <nav className="approved-entry-vehicles" aria-label="اختر فئة المركبة">
+              <a className="approved-entry-vehicle-card" href="?page=services&vehicle=large#vehicle-categories" aria-label="اختيار الشاحنات الكبيرة">
+                <img src="./vehicles/large-truck-960.webp" srcSet="./vehicles/large-truck-480.webp 480w, ./vehicles/large-truck-960.webp 960w, ./vehicles/large-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
+                <strong>شاحنات كبيرة</strong><small>للنقل الثقيل</small>
+              </a>
+              <a className="approved-entry-vehicle-card" href="?page=services&vehicle=truck#vehicle-categories" aria-label="اختيار الشاحنات الصغيرة">
+                <img src="./vehicles/small-truck-960.webp" srcSet="./vehicles/small-truck-480.webp 480w, ./vehicles/small-truck-960.webp 960w, ./vehicles/small-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة صغيرة إيسوزو NPR-HD" fetchPriority="high"/>
+                <strong>شاحنات صغيرة</strong><small>للنقل داخل المدن</small>
+              </a>
+              <a className="approved-entry-vehicle-card" href="?page=services&vehicle=bus#vehicle-categories" aria-label="اختيار الحافلات">
+                <img src="./vehicles/coach-bus-960.webp" srcSet="./vehicles/coach-bus-480.webp 480w, ./vehicles/coach-bus-960.webp 960w, ./vehicles/coach-bus-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="حافلة Irizar Volvo لنقل الركاب" fetchPriority="high"/>
+                <strong>حافلة</strong><small>لنقل الركاب</small>
+              </a>
+            </nav>
             <div className="approved-entry-brand">
               <BrandTruck/><strong>Barkoul<span>.ma</span></strong>
               <b>ربط أصحاب البضائع بسائقي الشاحنات</b>
