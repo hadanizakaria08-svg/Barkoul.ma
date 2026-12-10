@@ -16,10 +16,10 @@ test("keeps both approved public pages within common mobile and desktop widths",
   }
 });
 
-test("keeps the signed-out administrator gate usable on narrow screens", async ({ page }) => {
+test("keeps the signed-out owner-console gate usable on narrow screens", async ({ page }) => {
   for (const width of [320, 360, 390, 768]) {
     await page.setViewportSize({ width, height: 800 });
-    await page.goto("/#admin");
+    await page.goto("/#owner-console");
     await expect(page.getByRole("heading", { name: "غرفة المدير" })).toBeVisible();
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,

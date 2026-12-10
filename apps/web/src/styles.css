@@ -1150,7 +1150,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-panel{min-width:0;padding:12px;border:1px solid #cbdcf3;border-radius:14px;background:#fff;box-shadow:0 4px 15px #153b6c0d}
 .owner-panel>header{display:flex;justify-content:space-between;align-items:center;margin:-12px -12px 10px;padding:11px 13px;border-bottom:1px solid #dce8f7;background:#eaf3ff;border-radius:14px 14px 0 0;color:#082f67}
 .owner-panel>header h2{margin:0;font-size:16px;font-weight:950}.owner-cargo-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #e5edf8}.owner-cargo-thumb{display:grid;place-items:center;width:58px;height:52px;border-radius:9px;background:#eaf3ff;font-size:27px}.owner-cargo-info{display:grid;gap:3px;flex:1;min-width:0}.owner-cargo-info strong{font-size:12px}.owner-cargo-info small{font-size:10px;color:#60758c}.owner-cargo-row>bdi{font-size:10px;color:#60758c}
-.owner-route-visual{position:relative;height:260px;overflow:hidden;border-radius:10px;background:linear-gradient(145deg,#0b5790,#072e68 60%,#0b5484)}.owner-route-water{position:absolute;inset:14px auto auto 14px;color:#b8e5ff;font-size:12px;font-style:italic}.owner-route-land{position:absolute;inset:18% 20% 8% 20%;background:linear-gradient(135deg,#e4c98b,#78b96b 45%,#d4b37b);clip-path:polygon(28% 0,78% 5%,94% 40%,72% 60%,65% 100%,28% 82%,14% 47%);opacity:.92}.owner-route-visual svg{position:absolute;inset:0;width:100%;height:100%}.owner-city{position:absolute;z-index:2;padding:5px 9px;border-radius:18px;background:#092c62;color:#fff;font-size:11px;font-weight:900}.owner-city-casa{left:28%;top:48%}.owner-city-tanger{left:59%;top:12%}.owner-city-marrakech{left:17%;top:72%}.owner-map-note{display:block;margin-top:8px;color:#71849a;font-size:10px}.owner-selected-panel>p{font-size:12px;line-height:1.8;color:#60758c}.owner-detail-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e5edf8;font-size:12px}.owner-detail-line strong{color:#087b43}.owner-owner-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:16px;border:1px solid #cbdcf3;border-radius:14px;background:#eaf2ff}.owner-owner-controls h2{margin:3px 0;color:#092f68;font-size:18px}.owner-owner-controls p{margin:0;color:#526b85;font-size:12px;line-height:1.7}.owner-owner-controls>div>small{color:#0b7b4c;font-weight:900}
+.owner-route-visual{position:relative;height:260px;overflow:hidden;border-radius:10px;background:linear-gradient(145deg,#0b5790,#072e68 60%,#0b5484)}.owner-route-water{position:absolute;inset:14px auto auto 14px;color:#b8e5ff;font-size:12px;font-style:italic}.owner-route-land{position:absolute;inset:18% 20% 8% 20%;background:linear-gradient(135deg,#ff8b8b,#dc2626 48%,#991b1b);clip-path:polygon(28% 0,78% 5%,94% 40%,72% 60%,65% 100%,28% 82%,14% 47%);opacity:.98;box-shadow:0 0 22px #ef444466}.owner-route-visual svg{position:absolute;inset:0;width:100%;height:100%}.owner-city{position:absolute;z-index:2;padding:5px 9px;border-radius:18px;background:#092c62;color:#fff;font-size:11px;font-weight:900}.owner-city-casa{left:28%;top:48%}.owner-city-tanger{left:59%;top:12%}.owner-city-marrakech{left:17%;top:72%}.owner-map-note{display:block;margin-top:8px;color:#71849a;font-size:10px}.owner-selected-panel>p{font-size:12px;line-height:1.8;color:#60758c}.owner-detail-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e5edf8;font-size:12px}.owner-detail-line strong{color:#087b43}.owner-owner-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:16px;border:1px solid #cbdcf3;border-radius:14px;background:#eaf2ff}.owner-owner-controls h2{margin:3px 0;color:#092f68;font-size:18px}.owner-owner-controls p{margin:0;color:#526b85;font-size:12px;line-height:1.7}.owner-owner-controls>div>small{color:#0b7b4c;font-weight:900}
 #owner-cargos{scroll-margin-top:16px}#owner-account-control-title{scroll-margin-top:16px}
 @media(max-width:1000px){.owner-dashboard-grid{grid-template-columns:1fr 1.4fr}.owner-selected-panel{grid-column:1/-1}}
 @media(max-width:680px){.owner-dashboard-hero{grid-template-columns:1fr;padding:14px}.owner-hero-vehicles{height:85px}.owner-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.owner-kpi{min-height:82px;padding:10px}.owner-kpi strong{font-size:20px}.owner-dashboard-grid{grid-template-columns:1fr}.owner-selected-panel{grid-column:auto}.owner-route-visual{height:210px}.owner-owner-controls{align-items:flex-start;flex-direction:column}.admin-main{padding:12px}}
@@ -1416,3 +1416,113 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   background: #f2f7fb;
   border-radius: 14px;
 }
+
+
+/* Admin-room counterpart to the public contact entry. */
+.owner-admin-nav .owner-contact-button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  margin-top:8px;
+  padding:11px 13px;
+  border:1px solid #7db8f4;
+  border-radius:11px;
+  background:linear-gradient(135deg,#1672c5,#0b4d91);
+  color:#fff;
+  box-shadow:0 7px 18px rgba(10,75,145,.24);
+  font-size:13px;
+  font-weight:900;
+  text-align:center;
+}
+.owner-admin-nav .owner-contact-button:before { display:none; }
+.owner-admin-nav .owner-contact-button:hover,
+.owner-admin-nav .owner-contact-button:focus-visible {
+  background:linear-gradient(135deg,#0c5da9,#073d76);
+  color:#fff;
+  outline:3px solid #f0b429;
+  outline-offset:2px;
+}
+@media(max-width:680px) {
+  .owner-admin-nav .owner-contact-button {
+    grid-column:1 / -1;
+    width:100%;
+    min-height:44px;
+    margin-top:2px;
+  }
+}
+
+
+/* Clickable, clearly labeled vehicle categories on the public entry screen. */
+.approved-entry-vehicles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);align-items:stretch}
+.approved-entry-vehicle-card{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding:9px 8px 11px;border:2px solid #cfe2f3;border-radius:16px;background:linear-gradient(180deg,#fff,#f1f8ff);color:#073f82;text-align:center;text-decoration:none;box-shadow:0 5px 16px #123f6912;transition:transform .18s,border-color .18s,box-shadow .18s}
+.approved-entry-vehicle-card:hover,.approved-entry-vehicle-card:focus-visible{transform:translateY(-2px);border-color:#168be2;box-shadow:0 0 0 3px #168be222}
+.approved-entry-vehicle-card img{display:block;width:100%;height:clamp(78px,13vw,148px);object-fit:contain;object-position:center}
+.approved-entry-vehicle-card strong{font-size:clamp(12px,1.7vw,18px);font-weight:950;line-height:1.35}
+.approved-entry-vehicle-card small{color:#5c748c;font-size:clamp(10px,1.2vw,12px);font-weight:700}
+@media(max-width:520px){.approved-entry-vehicles{gap:6px}.approved-entry-vehicle-card{padding:6px 4px 8px;border-radius:12px}.approved-entry-vehicle-card img{height:82px}.approved-entry-vehicle-card strong{font-size:12px}.approved-entry-vehicle-card small{font-size:10px}}
+
+
+/* Public counterpart to the admin contact action. */
+.public-contact-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border:1px solid #7db8f4;border-radius:11px;background:linear-gradient(135deg,#1672c5,#0b4d91);color:#fff!important;font-size:13px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 6px 16px rgba(10,75,145,.2)}
+.public-contact-button:hover,.public-contact-button:focus-visible{background:linear-gradient(135deg,#0c5da9,#073d76);outline:3px solid #f0b429;outline-offset:2px}
+.entry-topbar .public-contact-button{white-space:nowrap}
+@media(max-width:680px){.entry-topbar .public-contact-button{width:100%;order:3}.approved-services-topbar nav .public-contact-button{grid-column:1/-1;width:100%}}
+
+
+/* Full dashboard layout: right-side navigation, compact command centre, responsive mobile. */
+.admin-shell{min-height:100vh;background:#f3f6fb}
+.admin-topbar{position:sticky;top:0;z-index:30;min-height:68px;padding:10px 24px;background:linear-gradient(105deg,#062b5c,#0756a2);box-shadow:0 4px 18px #092d5526}
+.admin-main{max-width:none;margin:0 236px 0 0;padding:22px 24px 48px}
+.owner-admin-nav{position:fixed;z-index:25;top:82px;right:14px;bottom:14px;width:204px;overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;margin:0;padding:13px;border:1px solid #d5e1ef;border-radius:16px;background:linear-gradient(180deg,#082f68,#064987);box-shadow:0 10px 28px #082d5926}
+.owner-admin-nav a{justify-content:flex-start;min-height:42px;padding:10px 12px;border-radius:9px;background:#ffffff12;color:#fff;font-size:12px}
+.owner-admin-nav a:hover,.owner-admin-nav a:focus-visible{background:#ffffff28;outline:2px solid #9ed1ff}
+.owner-admin-nav .owner-contact-button{margin-top:auto;background:#0c9b78;color:#fff}
+.owner-dashboard-hero{min-height:164px;border-radius:18px;box-shadow:0 10px 28px #143d700d}
+.owner-panel{border-radius:15px;box-shadow:0 5px 18px #123b690c}
+.owner-cargo-thumb{overflow:hidden}
+.owner-cargo-thumb img{width:100%;height:100%;object-fit:contain}
+@media(max-width:800px){
+ .admin-main{margin:0;padding:14px 12px 32px}
+ .owner-admin-nav{position:static;width:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 14px;padding:9px;background:#083c79}
+ .owner-admin-nav a{justify-content:center;min-height:40px;text-align:center}
+ .owner-admin-nav .owner-contact-button{margin-top:0}
+ .admin-topbar{position:static;padding:12px 14px}
+ .owner-dashboard-hero{grid-template-columns:1fr}
+ .owner-hero-vehicles{height:100px}
+}
+
+/* QA correction: the legacy descendant image rule used height:100%!important,
+   which overrode the new clickable vehicle-card image sizing. */
+.approved-entry-vehicle-card{min-height:0;overflow:hidden}
+.approved-entry-vehicle-card img{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:clamp(78px,13vw,148px)!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:transparent!important;
+}
+@media(max-width:520px){
+  .approved-entry-vehicle-card img{height:82px!important}
+}
+
+/* Screenshot-aligned Barkoul owner workspace: trip details and party contact panel */
+.owner-trip-focus{margin-top:16px;padding:16px;border:1px solid #cbdcf0;border-radius:17px;background:#fff;box-shadow:0 8px 24px #153b6c0d}
+.owner-trip-focus-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;padding:0 0 12px;border-bottom:1px solid #e3edf7}
+.owner-trip-focus-heading h2{margin:3px 0 0;color:#092f68;font-size:clamp(18px,2vw,24px);font-weight:950}
+.owner-trip-number{padding:8px 13px;border-radius:10px;background:#e7f2ff;color:#0755a0;font-weight:950}
+.owner-trip-focus-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr 1.3fr .9fr;gap:10px}
+.owner-trip-vehicle,.owner-trip-person,.owner-trip-route,.owner-trip-actions{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:7px;padding:12px;border:1px solid #dce8f5;border-radius:13px;background:#f8fbff}
+.owner-trip-vehicle img{width:100%;height:104px;object-fit:contain;border-radius:9px;background:#eaf4fc}
+.owner-trip-vehicle strong,.owner-trip-person strong,.owner-trip-route strong{color:#123c68;font-size:13px;line-height:1.6}
+.owner-trip-vehicle span,.owner-trip-person span,.owner-trip-route span{color:#62778e;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.owner-trip-person small,.owner-trip-route small,.owner-trip-actions small{color:#1264a7;font-size:11px;font-weight:950}
+.owner-trip-person-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e1f0ff;font-size:20px}
+.owner-trip-person>a,.owner-trip-actions>a{display:block;width:100%;padding:8px 9px;border-radius:8px;background:#087bce;color:#fff;text-align:center;font-size:11px;font-weight:900}
+.owner-trip-actions>a{background:#0c9b60}
+@media(max-width:1050px){.owner-trip-focus-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.owner-trip-focus{padding:11px}.owner-trip-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-trip-route,.owner-trip-actions{grid-column:1/-1}.owner-trip-vehicle img{height:90px}}

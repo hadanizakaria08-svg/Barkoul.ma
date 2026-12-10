@@ -1,17 +1,19 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { resolveSupabaseConfig } from "./supabase-config";
 import { buildCargoInsertPayload, canPublishCargo, type Cargo, type CargoDraft, type ProfileRole } from "@barkoul/domain";
 
 let client: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient | null {
-  // Public client configuration fallback keeps preview builds usable when Pages
-  // environment variables have not yet been configured. These are public client
-  // values (never service_role credentials); environment variables still override.
-  const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined)
-    || "https://ajvpinnumhazuyziphwn.supabase.co";
-  const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)
-    || "sb_publishable_kuEvoxEh2a0AAt8IMS5CWg_5oEO6gKn";
-  if (!url || !key) return null;
+  // Explicit build configuration wins. Cloudflare branch previews may use only
+  // the isolated Barkoul-test project; unknown/custom domains fail closed.
+  const hostname = typeof window !== "undefined" ? window.location.hostname : "";
+  const config = resolveSupabaseConfig({
+    VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL as string | undefined,
+    VITE_SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+  }, hostname);
+  if (!config) return null;
+  const { url, anonKey: key } = config;
   if (!client) {
     client = createClient(url, key, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce", experimental: { passkey: true } }

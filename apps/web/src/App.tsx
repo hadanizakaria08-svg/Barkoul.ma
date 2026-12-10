@@ -230,13 +230,16 @@ export default function App() {
   const [origin, setOrigin] = useState("");
   const [destination, setDestination] = useState("");
   const [truck, setTruck] = useState("");
-  const [selectedVehicleCategory, setSelectedVehicleCategory] = useState<string | null>(null);
-  const [adminRoute, setAdminRoute] = useState(() => window.location.hash === "#admin");
+  const [selectedVehicleCategory, setSelectedVehicleCategory] = useState<string | null>(() => {
+    const requested = new URLSearchParams(window.location.search).get("vehicle");
+    return VEHICLE_GROUPS.some(group => group.key === requested) ? requested : null;
+  });
+  const [adminRoute, setAdminRoute] = useState(() => window.location.hash === "#owner-console");
   const publishRoute = new URLSearchParams(window.location.search).get("page") === "publish";
   const servicesRoute = new URLSearchParams(window.location.search).get("page") === "services";
 
   useEffect(() => {
-    const syncRoute = () => setAdminRoute(window.location.hash === "#admin");
+    const syncRoute = () => setAdminRoute(window.location.hash === "#owner-console");
     window.addEventListener("hashchange", syncRoute);
     return () => window.removeEventListener("hashchange", syncRoute);
   }, []);
@@ -414,7 +417,7 @@ export default function App() {
         } catch {
           // A confirmed session is sufficient to enter the public services area.
         }
-        window.location.assign(role === "admin" ? "./#admin" : role === "owner" ? "?page=publish#publish" : "?page=services");
+        window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" && role === "admin" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
         return;
       }
       setAuthMessage("تم إنشاء الحساب بنجاح، لكن لم يبدأ الدخول بعد. افتح رسالة تأكيد البريد الإلكتروني لإكمال التسجيل. إذا لم تجدها، تحقق من الرسائل غير المرغوب فيها.");
@@ -475,7 +478,7 @@ export default function App() {
       }
       // Passkey sign-in always lands on the services hub. Publishing remains
       // available there through the existing role-aware publish entry point.
-      window.location.assign(role === "admin" ? "./#admin" : role === "owner" ? "?page=publish#publish" : "?page=services");
+      window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" && role === "admin" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
     } catch (error) {
       setPasskeyMessage(passkeyErrorMessage(error));
     } finally { setPasskeyBusy(false); }
@@ -681,6 +684,7 @@ export default function App() {
       <header className="topbar home-topbar entry-topbar approved-entry-topbar">
         <a className="brand home-brand" href="./" aria-label="Barkoul.ma الصفحة الرئيسية"><BrandTruck/><span className="brand-word">Barkoul<span>.ma</span></span></a>
         <strong className="entry-country">ربط أصحاب البضائع بسائقي الشاحنات</strong>
+        <a className="public-contact-button" href={user ? "?page=services#workspace" : "#entry-account"}>التواصل بين الأطراف</a>
         <SocialLinks shareUrl={shareUrl} shareText={shareText} className="entry-social-nav" />
       </header>
       <main className="approved-entry-main">
@@ -692,11 +696,20 @@ export default function App() {
               </div>
               <span>خريطة المغرب كاملة</span>
             </div>
-            <div className="approved-entry-vehicles">
-              <img src="./vehicles/large-truck-960.webp" srcSet="./vehicles/large-truck-480.webp 480w, ./vehicles/large-truck-960.webp 960w, ./vehicles/large-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنات كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
-              <img src="./vehicles/small-truck-960.webp" srcSet="./vehicles/small-truck-480.webp 480w, ./vehicles/small-truck-960.webp 960w, ./vehicles/small-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة صغيرة إيسوزو NPR-HD" fetchPriority="high"/>
-              <img src="./vehicles/coach-bus-960.webp" srcSet="./vehicles/coach-bus-480.webp 480w, ./vehicles/coach-bus-960.webp 960w, ./vehicles/coach-bus-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="حافلة Irizar Volvo لنقل الركاب" fetchPriority="high"/>
-            </div>
+            <nav className="approved-entry-vehicles" aria-label="اختر فئة المركبة">
+              <a className="approved-entry-vehicle-card" href="?page=services&vehicle=large#vehicle-categories" aria-label="اختيار الشاحنات الكبيرة">
+                <img src="./vehicles/large-truck-960.webp" srcSet="./vehicles/large-truck-480.webp 480w, ./vehicles/large-truck-960.webp 960w, ./vehicles/large-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
+                <strong>شاحنات كبيرة</strong><small>للنقل الثقيل</small>
+              </a>
+              <a className="approved-entry-vehicle-card" href="?page=services&vehicle=truck#vehicle-categories" aria-label="اختيار الشاحنات الصغيرة">
+                <img src="./vehicles/small-truck-960.webp" srcSet="./vehicles/small-truck-480.webp 480w, ./vehicles/small-truck-960.webp 960w, ./vehicles/small-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة صغيرة إيسوزو NPR-HD" fetchPriority="high"/>
+                <strong>شاحنات صغيرة</strong><small>للنقل داخل المدن</small>
+              </a>
+              <a className="approved-entry-vehicle-card" href="?page=services&vehicle=bus#vehicle-categories" aria-label="اختيار الحافلات">
+                <img src="./vehicles/coach-bus-960.webp" srcSet="./vehicles/coach-bus-480.webp 480w, ./vehicles/coach-bus-960.webp 960w, ./vehicles/coach-bus-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="حافلة Irizar Volvo لنقل الركاب" fetchPriority="high"/>
+                <strong>حافلة</strong><small>لنقل الركاب</small>
+              </a>
+            </nav>
             <div className="approved-entry-brand">
               <BrandTruck/><strong>Barkoul<span>.ma</span></strong>
               <b>ربط أصحاب البضائع بسائقي الشاحنات</b>
@@ -783,7 +796,7 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar home-topbar services-topbar approved-services-topbar">
       <a className="brand home-brand" href="./" aria-label="Barkoul.ma الصفحة الرئيسية"><BrandTruck/><span className="brand-word">Barkoul<span>.ma</span></span></a>
-      <nav aria-label="التنقل"><a className="home-nav-link" href="./">الرئيسية</a><a className="home-nav-link" href="#search">أبحث عن شحنة</a><a className="account-entry" href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أنشر شحنة</a><a className="home-nav-link" href="#categories">أنواع المركبات</a><a className="home-nav-link" href="#footer">الدعم والمساعدة</a><a className="account-entry" href="#admin">غرفة المدير</a></nav>
+      <nav aria-label="التنقل"><a className="home-nav-link" href="./">الرئيسية</a><a className="home-nav-link" href="#search">أبحث عن شحنة</a><a className="account-entry" href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أنشر شحنة</a><a className="home-nav-link" href="#categories">أنواع المركبات</a><a className="public-contact-button" href={user ? "#workspace" : "./#entry-account"}>التواصل بين الأطراف</a><a className="home-nav-link" href="#footer">الدعم والمساعدة</a></nav>
     </header>
     <main>
       <section className="approved-services-hero">

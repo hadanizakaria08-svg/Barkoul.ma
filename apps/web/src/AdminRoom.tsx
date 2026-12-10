@@ -61,7 +61,7 @@ export default function AdminRoom({
   const homeLink = <a className="button button-light" href="#">العودة إلى المنصة</a>;
   const loadRequests = useCallback(async () => {
     const db = getSupabase();
-    if (!db) return;
+    if (!db || !isSoleOwner || profileRole !== "admin") return;
     setLoadingRequests(true); setRequestError("");
     try {
       const { data, error } = await db.functions.invoke("owner-admin-dashboard", { body: {} });
@@ -70,10 +70,10 @@ export default function AdminRoom({
     } catch {
       setRequestError("تعذر تحميل الطلبات. تحقق من الاتصال وصلاحيات قاعدة البيانات.");
     } finally { setLoadingRequests(false); }
-  }, []);
+  }, [isSoleOwner, profileRole]);
 
   const loadAdminData = useCallback(async () => {
-    const db=getSupabase(); if(!db||profileRole!=="admin")return;
+    const db=getSupabase(); if(!db||!isSoleOwner||profileRole!=="admin")return;
     setAdminDataError("");
     try {
       const { data, error } = await db.functions.invoke("owner-admin-dashboard", { body: {} });
@@ -91,10 +91,10 @@ export default function AdminRoom({
       setAdminNegotiations((data?.negotiations ?? []) as AdminNegotiation[]);
       setRequests(((data?.role_requests ?? []).filter((item: RoleRequest) => item.status === "pending")) as RoleRequest[]);
     } catch {setAdminDataError("تعذر تحميل بيانات الإدارة. تحقق من سياسات القراءة والاتصال.");}
-  },[profileRole]);
+  },[isSoleOwner, profileRole]);
 
   async function recordCommission(id:number,method:"cash"|"electronic"){
-    const db=getSupabase();if(!db||profileRole!=="admin")return;
+    const db=getSupabase();if(!db||!isSoleOwner||profileRole!=="admin")return;
     if(method==="electronic"&&!paymentReference.trim()){setActionMessage("أدخل مرجع العملية الإلكترونية بعد التحقق منها.");return;}
     setBusyId(id);setActionMessage("");
     try{const {error}=await db.rpc("admin_record_commission_payment",{p_charge_id:id,p_method:method,p_reference:method==="electronic"?paymentReference.trim():null});
@@ -103,7 +103,7 @@ export default function AdminRoom({
   }
 
   async function reviewDocument(id:number,status:"verified"|"rejected"){
-    const db=getSupabase();if(!db||profileRole!=="admin")return;
+    const db=getSupabase();if(!db||!isSoleOwner||profileRole!=="admin")return;
     setBusyId(id);setActionMessage("");
     try{const {error}=await db.rpc("admin_review_driver_document",{p_document_id:id,p_status:status});
       if(error)throw error;setActionMessage(status==="verified"?"تم اعتماد الوثيقة.":"تم رفض الوثيقة.");await loadAdminData();
@@ -145,13 +145,13 @@ export default function AdminRoom({
   }
 
   useEffect(() => {
-    if (user && profileRole === "admin") { void loadRequests(); void loadAdminData(); }
+    if (user && isSoleOwner && profileRole === "admin") { void loadRequests(); void loadAdminData(); }
     if (user?.id === "a3b23013-76e3-4132-9983-c30230b859b0") { void loadOwnerAccounts(); }
-  }, [user?.id, profileRole, loadRequests, loadAdminData, loadOwnerAccounts]);
+  }, [user?.id, isSoleOwner, profileRole, loadRequests, loadAdminData, loadOwnerAccounts]);
 
   async function reviewRequest(id: number, approve: boolean) {
     const db = getSupabase();
-    if (!db || profileRole !== "admin") return;
+    if (!db || !isSoleOwner || profileRole !== "admin") return;
     setBusyId(id); setActionMessage("");
     try {
       const { error } = await db.rpc("admin_review_role_request", {
@@ -234,7 +234,7 @@ export default function AdminRoom({
       <nav className="owner-admin-nav" aria-label="أقسام غرفة المدير">
         <a href="#owner-overview">الرئيسية</a><a href="#owner-accounts">الحسابات</a><a href="#owner-users">المستخدمون</a>
         <a href="#owner-requests">الطلبات</a><a href="#owner-documents">السائقون والوثائق</a><a href="#owner-cargos">الشحنات</a>
-        <a href="#owner-trips">الرحلات</a><a href="#owner-negotiations">المفاوضات</a><a href="#owner-commissions">العمولات</a><a href="#owner-audit">سجل التدقيق</a>
+        <a href="#owner-trips">الرحلات</a><a href="#owner-negotiations">المفاوضات</a><a href="#owner-commissions">العمولات</a><a href="#owner-audit">سجل التدقيق</a><a className="owner-contact-button" href="#owner-negotiations">التواصل بين الأطراف</a>
       </nav>
       <section id="owner-overview" className="owner-kpi-grid" aria-label="ملخص المنصة">
         <article className="owner-kpi owner-kpi-blue"><span>💰</span><div><small>إجمالي العمولات المسجلة</small><strong>{charges.reduce((sum, charge) => sum + Number(charge.amount_mad || 0), 0).toLocaleString("ar-MA")} د.م</strong><small>حسب سجلات العمولات الحالية</small></div></article>
@@ -268,6 +268,21 @@ export default function AdminRoom({
           <div className="owner-detail-line"><span>طلبات تفعيل معلقة</span><strong>{requests.length}</strong></div>
           <a className="button button-primary" href="#owner-cargos">فتح سجل الشحنات</a>
         </article>
+      </section>
+      <section className="owner-trip-focus" aria-label="تفاصيل أحدث رحلة">
+        <header className="owner-trip-focus-heading"><div><p className="eyebrow">متابعة من سجلات المنصة</p><h2>تفاصيل الرحلة والتواصل بين الأطراف</h2></div><span className="owner-trip-number">{adminTrips.length ? "#" + adminTrips[0].id : "لا توجد رحلة"}</span></header>
+        {adminTrips.length === 0 ? <p className="empty">ستظهر تفاصيل الرحلة هنا عند تسجيل رحلة فعلية.</p> : (() => {
+          const trip = adminTrips[0];
+          const driverPhone = trip.driver?.phone;
+          const ownerPhone = trip.owner?.phone;
+          return <div className="owner-trip-focus-grid">
+            <article className="owner-trip-vehicle"><img src={vehiclePhotoFor(trip.cargo?.truck_type)} alt={trip.cargo?.truck_type || "مركبة الرحلة"}/><strong>{trip.cargo?.truck_type || "مركبة غير محددة"}</strong><span>رحلة #{trip.id} · {trip.status}</span></article>
+            <article className="owner-trip-person"><span className="owner-trip-person-icon">👤</span><small>السائق</small><strong>{trip.driver?.full_name || "اسم السائق غير متوفر"}</strong><span>{driverPhone || "رقم الهاتف غير متوفر"}</span>{driverPhone && <a href={"tel:" + driverPhone}>الاتصال بالسائق</a>}</article>
+            <article className="owner-trip-person"><span className="owner-trip-person-icon">🏢</span><small>صاحب البضاعة</small><strong>{trip.owner?.full_name || "اسم صاحب البضاعة غير متوفر"}</strong><span>{ownerPhone || "رقم الهاتف غير متوفر"}</span>{ownerPhone && <a href={"tel:" + ownerPhone}>الاتصال بصاحب البضاعة</a>}</article>
+            <article className="owner-trip-route"><small>مسار الرحلة</small><strong>{trip.cargo?.origin_city || "الانطلاق غير محدد"} ← {trip.cargo?.destination_city || "الوجهة غير محددة"}</strong><span>السعر المتفق عليه: {trip.agreed_price_mad == null ? "غير مسجل" : Number(trip.agreed_price_mad).toLocaleString("ar-MA")+" د.م"}</span><span>آخر تحديث للموقع: {trip.location_updated_at ? new Date(trip.location_updated_at).toLocaleString("ar-MA") : "لا يوجد تحديث مسجل"}</span></article>
+            <article className="owner-trip-actions"><small>إجراءات المدير</small><a href="#owner-trips">فتح سجل الرحلات</a><a href="#owner-negotiations">مراجعة المفاوضات</a><a href="#owner-audit">سجل العمليات والتدقيق</a></article>
+          </div>;
+        })()}
       </section>
       <section className="owner-owner-controls">
         <div><small>صلاحية المالك الحصرية</small><h2>إدارة الحسابات والأمان</h2><p>حذف الحسابات متاح للمالك الموثق وحده، مع سجل تدقيق وحماية الحسابات المرتبطة بعمليات.</p></div>
