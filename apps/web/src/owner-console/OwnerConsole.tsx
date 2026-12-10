@@ -25,7 +25,7 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
 
   if (!user) return <Gate title="غرفة المدير" detail="سجّل الدخول أولاً. هذه المنطقة محمية. استخدم مفتاح المرور أو سجّل الدخول بحساب المالك.">
     <div className="oc-gate-links">
-      <button className="oc-button primary" type="button" onClick={onSignInWithPasskey} disabled={passkeyBusy}>{passkeyBusy ? "جارٍ التحقق بالبصمة…" : "الدخول بالبصمة أو مفتاح المرور"}</button>
+      {!IS_TEST_PREVIEW && <button className="oc-button primary" type="button" onClick={onSignInWithPasskey} disabled={passkeyBusy}>{passkeyBusy ? "جارٍ التحقق بالبصمة…" : "الدخول بالبصمة أو مفتاح المرور"}</button>}
       {passkeyMessage && <p role="status">{passkeyMessage}</p>}
       <a className="oc-button" href="./#entry-account">تسجيل الدخول بكلمة المرور</a>
       <a className="oc-button" href="./">العودة إلى المنصة</a>
