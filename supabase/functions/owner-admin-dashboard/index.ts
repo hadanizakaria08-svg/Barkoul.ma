@@ -5,10 +5,6 @@ const OWNER_ID = "a3b23013-76e3-4132-9983-c30230b859b0";
 const allowedOrigins = new Set([
   "https://hadanizakaria08-svg.github.io",
   "https://fix-admin-preview-console-au.barkoul-ma-3ik.pages.dev",
-  "https://barkoul.ma",
-  "https://www.barkoul.ma",
-  "capacitor://localhost",
-  "http://localhost",
 ]);
 
 function isAllowedOrigin(origin: string): boolean {
