@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { resolveSupabaseConfig } from "./supabase-config.ts";
 
-test("uses explicitly supplied Supabase environment values", () => {
+test("uses explicitly supplied Supabase environment values on configured non-preview domains", () => {
   assert.deepEqual(
     resolveSupabaseConfig(
       { VITE_SUPABASE_URL: "https://example.supabase.co", VITE_SUPABASE_ANON_KEY: "public-key" },
@@ -12,11 +12,20 @@ test("uses explicitly supplied Supabase environment values", () => {
   );
 });
 
-test("uses the isolated test project on Cloudflare branch previews", () => {
+test("uses only the isolated test project on Cloudflare branch previews", () => {
   const config = resolveSupabaseConfig({}, "a35957d2.barkoul-ma-3ik.pages.dev");
   assert.equal(config?.url, "https://ptgoviwthscwmefcfmqx.supabase.co");
   assert.equal(config?.source, "isolated-preview");
   assert.ok(config?.anonKey.startsWith("sb_publishable_"));
+});
+
+test("preview host overrides even accidentally injected production environment variables", () => {
+  const config = resolveSupabaseConfig(
+    { VITE_SUPABASE_URL: "https://production.supabase.co", VITE_SUPABASE_ANON_KEY: "production-public-key" },
+    "preview-full-barkoul-admin-2.barkoul-ma-3ik.pages.dev"
+  );
+  assert.equal(config?.url, "https://ptgoviwthscwmefcfmqx.supabase.co");
+  assert.equal(config?.source, "isolated-preview");
 });
 
 test("never falls back to a project on the production or an unknown domain", () => {
