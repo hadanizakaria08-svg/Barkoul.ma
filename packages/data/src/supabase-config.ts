@@ -11,7 +11,7 @@ export type SupabaseConfig = {
 
 const PREVIEW_HOST_SUFFIX = ".barkoul-ma-3ik.pages.dev";
 const TEST_SUPABASE_URL = "https://ptgoviwthscwmefcfmqx.supabase.co";
-const TEST_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nyih1gmuuMGMaHBSCuigg_lQ0ofmpW";
+const TEST_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nyihg1mruuMGMaHBSCuigg_lQ0ofmpW";
 
 export function resolveSupabaseConfig(
   environment: SupabaseEnvironment,
