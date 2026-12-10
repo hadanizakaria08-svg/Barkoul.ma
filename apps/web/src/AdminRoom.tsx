@@ -61,7 +61,7 @@ export default function AdminRoom({
   const homeLink = <a className="button button-light" href="#">العودة إلى المنصة</a>;
   const loadRequests = useCallback(async () => {
     const db = getSupabase();
-    if (!db) return;
+    if (!db || !isSoleOwner || profileRole !== "admin") return;
     setLoadingRequests(true); setRequestError("");
     try {
       const { data, error } = await db.functions.invoke("owner-admin-dashboard", { body: {} });
@@ -70,7 +70,7 @@ export default function AdminRoom({
     } catch {
       setRequestError("تعذر تحميل الطلبات. تحقق من الاتصال وصلاحيات قاعدة البيانات.");
     } finally { setLoadingRequests(false); }
-  }, []);
+  }, [isSoleOwner, profileRole]);
 
   const loadAdminData = useCallback(async () => {
     const db=getSupabase(); if(!db||!isSoleOwner||profileRole!=="admin")return;
@@ -91,7 +91,7 @@ export default function AdminRoom({
       setAdminNegotiations((data?.negotiations ?? []) as AdminNegotiation[]);
       setRequests(((data?.role_requests ?? []).filter((item: RoleRequest) => item.status === "pending")) as RoleRequest[]);
     } catch {setAdminDataError("تعذر تحميل بيانات الإدارة. تحقق من سياسات القراءة والاتصال.");}
-  },[profileRole]);
+  },[isSoleOwner, profileRole]);
 
   async function recordCommission(id:number,method:"cash"|"electronic"){
     const db=getSupabase();if(!db||!isSoleOwner||profileRole!=="admin")return;
