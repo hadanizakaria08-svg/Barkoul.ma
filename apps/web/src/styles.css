@@ -1416,3 +1416,38 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   background: #f2f7fb;
   border-radius: 14px;
 }
+
+
+/* Admin-room counterpart to the public contact entry. */
+.owner-admin-nav .owner-contact-button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  margin-top:8px;
+  padding:11px 13px;
+  border:1px solid #7db8f4;
+  border-radius:11px;
+  background:linear-gradient(135deg,#1672c5,#0b4d91);
+  color:#fff;
+  box-shadow:0 7px 18px rgba(10,75,145,.24);
+  font-size:13px;
+  font-weight:900;
+  text-align:center;
+}
+.owner-admin-nav .owner-contact-button:before { display:none; }
+.owner-admin-nav .owner-contact-button:hover,
+.owner-admin-nav .owner-contact-button:focus-visible {
+  background:linear-gradient(135deg,#0c5da9,#073d76);
+  color:#fff;
+  outline:3px solid #f0b429;
+  outline-offset:2px;
+}
+@media(max-width:680px) {
+  .owner-admin-nav .owner-contact-button {
+    grid-column:1 / -1;
+    width:100%;
+    min-height:44px;
+    margin-top:2px;
+  }
+}
