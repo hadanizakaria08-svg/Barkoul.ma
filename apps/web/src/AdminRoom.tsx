@@ -245,7 +245,7 @@ export default function AdminRoom({
   return <div className="admin-shell" dir="rtl">
     <header className="admin-topbar"><a className="brand" href="#">Barkoul<span>.ma</span></a>
       <div className="admin-topbar-actions"><span className="admin-session"><span className="admin-session-dot" /> جلسة مدير موثقة</span>
-        {homeLink}<button className="button button-outline" onClick={onSignOut}>تسجيل الخروج</button></div>
+        <a className="button button-primary party-contact-entry" href="#owner-contact-center">التواصل بين الأطراف</a>{homeLink}<button className="button button-outline" onClick={onSignOut}>تسجيل الخروج</button></div>
     </header>
     <main className="admin-main">
       <section className="owner-dashboard-hero">
