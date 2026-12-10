@@ -4,6 +4,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const OWNER_ID = "a3b23013-76e3-4132-9983-c30230b859b0";
 const allowedOrigins = new Set([
   "https://hadanizakaria08-svg.github.io",
+  "https://fix-admin-preview-console-au.barkoul-ma-3ik.pages.dev",
   "https://barkoul.ma",
   "https://www.barkoul.ma",
   "capacitor://localhost",
@@ -11,15 +12,7 @@ const allowedOrigins = new Set([
 ]);
 
 function isAllowedOrigin(origin: string): boolean {
-  if (allowedOrigins.has(origin)) return true;
-  try {
-    const parsed = new URL(origin);
-    return parsed.protocol === "https:" &&
-      parsed.hostname.endsWith(".barkoul-ma-3ik.pages.dev") &&
-      parsed.origin === origin;
-  } catch {
-    return false;
-  }
+  return allowedOrigins.has(origin);
 }
 
 function corsHeaders(origin: string | null): HeadersInit {
