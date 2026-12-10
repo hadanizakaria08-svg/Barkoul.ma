@@ -681,6 +681,7 @@ export default function App() {
       <header className="topbar home-topbar entry-topbar approved-entry-topbar">
         <a className="brand home-brand" href="./" aria-label="Barkoul.ma الصفحة الرئيسية"><BrandTruck/><span className="brand-word">Barkoul<span>.ma</span></span></a>
         <strong className="entry-country">ربط أصحاب البضائع بسائقي الشاحنات</strong>
+        <a className="button button-primary entry-contact-button" href={user ? "?page=publish#workspace-contact-center" : "?page=publish#publish-account"}>التواصل بين الأطراف</a>
         <SocialLinks shareUrl={shareUrl} shareText={shareText} className="entry-social-nav" />
       </header>
       <main className="approved-entry-main">
