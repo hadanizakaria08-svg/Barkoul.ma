@@ -1491,3 +1491,21 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .owner-dashboard-hero{grid-template-columns:1fr}
  .owner-hero-vehicles{height:100px}
 }
+
+/* QA correction: the legacy descendant image rule used height:100%!important,
+   which overrode the new clickable vehicle-card image sizing. */
+.approved-entry-vehicle-card{min-height:0;overflow:hidden}
+.approved-entry-vehicle-card img{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:clamp(78px,13vw,148px)!important;
+  min-height:0!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:transparent!important;
+}
+@media(max-width:520px){
+  .approved-entry-vehicle-card img{height:82px!important}
+}
