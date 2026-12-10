@@ -1509,3 +1509,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @media(max-width:520px){
   .approved-entry-vehicle-card img{height:82px!important}
 }
+
+/* Screenshot-aligned Barkoul owner workspace: trip details and party contact panel */
+.owner-trip-focus{margin-top:16px;padding:16px;border:1px solid #cbdcf0;border-radius:17px;background:#fff;box-shadow:0 8px 24px #153b6c0d}
+.owner-trip-focus-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;padding:0 0 12px;border-bottom:1px solid #e3edf7}
+.owner-trip-focus-heading h2{margin:3px 0 0;color:#092f68;font-size:clamp(18px,2vw,24px);font-weight:950}
+.owner-trip-number{padding:8px 13px;border-radius:10px;background:#e7f2ff;color:#0755a0;font-weight:950}
+.owner-trip-focus-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr 1.3fr .9fr;gap:10px}
+.owner-trip-vehicle,.owner-trip-person,.owner-trip-route,.owner-trip-actions{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:7px;padding:12px;border:1px solid #dce8f5;border-radius:13px;background:#f8fbff}
+.owner-trip-vehicle img{width:100%;height:104px;object-fit:contain;border-radius:9px;background:#eaf4fc}
+.owner-trip-vehicle strong,.owner-trip-person strong,.owner-trip-route strong{color:#123c68;font-size:13px;line-height:1.6}
+.owner-trip-vehicle span,.owner-trip-person span,.owner-trip-route span{color:#62778e;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.owner-trip-person small,.owner-trip-route small,.owner-trip-actions small{color:#1264a7;font-size:11px;font-weight:950}
+.owner-trip-person-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#e1f0ff;font-size:20px}
+.owner-trip-person>a,.owner-trip-actions>a{display:block;width:100%;padding:8px 9px;border-radius:8px;background:#087bce;color:#fff;text-align:center;font-size:11px;font-weight:900}
+.owner-trip-actions>a{background:#0c9b60}
+@media(max-width:1050px){.owner-trip-focus-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.owner-trip-focus{padding:11px}.owner-trip-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-trip-route,.owner-trip-actions{grid-column:1/-1}.owner-trip-vehicle img{height:90px}}
