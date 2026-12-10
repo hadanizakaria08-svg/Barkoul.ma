@@ -1,14 +1,19 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { resolveSupabaseConfig } from "./supabase-config";
 import { buildCargoInsertPayload, canPublishCargo, type Cargo, type CargoDraft, type ProfileRole } from "@barkoul/domain";
 
 let client: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient | null {
-  // Fail closed: preview builds must receive an explicitly configured test project.
-  // Never fall back to production credentials or connect a preview to production.
-  const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim();
-  const key = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim();
-  if (!url || !key) return null;
+  // Explicit build configuration wins. Cloudflare branch previews may use only
+  // the isolated Barkoul-test project; unknown/custom domains fail closed.
+  const hostname = typeof window !== "undefined" ? window.location.hostname : "";
+  const config = resolveSupabaseConfig({
+    VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL as string | undefined,
+    VITE_SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+  }, hostname);
+  if (!config) return null;
+  const { url, anonKey: key } = config;
   if (!client) {
     client = createClient(url, key, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce", experimental: { passkey: true } }
