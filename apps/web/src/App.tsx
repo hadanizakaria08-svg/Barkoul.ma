@@ -100,6 +100,11 @@ function clearRecoveryMarker(): void {
   window.history.replaceState({}, document.title, url.pathname + url.search);
 }
 
+function isIsolatedPreviewHost(): boolean {
+  return window.location.hostname.endsWith(".barkoul-ma-3ik.pages.dev")
+    && window.location.hostname !== "barkoul-ma-3ik.pages.dev";
+}
+
 const todayLocal = () => {
   const now = new Date();
   return [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
@@ -419,7 +424,8 @@ export default function App() {
         } catch {
           // A confirmed session is sufficient to enter the public services area.
         }
-        window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
+        const canOpenOwnerConsole = authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" || (isIsolatedPreviewHost() && role === "admin");
+        window.location.assign(canOpenOwnerConsole ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
         return;
       }
       setAuthMessage("تم إنشاء الحساب بنجاح، لكن لم يبدأ الدخول بعد. افتح رسالة تأكيد البريد الإلكتروني لإكمال التسجيل. إذا لم تجدها، تحقق من الرسائل غير المرغوب فيها.");
