@@ -11,6 +11,8 @@ import {
 test("allows only the explicitly configured web and Capacitor origins", () => {
   assert.deepEqual([...ALLOWED_OWNER_DASHBOARD_ORIGINS], [
     "https://hadanizakaria08-svg.github.io",
+    "https://barkoul.ma",
+    "https://www.barkoul.ma",
     "capacitor://localhost",
     "http://localhost",
     "https://localhost",
@@ -34,6 +36,8 @@ test("rejects lookalike, untrusted, and null-like browser origins", () => {
   for (const origin of [
     "https://hadanizakaria08-svg.github.io.evil.example",
     "https://evil.example",
+    "https://barkoul.ma.evil.example",
+    "https://www.barkoul.ma.evil.example",
     "http://localhost.evil.example",
     "null",
   ]) {
