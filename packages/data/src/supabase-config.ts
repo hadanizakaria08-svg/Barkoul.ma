@@ -9,7 +9,7 @@ export type SupabaseConfig = {
   source: "environment" | "owner-preview";
 };
 
-const PREVIEW_HOST_SUFFIX = ".barkoul-ma-3ik.pages.dev";
+const OWNER_PREVIEW_HOST = "fix-admin-preview-console-au.barkoul-ma-3ik.pages.dev";
 const OWNER_PREVIEW_SUPABASE_URL = "https://ajvpinnumhazuyziphwn.supabase.co";
 const OWNER_PREVIEW_PUBLISHABLE_KEY = "sb_publishable_kuEvoxEh2a0AAt8IMS5CWg_5oEO6gKn";
 
@@ -21,8 +21,7 @@ export function resolveSupabaseConfig(
   // identity. The application restricts this hostname to the owner console,
   // rejects non-owner sign-ins, and disables every write operation.
   if (
-    hostname.endsWith(PREVIEW_HOST_SUFFIX) &&
-    hostname !== PREVIEW_HOST_SUFFIX.slice(1)
+    hostname === OWNER_PREVIEW_HOST
   ) {
     return {
       url: OWNER_PREVIEW_SUPABASE_URL,
