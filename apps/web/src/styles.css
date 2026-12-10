@@ -1416,3 +1416,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   background: #f2f7fb;
   border-radius: 14px;
 }
+
+
+/* Visible contact entry on the public landing page, including narrow phones. */
+.entry-contact-button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:40px;padding:9px 14px;border-radius:11px;font-size:13px;font-weight:900;text-decoration:none;box-shadow:0 4px 12px rgba(8,75,139,.14)}
+@media(max-width:760px){.entry-topbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:10px 12px}.entry-contact-button{order:3;flex:1 1 100%;width:100%;min-height:44px}.entry-social-nav{order:4;width:100%;justify-content:center}}
