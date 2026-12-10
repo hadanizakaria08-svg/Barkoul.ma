@@ -73,7 +73,7 @@ export default function AdminRoom({
   }, []);
 
   const loadAdminData = useCallback(async () => {
-    const db=getSupabase(); if(!db||profileRole!=="admin")return;
+    const db=getSupabase(); if(!db||!isSoleOwner||profileRole!=="admin")return;
     setAdminDataError("");
     try {
       const { data, error } = await db.functions.invoke("owner-admin-dashboard", { body: {} });
@@ -94,7 +94,7 @@ export default function AdminRoom({
   },[profileRole]);
 
   async function recordCommission(id:number,method:"cash"|"electronic"){
-    const db=getSupabase();if(!db||profileRole!=="admin")return;
+    const db=getSupabase();if(!db||!isSoleOwner||profileRole!=="admin")return;
     if(method==="electronic"&&!paymentReference.trim()){setActionMessage("أدخل مرجع العملية الإلكترونية بعد التحقق منها.");return;}
     setBusyId(id);setActionMessage("");
     try{const {error}=await db.rpc("admin_record_commission_payment",{p_charge_id:id,p_method:method,p_reference:method==="electronic"?paymentReference.trim():null});
@@ -103,7 +103,7 @@ export default function AdminRoom({
   }
 
   async function reviewDocument(id:number,status:"verified"|"rejected"){
-    const db=getSupabase();if(!db||profileRole!=="admin")return;
+    const db=getSupabase();if(!db||!isSoleOwner||profileRole!=="admin")return;
     setBusyId(id);setActionMessage("");
     try{const {error}=await db.rpc("admin_review_driver_document",{p_document_id:id,p_status:status});
       if(error)throw error;setActionMessage(status==="verified"?"تم اعتماد الوثيقة.":"تم رفض الوثيقة.");await loadAdminData();
@@ -145,13 +145,13 @@ export default function AdminRoom({
   }
 
   useEffect(() => {
-    if (user && profileRole === "admin") { void loadRequests(); void loadAdminData(); }
+    if (user && isSoleOwner && profileRole === "admin") { void loadRequests(); void loadAdminData(); }
     if (user?.id === "a3b23013-76e3-4132-9983-c30230b859b0") { void loadOwnerAccounts(); }
-  }, [user?.id, profileRole, loadRequests, loadAdminData, loadOwnerAccounts]);
+  }, [user?.id, isSoleOwner, profileRole, loadRequests, loadAdminData, loadOwnerAccounts]);
 
   async function reviewRequest(id: number, approve: boolean) {
     const db = getSupabase();
-    if (!db || profileRole !== "admin") return;
+    if (!db || !isSoleOwner || profileRole !== "admin") return;
     setBusyId(id); setActionMessage("");
     try {
       const { error } = await db.rpc("admin_review_role_request", {
