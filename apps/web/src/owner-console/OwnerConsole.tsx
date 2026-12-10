@@ -14,7 +14,7 @@ function Gate({ title, detail, children }: { title: string; detail: string; chil
 
 export default function OwnerConsole(props: OwnerConsoleProps) {
   const { user, profileRole, profileLoading, profileError, onRefreshRole, onSignOut, onSignInWithPasskey, passkeyBusy, passkeyMessage } = props;
-  const enabled = Boolean(user?.id === OWNER_ID && !profileLoading && !profileError);
+  const enabled = Boolean(user?.id === OWNER_ID && profileRole === "admin" && !profileLoading && !profileError);
   const state = useOwnerConsole(enabled);
   const [paymentRef, setPaymentRef] = useState("");
   const [selectedAccount, setSelectedAccount] = useState("");
@@ -33,6 +33,10 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
     <button className="oc-button primary" onClick={onRefreshRole}>إعادة التحقق</button>
   </Gate>;
   if (user.id !== OWNER_ID) return <Gate title="وصول مرفوض" detail="هذه الغرفة مخصصة لحساب مالك المنصة وحده.">
+    <button className="oc-button" onClick={onSignOut}>تسجيل الخروج</button>
+  </Gate>;
+  if (profileRole !== "admin") return <Gate title="صلاحية المدير غير مثبتة" detail="تم التحقق من الحساب، لكن لم تثبت صلاحية المدير بعد. أعد التحقق قبل عرض لوحة الإدارة.">
+    <button className="oc-button primary" onClick={onRefreshRole}>إعادة التحقق من الصلاحية</button>
     <button className="oc-button" onClick={onSignOut}>تسجيل الخروج</button>
   </Gate>;
 
