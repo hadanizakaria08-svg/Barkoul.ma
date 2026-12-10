@@ -19,10 +19,13 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
   const [selectedAccount, setSelectedAccount] = useState("");
   const [deletePhrase, setDeletePhrase] = useState("");
 
-  if (!user) return <Gate title="غرفة المدير" detail="هذه المنطقة محمية. سجّل الدخول بحساب المالك.">
+  if (!user) return <Gate title="غرفة المدير" detail="هذه المنطقة محمية. سجّل الدخول أولاً بحساب المالك.">
     <button className="oc-button primary" onClick={onSignInWithPasskey} disabled={passkeyBusy}>{passkeyBusy ? "جارٍ التحقق…" : "الدخول بالبصمة أو مفتاح المرور"}</button>
     {passkeyMessage && <p role="status">{passkeyMessage}</p>}
-    <a className="oc-button" href="./">العودة إلى تسجيل الدخول</a>
+    <div className="oc-gate-links">
+      <a className="oc-button" href="/">العودة إلى المنصة</a>
+      <a className="oc-button" href="/?page=login">تسجيل الدخول</a>
+    </div>
   </Gate>;
   if (profileLoading) return <Gate title="جارٍ التحقق من الصلاحية" detail="لن تظهر البيانات الإدارية قبل اكتمال التحقق." />;
   if (profileError) return <Gate title="تعذر التحقق من الصلاحية" detail="تم إيقاف الوصول احتياطياً.">
