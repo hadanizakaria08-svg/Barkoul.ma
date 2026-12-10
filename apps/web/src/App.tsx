@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { canPublishCargo, filterCargos, matchesGoodsCategory, normalizeCargoDraft, TRUCK_TYPES, BUS_TYPES, validateCargoDraft, type Cargo, type CargoDraft, type ProfileRole } from "@barkoul/domain";
 import { getCurrentProfileRole, getSupabase, listOpenCargos, publishCargo } from "@barkoul/data";
-import AdminRoom from "./AdminRoom";
+import AdminRoom from "./owner-console/OwnerConsole";
 import { vehiclePhotoFor } from "./vehiclePhotos";
 import Workspace from "./Workspace";
 import { meetsBarkoulPasswordPolicy } from "./security/pwned-password";
@@ -303,10 +303,9 @@ export default function App() {
         setAuthMode("login");
         setAuthMessage("أنشئ كلمة مرور جديدة لحسابك.");
       }
-      // Clear any previous account's role before rendering the next auth state.
-      setProfileRole(null);
-      setProfileError("");
-      setProfileLoading(Boolean(session?.user));
+      // Keep the verified role when Supabase refreshes tokens for the same user.
+      // Clearing it on TOKEN_REFRESHED leaves the admin gate waiting forever because
+      // the role-loading effect is keyed to the user ID, which has not changed.
       setUser(session?.user ? {id:session.user.id} : null);
     });
     refresh();
@@ -381,7 +380,10 @@ export default function App() {
 
   async function submitAuth(event: FormEvent) {
     event.preventDefault();
-    if (!db) return;
+    if (!db) {
+      setAuthMessage("خدمة تسجيل الدخول غير متصلة بهذه النسخة حالياً. لم يتم إرسال بياناتك؛ حدّث الصفحة أو استخدم رابط الموقع الأصلي.");
+      return;
+    }
     const cooldownMs = getAuthCooldownRemaining(email);
     if (cooldownMs > 0) {
       setAuthCooldownUntil(Date.now() + cooldownMs);
@@ -417,7 +419,7 @@ export default function App() {
         } catch {
           // A confirmed session is sufficient to enter the public services area.
         }
-        window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" && role === "admin" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
+        window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
         return;
       }
       setAuthMessage("تم إنشاء الحساب بنجاح، لكن لم يبدأ الدخول بعد. افتح رسالة تأكيد البريد الإلكتروني لإكمال التسجيل. إذا لم تجدها، تحقق من الرسائل غير المرغوب فيها.");
@@ -478,7 +480,7 @@ export default function App() {
       }
       // Passkey sign-in always lands on the services hub. Publishing remains
       // available there through the existing role-aware publish entry point.
-      window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" && role === "admin" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
+      window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
     } catch (error) {
       setPasskeyMessage(passkeyErrorMessage(error));
     } finally { setPasskeyBusy(false); }
@@ -628,7 +630,7 @@ export default function App() {
               {!resetMode && authMode === "signup" && <label>الاسم الكامل<input required maxLength={100} value={fullName} onChange={e=>setFullName(e.target.value)} autoComplete="name"/></label>}
               {!recoveryMode && <label>البريد الإلكتروني<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label>}
               {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={authMode === "signup" ? 8 : 6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"}/></label>}
-              <button className="button button-primary" disabled={busy || !db || getAuthCooldownRemaining(email) > 0}>{busy?"جارٍ التنفيذ…":getAuthCooldownRemaining(email) > 0?"انتظر انتهاء المهلة":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"تسجيل الدخول":"إنشاء حساب"}</button>
+              <button className="button button-primary" disabled={busy || getAuthCooldownRemaining(email) > 0}>{busy?"جارٍ التنفيذ…":getAuthCooldownRemaining(email) > 0?"انتظر انتهاء المهلة":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"تسجيل الدخول":"إنشاء حساب"}</button>
               {!recoveryMode && !resetMode && authMode === "login" && isPasskeyOriginConfigured() && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
               {!recoveryMode && !resetMode && authMode === "login" && !isPasskeyOriginConfigured() && <p className="form-message" role="status">{passkeyOriginNotice()}</p>}
               {!resetMode && !recoveryMode && authMode === "login" && passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
@@ -723,7 +725,7 @@ export default function App() {
               {isPasskeyOriginConfigured() && passkeyStatus === "none" && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void registerPasskey()}>{passkeyBusy?"جارٍ التسجيل…":"تفعيل الدخول بالبصمة على هذا الجهاز"}</button>}
               {isPasskeyOriginConfigured() && passkeyStatus === "error" && <div><p className="form-message" role="status">تعذر التحقق من المفاتيح المسجّلة. لم نحذف أو نغيّر أي مفتاح.</p><button type="button" className="button button-outline" onClick={()=>void refreshPasskeyStatus()}>إعادة التحقق</button></div>}
               {authMode === "login" && passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
-              <a className="button button-primary" href="?page=services">الدخول إلى الموقع</a>
+              <a className="button button-primary" href={user?.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "./#owner-console" : "?page=services"}>{user?.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "العودة إلى غرفة المدير" : "الدخول إلى الموقع"}</a>
             </div> : <>
               <div className="approved-login-heading"><span aria-hidden="true">♙</span><h1 id="entry-account-title">{recoveryMode ? "تعيين كلمة مرور جديدة" : resetMode ? "استعادة كلمة المرور" : authMode === "login" ? "تسجيل الدخول" : "إنشاء حساب جديد"}</h1></div>
               {!recoveryMode && !resetMode && authMode === "signup" && <div className="account-type-picker" role="group" aria-label="نوع الحساب">
@@ -739,7 +741,7 @@ export default function App() {
                 {!resetMode && authMode === "signup" && <label>الاسم الكامل<input required maxLength={100} value={fullName} onChange={e=>setFullName(e.target.value)} autoComplete="name"/></label>}
                 {!recoveryMode && <label>البريد الإلكتروني<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" placeholder="البريد الإلكتروني"/></label>}
                 {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" placeholder="كلمة المرور الجديدة"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" placeholder="أعد كتابة كلمة المرور"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={authMode==="signup"?8:6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"} placeholder="كلمة المرور"/></label>}
-                <button className="button button-primary approved-login-submit" disabled={busy || !db || (!recoveryMode && !resetMode && authMode === "signup" && !selectedAccountType) || (resetMode && getAuthCooldownRemaining(email) > 0)}>{busy?"جارٍ التنفيذ…":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode && getAuthCooldownRemaining(email) > 0?"الإرسال متوقف مؤقتاً":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"دخول":"إنشاء حساب"}</button>
+                <button className="button button-primary approved-login-submit" disabled={busy || (!recoveryMode && !resetMode && authMode === "signup" && !selectedAccountType) || (resetMode && getAuthCooldownRemaining(email) > 0)}>{busy?"جارٍ التنفيذ…":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode && getAuthCooldownRemaining(email) > 0?"الإرسال متوقف مؤقتاً":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"دخول":"إنشاء حساب"}</button>
                 {!recoveryMode && !resetMode && authMode === "login" && isPasskeyOriginConfigured() && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
                 {!recoveryMode && !resetMode && authMode === "login" && !isPasskeyOriginConfigured() && <p className="form-message" role="status">{passkeyOriginNotice()}</p>}
                 {passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
