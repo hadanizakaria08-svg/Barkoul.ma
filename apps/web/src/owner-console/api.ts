@@ -3,7 +3,7 @@ import type { OwnerAccount, OwnerSnapshot } from "./types";
 
 function isOwnerPreview(): boolean {
   return typeof window !== "undefined"
-    && window.location.hostname === "fix-admin-preview-console-au.barkoul-ma-3ik.pages.dev";
+    && window.location.hostname === "fix-original-owner-readonly.barkoul-ma-3ik.pages.dev";
 }
 
 function requireClient() {
