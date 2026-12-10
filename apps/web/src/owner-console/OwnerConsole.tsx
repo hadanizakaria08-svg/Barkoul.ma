@@ -8,7 +8,7 @@ const money = (value: number | null | undefined) => value == null ? "—" : `${N
 const date = (value: string) => new Date(value).toLocaleString("ar-MA");
 const OWNER_ID = "a3b23013-76e3-4132-9983-c30230b859b0";
 const IS_OWNER_PREVIEW = typeof window !== "undefined"
-  && window.location.hostname === "fix-admin-preview-console-au.barkoul-ma-3ik.pages.dev";
+  && window.location.hostname === "fix-original-owner-readonly.barkoul-ma-3ik.pages.dev";
 
 function Gate({ title, detail, children }: { title: string; detail: string; children?: React.ReactNode }) {
   return <main className="oc-gate" dir="rtl"><section><span aria-hidden="true">🔐</span><h1>{title}</h1><p>{detail}</p>{children}</section></main>;
