@@ -1451,3 +1451,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     margin-top:2px;
   }
 }
+
+
+/* Clickable, clearly labeled vehicle categories on the public entry screen. */
+.approved-entry-vehicles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,16px);align-items:stretch}
+.approved-entry-vehicle-card{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding:9px 8px 11px;border:2px solid #cfe2f3;border-radius:16px;background:linear-gradient(180deg,#fff,#f1f8ff);color:#073f82;text-align:center;text-decoration:none;box-shadow:0 5px 16px #123f6912;transition:transform .18s,border-color .18s,box-shadow .18s}
+.approved-entry-vehicle-card:hover,.approved-entry-vehicle-card:focus-visible{transform:translateY(-2px);border-color:#168be2;box-shadow:0 0 0 3px #168be222}
+.approved-entry-vehicle-card img{display:block;width:100%;height:clamp(78px,13vw,148px);object-fit:contain;object-position:center}
+.approved-entry-vehicle-card strong{font-size:clamp(12px,1.7vw,18px);font-weight:950;line-height:1.35}
+.approved-entry-vehicle-card small{color:#5c748c;font-size:clamp(10px,1.2vw,12px);font-weight:700}
+@media(max-width:520px){.approved-entry-vehicles{gap:6px}.approved-entry-vehicle-card{padding:6px 4px 8px;border-radius:12px}.approved-entry-vehicle-card img{height:82px}.approved-entry-vehicle-card strong{font-size:12px}.approved-entry-vehicle-card small{font-size:10px}}
+
+
+/* Public counterpart to the admin contact action. */
+.public-contact-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;border:1px solid #7db8f4;border-radius:11px;background:linear-gradient(135deg,#1672c5,#0b4d91);color:#fff!important;font-size:13px;font-weight:900;text-align:center;text-decoration:none;box-shadow:0 6px 16px rgba(10,75,145,.2)}
+.public-contact-button:hover,.public-contact-button:focus-visible{background:linear-gradient(135deg,#0c5da9,#073d76);outline:3px solid #f0b429;outline-offset:2px}
+.entry-topbar .public-contact-button{white-space:nowrap}
+@media(max-width:680px){.entry-topbar .public-contact-button{width:100%;order:3}.approved-services-topbar nav .public-contact-button{grid-column:1/-1;width:100%}}
