@@ -17,8 +17,10 @@ export async function loadOwnerSnapshot(): Promise<OwnerSnapshot> {
   const db = requireClient();
   const { data: identity, error: identityError } = await db.auth.getUser();
   if (identityError || !identity.user) throw new Error("يلزم تسجيل الدخول مجدداً.");
-  const dashboardFunction = isIsolatedPreview() ? "test-admin-dashboard" : "owner-admin-dashboard";
-  const { data, error } = await db.functions.invoke(dashboardFunction, { body: {} });
+  // Preview authenticates with the original owner identity and calls the
+  // production read-only dashboard endpoint. Server-side OWNER_ID validation
+  // remains authoritative.
+  const { data, error } = await db.functions.invoke("owner-admin-dashboard", { body: {} });
   if (error || data?.error) throw new Error("رفض الخادم تحميل لوحة المدير أو تعذر الاتصال.");
   const documents = await Promise.all((data?.driver_documents ?? []).map(async (doc: any) => {
     const { data: signed, error: signedError } = await db.storage
