@@ -303,10 +303,9 @@ export default function App() {
         setAuthMode("login");
         setAuthMessage("أنشئ كلمة مرور جديدة لحسابك.");
       }
-      // Clear any previous account's role before rendering the next auth state.
-      setProfileRole(null);
-      setProfileError("");
-      setProfileLoading(Boolean(session?.user));
+      // Keep the verified role when Supabase refreshes tokens for the same user.
+      // Clearing it on TOKEN_REFRESHED leaves the admin gate waiting forever because
+      // the role-loading effect is keyed to the user ID, which has not changed.
       setUser(session?.user ? {id:session.user.id} : null);
     });
     refresh();
