@@ -380,7 +380,10 @@ export default function App() {
 
   async function submitAuth(event: FormEvent) {
     event.preventDefault();
-    if (!db) return;
+    if (!db) {
+      setAuthMessage("خدمة تسجيل الدخول غير متصلة بهذه النسخة حالياً. لم يتم إرسال بياناتك؛ حدّث الصفحة أو استخدم رابط الموقع الأصلي.");
+      return;
+    }
     const cooldownMs = getAuthCooldownRemaining(email);
     if (cooldownMs > 0) {
       setAuthCooldownUntil(Date.now() + cooldownMs);
@@ -627,7 +630,7 @@ export default function App() {
               {!resetMode && authMode === "signup" && <label>الاسم الكامل<input required maxLength={100} value={fullName} onChange={e=>setFullName(e.target.value)} autoComplete="name"/></label>}
               {!recoveryMode && <label>البريد الإلكتروني<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email"/></label>}
               {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={authMode === "signup" ? 8 : 6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"}/></label>}
-              <button className="button button-primary" disabled={busy || !db || getAuthCooldownRemaining(email) > 0}>{busy?"جارٍ التنفيذ…":getAuthCooldownRemaining(email) > 0?"انتظر انتهاء المهلة":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"تسجيل الدخول":"إنشاء حساب"}</button>
+              <button className="button button-primary" disabled={busy || getAuthCooldownRemaining(email) > 0}>{busy?"جارٍ التنفيذ…":getAuthCooldownRemaining(email) > 0?"انتظر انتهاء المهلة":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"تسجيل الدخول":"إنشاء حساب"}</button>
               {!recoveryMode && !resetMode && authMode === "login" && isPasskeyOriginConfigured() && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
               {!recoveryMode && !resetMode && authMode === "login" && !isPasskeyOriginConfigured() && <p className="form-message" role="status">{passkeyOriginNotice()}</p>}
               {!resetMode && !recoveryMode && authMode === "login" && passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
@@ -738,7 +741,7 @@ export default function App() {
                 {!resetMode && authMode === "signup" && <label>الاسم الكامل<input required maxLength={100} value={fullName} onChange={e=>setFullName(e.target.value)} autoComplete="name"/></label>}
                 {!recoveryMode && <label>البريد الإلكتروني<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" placeholder="البريد الإلكتروني"/></label>}
                 {recoveryMode ? <><label>كلمة المرور الجديدة<input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete="new-password" placeholder="كلمة المرور الجديدة"/></label><label>تأكيد كلمة المرور الجديدة<input type="password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} autoComplete="new-password" placeholder="أعد كتابة كلمة المرور"/></label></> : !resetMode && <label>كلمة المرور<input type="password" minLength={authMode==="signup"?8:6} required value={password} onChange={e=>setPassword(e.target.value)} autoComplete={authMode==="login"?"current-password":"new-password"} placeholder="كلمة المرور"/></label>}
-                <button className="button button-primary approved-login-submit" disabled={busy || !db || (!recoveryMode && !resetMode && authMode === "signup" && !selectedAccountType) || (resetMode && getAuthCooldownRemaining(email) > 0)}>{busy?"جارٍ التنفيذ…":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode && getAuthCooldownRemaining(email) > 0?"الإرسال متوقف مؤقتاً":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"دخول":"إنشاء حساب"}</button>
+                <button className="button button-primary approved-login-submit" disabled={busy || (!recoveryMode && !resetMode && authMode === "signup" && !selectedAccountType) || (resetMode && getAuthCooldownRemaining(email) > 0)}>{busy?"جارٍ التنفيذ…":recoveryMode?"حفظ كلمة المرور الجديدة":resetMode && getAuthCooldownRemaining(email) > 0?"الإرسال متوقف مؤقتاً":resetMode?"إرسال رابط الاستعادة":authMode==="login"?"دخول":"إنشاء حساب"}</button>
                 {!recoveryMode && !resetMode && authMode === "login" && isPasskeyOriginConfigured() && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void signInWithPasskey()}>{passkeyBusy?"جارٍ التحقق…":"الدخول بالبصمة أو مفتاح المرور"}</button>}
                 {!recoveryMode && !resetMode && authMode === "login" && !isPasskeyOriginConfigured() && <p className="form-message" role="status">{passkeyOriginNotice()}</p>}
                 {passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
