@@ -646,7 +646,7 @@ export default function App() {
         <a className="brand home-brand" href="./" aria-label="Barkoul.ma الصفحة الرئيسية"><BrandTruck/><span className="brand-word">Barkoul<span>.ma</span></span></a>
         <nav aria-label="التنقل">
           <a className="home-nav-link" href="./">الصفحة الرئيسية</a>
-          {user && (profileRole === "owner" || profileRole === "driver") && <a className="home-nav-link" href="#workspace">الرحلات والاتصال والتقييم</a>}
+          <a className="home-nav-link" href={user && (profileRole === "owner" || profileRole === "driver") ? "#workspace-contact-center" : "#publish-account"}>التواصل بين الأطراف</a>
           <a className="account-entry" href={user ? "#publish" : "#publish-account"}>{user ? "حسابي" : "دخول الحساب"}</a>
         </nav>
       </header>
@@ -722,6 +722,7 @@ export default function App() {
       <header className="topbar home-topbar entry-topbar approved-entry-topbar">
         <a className="brand home-brand" href="./" aria-label="Barkoul.ma الصفحة الرئيسية"><BrandTruck/><span className="brand-word">Barkoul<span>.ma</span></span></a>
         <strong className="entry-country">ربط أصحاب البضائع بسائقي الشاحنات</strong>
+        <a className="button button-primary party-contact-entry" href={user && (profileRole === "owner" || profileRole === "driver") ? "?page=publish#workspace-contact-center" : "?page=publish#publish-account"}>التواصل بين الأطراف</a>
         <SocialLinks shareUrl={shareUrl} shareText={shareText} className="entry-social-nav" />
       </header>
       <main className="approved-entry-main">
@@ -824,7 +825,7 @@ export default function App() {
   return <div className="app-shell">
     <header className="topbar home-topbar services-topbar approved-services-topbar">
       <a className="brand home-brand" href="./" aria-label="Barkoul.ma الصفحة الرئيسية"><BrandTruck/><span className="brand-word">Barkoul<span>.ma</span></span></a>
-      <nav aria-label="التنقل"><a className="home-nav-link" href="./">الرئيسية</a><a className="home-nav-link" href="#search">أبحث عن شحنة</a><a className="account-entry" href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أنشر شحنة</a><a className="home-nav-link" href="#categories">أنواع المركبات</a><a className="home-nav-link" href="#footer">الدعم والمساعدة</a><a className="account-entry" href="#admin">غرفة المدير</a></nav>
+      <nav aria-label="التنقل"><a className="home-nav-link" href="./">الرئيسية</a><a className="home-nav-link" href="#search">أبحث عن شحنة</a><a className="button button-primary party-contact-entry" href={user && (profileRole === "owner" || profileRole === "driver") ? "?page=publish#workspace-contact-center" : "?page=publish#publish-account"}>التواصل بين الأطراف</a><a className="account-entry" href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أنشر شحنة</a><a className="home-nav-link" href="#categories">أنواع المركبات</a><a className="home-nav-link" href="#footer">الدعم والمساعدة</a><a className="account-entry" href="#admin">غرفة المدير</a></nav>
     </header>
     <main>
       <section className="approved-services-hero">
