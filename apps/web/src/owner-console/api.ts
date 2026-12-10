@@ -1,10 +1,9 @@
 import { getSupabase } from "@barkoul/data";
 import type { OwnerAccount, OwnerSnapshot } from "./types";
 
-function isIsolatedPreview(): boolean {
+function isOwnerPreview(): boolean {
   return typeof window !== "undefined"
-    && window.location.hostname.endsWith(".barkoul-ma-3ik.pages.dev")
-    && window.location.hostname !== "barkoul-ma-3ik.pages.dev";
+    && window.location.hostname === "fix-admin-preview-console-au.barkoul-ma-3ik.pages.dev";
 }
 
 function requireClient() {
@@ -35,8 +34,8 @@ export async function loadOwnerSnapshot(): Promise<OwnerSnapshot> {
 }
 
 export async function loadOwnerAccounts(): Promise<OwnerAccount[]> {
-  // Preview deployments use an isolated test project and deliberately expose no account-deletion API.
-  if (isIsolatedPreview()) return [];
+  // The dedicated owner preview deliberately exposes no account-deletion API.
+  if (isOwnerPreview()) return [];
   const db = requireClient();
   const { data: identity, error: identityError } = await db.auth.getUser();
   if (identityError || !identity.user) throw new Error("يلزم تسجيل الدخول مجدداً.");
@@ -46,19 +45,19 @@ export async function loadOwnerAccounts(): Promise<OwnerAccount[]> {
 }
 
 export async function reviewRoleRequest(id: number, approve: boolean): Promise<void> {
-  if (isIsolatedPreview()) throw new Error("هذه نسخة اختبارية للعرض فقط؛ العمليات الإدارية معطلة فيها.");
+  if (isOwnerPreview()) throw new Error("هذه معاينة للعرض فقط؛ العمليات الإدارية معطلة فيها.");
   const db = requireClient();
   const { error } = await db.rpc("admin_review_role_request", { p_request_id: id, p_approve: approve });
   if (error) throw error;
 }
 export async function reviewDriverDocument(id: number, status: "verified" | "rejected"): Promise<void> {
-  if (isIsolatedPreview()) throw new Error("هذه نسخة اختبارية للعرض فقط؛ العمليات الإدارية معطلة فيها.");
+  if (isOwnerPreview()) throw new Error("هذه نسخة اختبارية للعرض فقط؛ العمليات الإدارية معطلة فيها.");
   const db = requireClient();
   const { error } = await db.rpc("admin_review_driver_document", { p_document_id: id, p_status: status });
   if (error) throw error;
 }
 export async function recordCommissionPayment(id: number, method: "cash" | "electronic", reference?: string): Promise<void> {
-  if (isIsolatedPreview()) throw new Error("هذه نسخة اختبارية للعرض فقط؛ العمليات الإدارية معطلة فيها.");
+  if (isOwnerPreview()) throw new Error("هذه نسخة اختبارية للعرض فقط؛ العمليات الإدارية معطلة فيها.");
   const db = requireClient();
   const { error } = await db.rpc("admin_record_commission_payment", {
     p_charge_id: id, p_method: method, p_reference: method === "electronic" ? reference?.trim() : null
@@ -66,7 +65,7 @@ export async function recordCommissionPayment(id: number, method: "cash" | "elec
   if (error) throw error;
 }
 export async function deleteOwnerManagedAccount(userId: string): Promise<void> {
-  if (isIsolatedPreview()) throw new Error("هذه نسخة اختبارية للعرض فقط؛ العمليات الإدارية معطلة فيها.");
+  if (isOwnerPreview()) throw new Error("هذه نسخة اختبارية للعرض فقط؛ العمليات الإدارية معطلة فيها.");
   const db = requireClient();
   const { data, error } = await db.functions.invoke("owner-account-control", {
     body: { action: "delete", userId, confirmation: "حذف نهائياً" }
