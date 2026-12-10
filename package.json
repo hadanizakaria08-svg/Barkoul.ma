@@ -28,8 +28,8 @@
     "@capacitor/cli": "^7.6.10",
     "@capacitor/android": "^7.6.10",
     "@capacitor/ios": "^7.6.10",
-    "@playwright/test": "^1.56.1",
-    "esbuild": "^0.25.12"
+    "@playwright/test": "^1.65.2",
+    "esbuild": "^0.28.2"
   },
   "dependencies": {
     "@capacitor/core": "^7.6.10"
