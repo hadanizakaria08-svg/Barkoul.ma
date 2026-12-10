@@ -1,5 +1,7 @@
 export const ALLOWED_OWNER_DASHBOARD_ORIGINS = new Set([
   "https://hadanizakaria08-svg.github.io",
+  "https://barkoul.ma",
+  "https://www.barkoul.ma",
   "capacitor://localhost",
   "http://localhost",
   "https://localhost",
