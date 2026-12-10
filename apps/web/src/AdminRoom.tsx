@@ -269,6 +269,21 @@ export default function AdminRoom({
           <a className="button button-primary" href="#owner-cargos">فتح سجل الشحنات</a>
         </article>
       </section>
+      <section className="owner-trip-focus" aria-label="تفاصيل أحدث رحلة">
+        <header className="owner-trip-focus-heading"><div><p className="eyebrow">متابعة من سجلات المنصة</p><h2>تفاصيل الرحلة والتواصل بين الأطراف</h2></div><span className="owner-trip-number">{adminTrips.length ? "#" + adminTrips[0].id : "لا توجد رحلة"}</span></header>
+        {adminTrips.length === 0 ? <p className="empty">ستظهر تفاصيل الرحلة هنا عند تسجيل رحلة فعلية.</p> : (() => {
+          const trip = adminTrips[0];
+          const driverPhone = trip.driver?.phone;
+          const ownerPhone = trip.owner?.phone;
+          return <div className="owner-trip-focus-grid">
+            <article className="owner-trip-vehicle"><img src={vehiclePhotoFor(trip.cargo?.truck_type)} alt={trip.cargo?.truck_type || "مركبة الرحلة"}/><strong>{trip.cargo?.truck_type || "مركبة غير محددة"}</strong><span>رحلة #{trip.id} · {trip.status}</span></article>
+            <article className="owner-trip-person"><span className="owner-trip-person-icon">👤</span><small>السائق</small><strong>{trip.driver?.full_name || "اسم السائق غير متوفر"}</strong><span>{driverPhone || "رقم الهاتف غير متوفر"}</span>{driverPhone && <a href={"tel:" + driverPhone}>الاتصال بالسائق</a>}</article>
+            <article className="owner-trip-person"><span className="owner-trip-person-icon">🏢</span><small>صاحب البضاعة</small><strong>{trip.owner?.full_name || "اسم صاحب البضاعة غير متوفر"}</strong><span>{ownerPhone || "رقم الهاتف غير متوفر"}</span>{ownerPhone && <a href={"tel:" + ownerPhone}>الاتصال بصاحب البضاعة</a>}</article>
+            <article className="owner-trip-route"><small>مسار الرحلة</small><strong>{trip.cargo?.origin_city || "الانطلاق غير محدد"} ← {trip.cargo?.destination_city || "الوجهة غير محددة"}</strong><span>السعر المتفق عليه: {trip.agreed_price_mad == null ? "غير مسجل" : Number(trip.agreed_price_mad).toLocaleString("ar-MA")+" د.م"}</span><span>آخر تحديث للموقع: {trip.location_updated_at ? new Date(trip.location_updated_at).toLocaleString("ar-MA") : "لا يوجد تحديث مسجل"}</span></article>
+            <article className="owner-trip-actions"><small>إجراءات المدير</small><a href="#owner-trips">فتح سجل الرحلات</a><a href="#owner-negotiations">مراجعة المفاوضات</a><a href="#owner-audit">سجل العمليات والتدقيق</a></article>
+          </div>;
+        })()}
+      </section>
       <section className="owner-owner-controls">
         <div><small>صلاحية المالك الحصرية</small><h2>إدارة الحسابات والأمان</h2><p>حذف الحسابات متاح للمالك الموثق وحده، مع سجل تدقيق وحماية الحسابات المرتبطة بعمليات.</p></div>
         <a className="button button-primary" href="#owner-account-control-title">إدارة الحسابات</a>
