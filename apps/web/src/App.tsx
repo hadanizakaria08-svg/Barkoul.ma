@@ -206,7 +206,7 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [password, setPassword] = useState("");
-  const [authMode, setAuthMode] = useState<"login"|"signup">(() => new URLSearchParams(window.location.search).get("join") === "1" ? "signup" : "login");
+  const [authMode, setAuthMode] = useState<"login"|"signup">(() => !isIsolatedPreviewHost() && new URLSearchParams(window.location.search).get("join") === "1" ? "signup" : "login");
   const [selectedAccountType, setSelectedAccountType] = useState<"driver"|"customer"|null>(null);
   const [authMessage, setAuthMessage] = useState("");
   const [authCooldownUntil, setAuthCooldownUntil] = useState(0);
@@ -398,6 +398,10 @@ export default function App() {
     setBusy(true);
     setAuthMessage("");
     try {
+      if (isIsolatedPreviewHost() && authMode !== "login") {
+        setAuthMessage("هذه المعاينة مخصصة لدخول المالك الحالي فقط؛ إنشاء الحسابات معطل.");
+        return;
+      }
       if (authMode === "signup") {
         if (!meetsBarkoulPasswordPolicy(password)) {
           setAuthMessage("كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.");
@@ -416,6 +420,13 @@ export default function App() {
       setPassword("");
       const authenticatedUser = result.data.session?.user;
       if (authenticatedUser) {
+        if (isIsolatedPreviewHost() && authenticatedUser.id !== "a3b23013-76e3-4132-9983-c30230b859b0") {
+          await db.auth.signOut();
+          setUser(null);
+          setProfileRole(null);
+          setAuthMessage("هذا النطاق مخصص لحساب مالك المنصة فقط. لم يتم منح هذا الحساب أي صلاحيات.");
+          return;
+        }
         setUser({ id: authenticatedUser.id });
         let role: ProfileRole | null = null;
         try {
@@ -424,7 +435,7 @@ export default function App() {
         } catch {
           // A confirmed session is sufficient to enter the public services area.
         }
-        const canOpenOwnerConsole = authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" || (isIsolatedPreviewHost() && role === "admin");
+        const canOpenOwnerConsole = authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0";
         window.location.assign(canOpenOwnerConsole ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
         return;
       }
@@ -752,7 +763,7 @@ export default function App() {
                 {!recoveryMode && !resetMode && authMode === "login" && !isPasskeyOriginConfigured() && <p className="form-message" role="status">{passkeyOriginNotice()}</p>}
                 {passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
                 {!recoveryMode && !resetMode && authMode==="login" && <button type="button" className="approved-reset-button" onClick={()=>{setResetMode(true);setAuthMessage("");}}>نسيت كلمة المرور؟</button>}
-                <button type="button" className="text-button" onClick={()=>{if(recoveryMode || resetMode){if(recoveryMode) clearRecoveryMarker();setRecoveryMode(false);setResetMode(false);setPassword("");setConfirmPassword("");setAuthMode("login");}else{setAuthMode(authMode==="login"?"signup":"login");}setAuthMessage("");}}>{recoveryMode?"العودة إلى تسجيل الدخول":resetMode?"العودة إلى الدخول":authMode==="login"?"ليس لديك حساب؟ أنشئ حساباً":"لديك حساب؟ سجل الدخول"}</button>
+                {!isIsolatedPreviewHost() && <button type="button" className="text-button" onClick={()=>{if(recoveryMode || resetMode){if(recoveryMode) clearRecoveryMarker();setRecoveryMode(false);setResetMode(false);setPassword("");setConfirmPassword("");setAuthMode("login");}else{setAuthMode(authMode==="login"?"signup":"login");}setAuthMessage("");}}>{recoveryMode?"العودة إلى تسجيل الدخول":resetMode?"العودة إلى الدخول":authMode==="login"?"ليس لديك حساب؟ أنشئ حساباً":"لديك حساب؟ سجل الدخول"}</button>}
                 {resetMode && authCountdown > 0 && <p className="form-message" role="status" aria-live="polite">يمكنك إعادة المحاولة بعد <strong>{String(Math.floor(authCountdown / 60)).padStart(2, "0")}:{String(authCountdown % 60).padStart(2, "0")}</strong> دقيقة:ثانية.</p>}
                 {authMessage && <p className="form-message" role="status">{authMessage}</p>}
               </form>
