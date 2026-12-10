@@ -101,7 +101,7 @@ function clearRecoveryMarker(): void {
 }
 
 function isIsolatedPreviewHost(): boolean {
-  return window.location.hostname === "fix-admin-preview-console-au.barkoul-ma-3ik.pages.dev";
+  return window.location.hostname === "fix-original-owner-readonly.barkoul-ma-3ik.pages.dev";
 }
 
 const todayLocal = () => {
