@@ -95,7 +95,7 @@ export default function AdminRoom({
   },[isSoleOwner, profileRole]);
 
   async function recordCommission(id:number,method:"cash"|"electronic"){
-    const db=getSupabase();if(!db||!isSoleOwner||profileRole!=="admin")return;
+    const db=getSupabase();if(!db||!isSoleOwner||profileRole!=="admin"||isOwnerReadOnlyPreview)return;
     if(method==="electronic"&&!paymentReference.trim()){setActionMessage("أدخل مرجع العملية الإلكترونية بعد التحقق منها.");return;}
     setBusyId(id);setActionMessage("");
     try{const {error}=await db.rpc("admin_record_commission_payment",{p_charge_id:id,p_method:method,p_reference:method==="electronic"?paymentReference.trim():null});
@@ -152,7 +152,7 @@ export default function AdminRoom({
 
   async function reviewRequest(id: number, approve: boolean) {
     const db = getSupabase();
-    if (!db || !isSoleOwner || profileRole !== "admin") return;
+    if (!db || !isSoleOwner || profileRole !== "admin" || isOwnerReadOnlyPreview) return;
     setBusyId(id); setActionMessage("");
     try {
       const { error } = await db.rpc("admin_review_role_request", {
