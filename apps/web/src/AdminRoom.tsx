@@ -57,11 +57,12 @@ export default function AdminRoom({
   const [accountControlMessage, setAccountControlMessage] = useState("");
   const [accountControlBusy, setAccountControlBusy] = useState(false);
   const isSoleOwner = user?.id === "a3b23013-76e3-4132-9983-c30230b859b0";
+  const isOwnerReadOnlyPreview = typeof window !== "undefined" && window.location.hostname === "fix-original-owner-readonly.barkoul-ma-3ik.pages.dev";
   const authConfigured = Boolean(getSupabase());
   const homeLink = <a className="button button-light" href="#">العودة إلى المنصة</a>;
   const loadRequests = useCallback(async () => {
     const db = getSupabase();
-    if (!db || !isSoleOwner || profileRole !== "admin") return;
+    if (!db || !isSoleOwner || profileRole !== "admin" || isOwnerReadOnlyPreview) return;
     setLoadingRequests(true); setRequestError("");
     try {
       const { data, error } = await db.functions.invoke("owner-admin-dashboard", { body: {} });
@@ -73,7 +74,7 @@ export default function AdminRoom({
   }, [isSoleOwner, profileRole]);
 
   const loadAdminData = useCallback(async () => {
-    const db=getSupabase(); if(!db||!isSoleOwner||profileRole!=="admin")return;
+    const db=getSupabase(); if(!db||!isSoleOwner||profileRole!=="admin"||isOwnerReadOnlyPreview)return;
     setAdminDataError("");
     try {
       const { data, error } = await db.functions.invoke("owner-admin-dashboard", { body: {} });
@@ -112,7 +113,7 @@ export default function AdminRoom({
 
   const loadOwnerAccounts = useCallback(async () => {
     const db = getSupabase();
-    if (!db || !isSoleOwner) return;
+    if (!db || !isSoleOwner || isOwnerReadOnlyPreview) return;
     setAccountControlBusy(true); setAccountControlMessage("");
     try {
       const { data, error } = await db.functions.invoke("owner-account-control", { body: { action: "list" } });
@@ -125,7 +126,7 @@ export default function AdminRoom({
 
   async function permanentlyDeleteAccount() {
     const db = getSupabase();
-    if (!db || !isSoleOwner || !selectedAccountId || deleteConfirmation !== "حذف نهائياً") return;
+    if (!db || !isSoleOwner || isOwnerReadOnlyPreview || !selectedAccountId || deleteConfirmation !== "حذف نهائياً") return;
     setAccountControlBusy(true); setAccountControlMessage("");
     try {
       const { data, error } = await db.functions.invoke("owner-account-control", {
@@ -146,7 +147,7 @@ export default function AdminRoom({
 
   useEffect(() => {
     if (user && isSoleOwner && profileRole === "admin") { void loadRequests(); void loadAdminData(); }
-    if (user?.id === "a3b23013-76e3-4132-9983-c30230b859b0") { void loadOwnerAccounts(); }
+    if (user?.id === "a3b23013-76e3-4132-9983-c30230b859b0" && !isOwnerReadOnlyPreview) { void loadOwnerAccounts(); }
   }, [user?.id, isSoleOwner, profileRole, loadRequests, loadAdminData, loadOwnerAccounts]);
 
   async function reviewRequest(id: number, approve: boolean) {
@@ -290,7 +291,7 @@ export default function AdminRoom({
       </section>
       <section className="admin-welcome"><p className="eyebrow">مساحة الإدارة الخاصة</p><h1>غرفة المدير</h1>
         <p>مركز مراقبة Barkoul.ma وإدارة العمليات والصلاحيات.</p></section>
-      {isSoleOwner && <section id="owner-accounts" className="admin-section" aria-labelledby="owner-account-control-title">
+      {isSoleOwner && !isOwnerReadOnlyPreview && <section id="owner-accounts" className="admin-section" aria-labelledby="owner-account-control-title">
         <div className="section-heading"><div><p className="eyebrow">صلاحية المالك الحصرية</p><h2 id="owner-account-control-title">حذف حساب نهائياً</h2></div>
           <button className="button button-outline" onClick={()=>void loadOwnerAccounts()} disabled={accountControlBusy}>تحديث الحسابات</button></div>
         <p className="notice notice-warn">هذه الصلاحية تخص مالك المنصة وحده. لا يمكن حذف حسابك أو حسابات الإدارة. الحسابات المرتبطة بشحنات أو رحلات أو مفاوضات أو عمولات تُحمى من الحذف حتى لا تضيع السجلات.</p>
@@ -329,8 +330,8 @@ export default function AdminRoom({
             <p>معرّف الحساب: <bdi>{request.user_id}</bdi></p>
             <p className="muted">{new Date(request.created_at).toLocaleString("ar-MA")}</p>
             <div className="hero-actions">
-              <button className="button button-primary" disabled={busyId!==null} onClick={()=>void reviewRequest(request.id,true)}>{busyId===request.id?"جارٍ التنفيذ…":"اعتماد"}</button>
-              <button className="button button-outline" disabled={busyId!==null} onClick={()=>void reviewRequest(request.id,false)}>رفض</button>
+              <button className="button button-primary" disabled={isOwnerReadOnlyPreview || busyId!==null} onClick={()=>void reviewRequest(request.id,true)}>{busyId===request.id?"جارٍ التنفيذ…":"اعتماد"}</button>
+              <button className="button button-outline" disabled={isOwnerReadOnlyPreview || busyId!==null} onClick={()=>void reviewRequest(request.id,false)}>رفض</button>
             </div>
           </article>)}</div>}
         {actionMessage && <p className="form-message" role="status">{actionMessage}</p>}
@@ -346,8 +347,8 @@ export default function AdminRoom({
             <p className="muted">{new Date(d.uploaded_at).toLocaleString("ar-MA")}</p>
             {d.signed_url&&<a className="button button-light" href={d.signed_url} target="_blank" rel="noopener noreferrer">فتح الوثيقة (رابط مؤقت)</a>}
             {d.review_status==="pending"&&<div className="hero-actions">
-              <button className="button button-primary" disabled={busyId!==null} onClick={()=>void reviewDocument(d.id,"verified")}>اعتماد</button>
-              <button className="button button-outline" disabled={busyId!==null} onClick={()=>void reviewDocument(d.id,"rejected")}>رفض</button>
+              <button className="button button-primary" disabled={isOwnerReadOnlyPreview || busyId!==null} onClick={()=>void reviewDocument(d.id,"verified")}>اعتماد</button>
+              <button className="button button-outline" disabled={isOwnerReadOnlyPreview || busyId!==null} onClick={()=>void reviewDocument(d.id,"rejected")}>رفض</button>
             </div>}
           </article>)}</div>}
       </section>
@@ -387,8 +388,8 @@ export default function AdminRoom({
         {charges.length===0?<p className="empty">لا توجد عمولات مسجلة حالياً.</p>:<div className="admin-grid">{charges.map(ch=><article className="admin-card" key={ch.id}>
           <h2>{Number(ch.amount_mad).toLocaleString("ar-MA")} درهم</h2><p>الرحلة #{ch.trip_id} · {ch.payer_role==="owner"?"صاحب البضاعة":"السائق"}</p>
           <p>الحالة: {ch.status==="due"?"مستحقة":ch.status==="paid"?"تم التحصيل":"معفاة"}</p><p className="muted">الحساب: <bdi>{ch.payer_id}</bdi></p>
-          {ch.status==="due"&&<div className="hero-actions"><button className="button button-primary" disabled={busyId!==null} onClick={()=>void recordCommission(ch.id,"cash")}>تسجيل نقدي</button>
-            <button className="button button-outline" disabled={busyId!==null} onClick={()=>void recordCommission(ch.id,"electronic")}>تسجيل إلكتروني</button></div>}
+          {ch.status==="due"&&<div className="hero-actions"><button className="button button-primary" disabled={isOwnerReadOnlyPreview || busyId!==null} onClick={()=>void recordCommission(ch.id,"cash")}>تسجيل نقدي</button>
+            <button className="button button-outline" disabled={isOwnerReadOnlyPreview || busyId!==null} onClick={()=>void recordCommission(ch.id,"electronic")}>تسجيل إلكتروني</button></div>}
         </article>)}</div>}
         <label>مرجع الدفع الإلكتروني<input value={paymentReference} onChange={e=>setPaymentReference(e.target.value)} maxLength={120} placeholder="أدخل المرجع بعد التحقق من التحويل"/></label>
       </section>
@@ -399,6 +400,7 @@ export default function AdminRoom({
         </article>)}</div>}
       </section>
 
+      {isOwnerReadOnlyPreview && <p className="notice notice-warn" role="status">معاينة غرفة المدير الجديدة متصلة بحساب المالك الأصلي. العرض فقط؛ جميع عمليات الحذف والتعديل والتحصيل معطلة.</p>}
       <p className="admin-footnote">كل قرارات اعتماد الأدوار تمر عبر قاعدة البيانات وتُسجّل في سجل التدقيق.</p>
     </main>
   </div>;
