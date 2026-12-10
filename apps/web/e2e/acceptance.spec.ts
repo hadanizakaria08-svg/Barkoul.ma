@@ -87,8 +87,14 @@ test("does not show the admin-room entry in the public services navigation", asy
   await expect(page.getByRole("link", { name: /غرفة المدير/ })).toHaveCount(0);
 });
 
-test("blocks direct access to the private admin room for signed-out visitors", async ({ page }) => {
+test("retires the legacy admin hash route without opening the owner console", async ({ page }) => {
   await page.goto("/#admin");
+  await expect(page.getByRole("heading", { name: "غرفة المدير" })).toHaveCount(0);
+  await expect(page.getByText("مركز التحكم")).toHaveCount(0);
+});
+
+test("blocks direct access to the new owner console for signed-out visitors", async ({ page }) => {
+  await page.goto("/#owner-console");
   await expect(page.getByRole("heading", { name: "غرفة المدير" })).toBeVisible();
   await expect(page.getByText("سجّل الدخول أولاً", { exact: false })).toBeVisible();
   await expect(page.getByText("مركز التحكم")).toHaveCount(0);
