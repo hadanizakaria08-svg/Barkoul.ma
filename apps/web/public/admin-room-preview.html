@@ -22,7 +22,7 @@ main{padding:18px;min-width:0}.welcome{display:flex;align-items:center;justify-c
 .bottom{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}.vehiclegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.vehicle{border:1px solid #e1eaf3;border-radius:9px;padding:7px;text-align:center}.vehicle img{width:100%;height:54px;object-fit:contain}.vehicle b{font-size:10px;display:block}
 .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.quick a{padding:10px;border-radius:8px;background:#eef6ff;color:#07539c;text-decoration:none;text-align:center;font-size:10px;font-weight:bold}
 .tripdetail{margin-top:8px}.triphead{background:linear-gradient(90deg,#073875,#0c65b4);color:#fff;padding:12px;border-radius:10px;font-weight:bold;font-size:13px}.tripgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}.person,.route,.action{background:#f5f9fd;border:1px solid #e0eaf4;border-radius:10px;padding:11px;min-width:0}.person small,.route small,.action small{display:block;color:#74899e;font-size:10px;margin-bottom:6px}.person b,.route b{font-size:12px;color:#153f6c}.stars{color:#e7a719;margin-top:5px}.contact{display:block;background:#0aa467;color:white;text-decoration:none;text-align:center;padding:8px;border-radius:7px;font-size:10px;margin-top:7px}.action a{display:block;color:#fff;background:#0b69b7;text-decoration:none;padding:8px;border-radius:7px;font-size:10px;text-align:center;margin-top:6px}.action a.green{background:#0b9c60}
-.note{font-size:10px;color:#75889c;margin:8px 0 0}
+.note{font-size:10px;color:#75889c;margin:8px 0 0}.action-link{display:inline-block;margin-top:10px;padding:8px 12px;border-radius:8px;background:#eaf3fc;color:#07539c;text-decoration:none;font-size:11px;font-weight:bold}html{scroll-behavior:smooth}section[id]{scroll-margin-top:14px}
 @media(max-width:950px){.stats{grid-template-columns:repeat(3,1fr)}.columns{grid-template-columns:1fr}.bottom{grid-template-columns:1fr 1fr}.tripgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){header{height:auto;min-height:64px;padding:9px 12px}.brand{font-size:20px}.topinfo{font-size:10px}.layout{display:block}aside{padding:8px} .adminbox{display:none}nav{display:flex;overflow-x:auto;gap:4px}nav a{white-space:nowrap;padding:10px 9px;font-size:10px}main{padding:10px}.welcome h1{font-size:17px}.stats{grid-template-columns:repeat(2,1fr);gap:7px}.stat{min-height:70px;padding:10px}.stat strong{font-size:22px}.bottom{grid-template-columns:1fr}.vehiclegrid{grid-template-columns:repeat(4,1fr)}.tripgrid{grid-template-columns:repeat(2,1fr)}.mapbox img{height:210px}}
 </style></head>
@@ -43,10 +43,13 @@ main{padding:18px;min-width:0}.welcome{display:flex;align-items:center;justify-c
 <section class="panel"><h2>📊 إحصائيات سريعة</h2><div class="quick"><a href="#accounts">إدارة الحسابات</a><a href="#requests">طلبات التفعيل</a><a href="#documents">وثائق السائقين</a><a href="#commissions">العمولات</a></div></section>
 <section class="panel"><h2>◷ آخر العمليات</h2><p class="sub">تظهر العمليات المسجلة بعد ربط البيانات الحقيقية.</p><p class="note">لا توجد بيانات حقيقية معروضة في هذه المعاينة.</p></section></div>
 <section class="panel tripdetail" id="trips"><div class="triphead">🚚 تفاصيل الرحلة · نموذج العرض المعتمد</div><div class="tripgrid">
-<div class="person"><small>السائق</small><b>بيانات السائق</b><div class="stars">★★★★★</div><a class="contact" href="#trips">التواصل مع السائق</a></div>
-<div class="person"><small>صاحب البضاعة</small><b>بيانات صاحب البضاعة</b><div class="stars">★★★★★</div><a class="contact" href="#trips">التواصل مع صاحب البضاعة</a></div>
+<div class="person"><small>السائق</small><b>بيانات السائق</b><div class="stars">★★★★★</div><a class="contact" href="#negotiations">فتح قسم التواصل</a></div>
+<div class="person"><small>صاحب البضاعة</small><b>بيانات صاحب البضاعة</b><div class="stars">★★★★★</div><a class="contact" href="#negotiations">فتح قسم التواصل</a></div>
 <div class="route"><small>مسار الرحلة</small><b>مدينة الانطلاق ← مدينة الوصول</b><p class="note">السعر والحالة وتاريخ الرحلة تظهر بعد ربط البيانات</p></div>
 <div class="action"><small>إجراءات المدير</small><a href="#audit">مراجعة الرحلة</a><a class="green" href="#negotiations">متابعة التواصل</a><a href="#audit">سجل العمليات</a></div>
 </div></section>
 <p class="note">نسخة تصميم للمعاينة فقط: الأرقام والأسماء في هذه الصفحة ليست بيانات حقيقية، ولا تنفذ حذفاً أو تعديلاً على الحسابات.</p>
-</main></div></div></body></html>
+</main></div></div>
+<script>
+(()=>{const links=[...document.querySelectorAll('nav a[href^="#"]')];function mark(){const hash=location.hash||'#home';links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===hash));}links.forEach(a=>a.addEventListener('click',()=>{const target=document.querySelector(a.getAttribute('href'));if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}}));window.addEventListener('hashchange',mark);mark();})();
+</script></body></html>
