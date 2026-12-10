@@ -17,7 +17,7 @@ function Gate({ title, detail, children }: { title: string; detail: string; chil
 
 export default function OwnerConsole(props: OwnerConsoleProps) {
   const { user, profileRole, profileLoading, profileError, onRefreshRole, onSignOut, onSignInWithPasskey, passkeyBusy, passkeyMessage } = props;
-  const enabled = Boolean((user?.id === OWNER_ID || IS_TEST_PREVIEW) && profileRole === "admin" && !profileLoading && !profileError);
+  const enabled = Boolean(user?.id === OWNER_ID && profileRole === "admin" && !profileLoading && !profileError);
   const state = useOwnerConsole(enabled);
   const [paymentRef, setPaymentRef] = useState("");
   const [selectedAccount, setSelectedAccount] = useState("");
@@ -35,7 +35,7 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
   if (profileError) return <Gate title="تعذر التحقق من الصلاحية" detail="تم إيقاف الوصول احتياطياً.">
     <button className="oc-button primary" onClick={onRefreshRole}>إعادة التحقق</button>
   </Gate>;
-  if (user.id !== OWNER_ID && !IS_TEST_PREVIEW) return <Gate title="وصول مرفوض" detail="هذه الغرفة مخصصة لحساب مالك المنصة وحده.">
+  if (user.id !== OWNER_ID) return <Gate title="وصول مرفوض" detail="هذه الغرفة مخصصة لحساب مالك المنصة وحده.">
     <button className="oc-button" onClick={onSignOut}>تسجيل الخروج</button>
   </Gate>;
   if (profileRole !== "admin") return <Gate title="صلاحية المدير غير مثبتة" detail="تم التحقق من الحساب، لكن لم تثبت صلاحية المدير بعد. أعد التحقق قبل عرض لوحة الإدارة.">
@@ -73,7 +73,7 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
           <span>{state.loading ? "جارٍ تحديث البيانات…" : "آخر البيانات المتاحة"}</span>
           <button className="oc-button primary" onClick={() => void state.refresh()} disabled={state.loading}>تحديث شامل</button>
         </div>
-        {IS_TEST_PREVIEW && <p className="oc-alert" role="status">هذه معاينة اختبارية منفصلة عن بيانات الإنتاج. العرض فقط؛ الحذف واعتماد الوثائق وتسجيل العمولات معطلة هنا.</p>}
+        {IS_TEST_PREVIEW && <p className="oc-alert" role="status">معاينة المدير متصلة بحساب المالك الأصلي. العرض فقط؛ جميع عمليات التعديل والحذف والتحصيل معطلة هنا.</p>}
         {state.error && <p className="oc-alert" role="alert">{state.error}</p>}
         {state.message && <p className="oc-message" role="status">{state.message}</p>}
         <section id="oc-overview" className="oc-metrics">
