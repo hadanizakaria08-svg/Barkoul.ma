@@ -32,7 +32,7 @@
     "esbuild": "^0.25.12"
   },
   "dependencies": {
-    "@capacitor/core": "^7.6.10"
+    "@capacitor/core": "^8.6.3"
   },
   "overrides": {
     "cross-spawn": "^7.1.0",
