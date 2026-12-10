@@ -417,7 +417,7 @@ export default function App() {
         } catch {
           // A confirmed session is sufficient to enter the public services area.
         }
-        window.location.assign(role === "admin" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
+        window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
         return;
       }
       setAuthMessage("تم إنشاء الحساب بنجاح، لكن لم يبدأ الدخول بعد. افتح رسالة تأكيد البريد الإلكتروني لإكمال التسجيل. إذا لم تجدها، تحقق من الرسائل غير المرغوب فيها.");
@@ -478,7 +478,7 @@ export default function App() {
       }
       // Passkey sign-in always lands on the services hub. Publishing remains
       // available there through the existing role-aware publish entry point.
-      window.location.assign(role === "admin" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
+      window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "./#owner-console" : role === "owner" ? "?page=publish#publish" : "?page=services");
     } catch (error) {
       setPasskeyMessage(passkeyErrorMessage(error));
     } finally { setPasskeyBusy(false); }
@@ -723,7 +723,7 @@ export default function App() {
               {isPasskeyOriginConfigured() && passkeyStatus === "none" && <button type="button" className="button button-outline" disabled={passkeyBusy || !db} onClick={()=>void registerPasskey()}>{passkeyBusy?"جارٍ التسجيل…":"تفعيل الدخول بالبصمة على هذا الجهاز"}</button>}
               {isPasskeyOriginConfigured() && passkeyStatus === "error" && <div><p className="form-message" role="status">تعذر التحقق من المفاتيح المسجّلة. لم نحذف أو نغيّر أي مفتاح.</p><button type="button" className="button button-outline" onClick={()=>void refreshPasskeyStatus()}>إعادة التحقق</button></div>}
               {authMode === "login" && passkeyMessage && <p className="form-message" role="status">{passkeyMessage}</p>}
-              <a className="button button-primary" href={profileRole === "admin" ? "./#owner-console" : "?page=services"}>{profileRole === "admin" ? "العودة إلى غرفة المدير" : "الدخول إلى الموقع"}</a>
+              <a className="button button-primary" href={user?.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "./#owner-console" : "?page=services"}>{user?.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "العودة إلى غرفة المدير" : "الدخول إلى الموقع"}</a>
             </div> : <>
               <div className="approved-login-heading"><span aria-hidden="true">♙</span><h1 id="entry-account-title">{recoveryMode ? "تعيين كلمة مرور جديدة" : resetMode ? "استعادة كلمة المرور" : authMode === "login" ? "تسجيل الدخول" : "إنشاء حساب جديد"}</h1></div>
               {!recoveryMode && !resetMode && authMode === "signup" && <div className="account-type-picker" role="group" aria-label="نوع الحساب">
