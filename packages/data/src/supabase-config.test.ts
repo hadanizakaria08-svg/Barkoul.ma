@@ -13,7 +13,7 @@ test("uses explicitly supplied Supabase environment values on configured non-pre
 });
 
 test("uses the original production project only on the dedicated owner preview host", () => {
-  const config = resolveSupabaseConfig({}, "fix-admin-preview-console-au.barkoul-ma-3ik.pages.dev");
+  const config = resolveSupabaseConfig({}, "fix-original-owner-readonly.barkoul-ma-3ik.pages.dev");
   assert.equal(config?.url, "https://ajvpinnumhazuyziphwn.supabase.co");
   assert.equal(config?.source, "owner-preview");
   assert.ok(config?.anonKey.startsWith("sb_publishable_"));
