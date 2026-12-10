@@ -284,12 +284,16 @@ export default function AdminRoom({
             <img src={vehiclePhotoFor("شاحنة كبيرة")} alt="إدارة الحسابات" loading="lazy"/>
             <span><strong>الحسابات</strong><small>المستخدمون وطلبات تفعيل الأدوار</small></span><b>فتح القسم ←</b>
           </a>
+          <a className="admin-visual-tile admin-contact-tile" href="#owner-contact-center">
+            <img src={vehiclePhotoFor("شاحنة كبيرة")} alt="مركز التواصل بين الأطراف" loading="lazy"/>
+            <span><strong>التواصل بين الأطراف</strong><small>الزبون وصاحب البضاعة والسائق</small></span><b>فتح مركز التواصل ←</b>
+          </a>
         </div>
       </section>
       <nav className="owner-admin-nav" aria-label="أقسام غرفة المدير">
         <a href="#owner-overview">الرئيسية</a><a href="#owner-accounts">الحسابات</a><a href="#owner-users">المستخدمون</a>
         <a href="#owner-requests">الطلبات</a><a href="#owner-documents">السائقون والوثائق</a><a href="#owner-cargos">الشحنات</a>
-        <a href="#owner-security">مركز الحماية</a><a href="#owner-trips">الرحلات</a><a href="#owner-negotiations">المفاوضات</a><a href="#owner-commissions">العمولات</a><a href="#owner-audit">سجل التدقيق</a>
+        <a href="#owner-security">مركز الحماية</a><a href="#owner-contact-center">التواصل</a><a href="#owner-trips">الرحلات</a><a href="#owner-negotiations">المفاوضات</a><a href="#owner-commissions">العمولات</a><a href="#owner-audit">سجل التدقيق</a>
       </nav>
       <DriverManagement />
       <section id="owner-security" className="admin-section owner-security-center" aria-labelledby="owner-security-title">
@@ -355,6 +359,31 @@ export default function AdminRoom({
           <div className="owner-detail-line"><span>طلبات تفعيل معلقة</span><strong>{requests.length}</strong></div>
           <a className="button button-primary" href="#owner-cargos">فتح سجل الشحنات</a>
         </article>
+      </section>
+      <section id="owner-contact-center" className="admin-section owner-contact-center" aria-labelledby="owner-contact-title">
+        <div className="section-heading">
+          <div><p className="eyebrow">مركز إدارة العلاقات</p><h2 id="owner-contact-title">التواصل بين الأطراف</h2>
+            <p className="muted">من هنا تدير التواصل بين الزبون وصاحب البضاعة والسائق. الاتصال وواتساب يفتحان تطبيقك مباشرة.</p></div>
+          <span className="owner-contact-count">{adminTrips.length} رحلة</span>
+        </div>
+        <div className="owner-contact-intro">
+          <strong>صلاحيات غرفة المدير</strong>
+          <p>اختر الرحلة ثم تواصل مع صاحب البضاعة أو السائق. لا يتم إنشاء محادثة أو إرسال رسالة تلقائياً؛ أنت تختار فتح وسيلة التواصل.</p>
+        </div>
+        {adminTrips.length===0 ? <p className="empty">لا توجد رحلات مرتبطة حالياً. ستظهر هنا جهات الاتصال عند تسجيل الرحلات.</p> :
+          <div className="owner-contact-grid">{adminTrips.map(trip=><article className="owner-contact-card" key={"contact-"+trip.id}>
+            <div className="owner-contact-card-head"><span>رحلة #{trip.id}</span><b>{trip.status}</b></div>
+            <p className="owner-contact-route">{trip.cargo?.origin_city || "—"} <span>←</span> {trip.cargo?.destination_city || "—"}</p>
+            <div className="owner-contact-person"><div><strong>صاحب البضاعة / الزبون</strong><span>{trip.owner?.full_name || "غير متوفر"}</span><bdi>{trip.owner?.phone || "رقم غير متوفر"}</bdi></div>
+              {phoneCallUrl(trip.owner?.phone) && <a className="admin-call-link" href={phoneCallUrl(trip.owner?.phone)!}>📞 اتصال</a>}
+              {whatsappContactUrl(trip.owner?.phone, "مرحباً، نتواصل معك بخصوص رحلتك على Barkoul.ma.") && <a className="admin-whatsapp-link" href={whatsappContactUrl(trip.owner?.phone, "مرحباً، نتواصل معك بخصوص رحلتك على Barkoul.ma.")!} target="_blank" rel="noopener noreferrer">واتساب</a>}
+            </div>
+            <div className="owner-contact-person"><div><strong>السائق</strong><span>{trip.driver?.full_name || "غير متوفر"}</span><bdi>{trip.driver?.phone || "رقم غير متوفر"}</bdi></div>
+              {phoneCallUrl(trip.driver?.phone) && <a className="admin-call-link" href={phoneCallUrl(trip.driver?.phone)!}>📞 اتصال</a>}
+              {whatsappContactUrl(trip.driver?.phone, "مرحباً، نتواصل معك بخصوص رحلتك على Barkoul.ma.") && <a className="admin-whatsapp-link" href={whatsappContactUrl(trip.driver?.phone, "مرحباً، نتواصل معك بخصوص رحلتك على Barkoul.ma.")!} target="_blank" rel="noopener noreferrer">واتساب</a>}
+            </div>
+            <small className="owner-contact-note">السعر المتفق عليه: {trip.agreed_price_mad == null ? "غير محدد" : Number(trip.agreed_price_mad).toLocaleString("ar-MA")+" د.م"}</small>
+          </article>)}</div>}
       </section>
       <section className="owner-owner-controls">
         <div><small>صلاحية المالك الحصرية</small><h2>إدارة الحسابات والأمان</h2><p>حذف الحسابات متاح للمالك الموثق وحده، مع سجل تدقيق وحماية الحسابات المرتبطة بعمليات.</p></div>
