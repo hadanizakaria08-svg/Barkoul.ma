@@ -6,28 +6,34 @@ import "./owner-console.css";
 
 const money = (value: number | null | undefined) => value == null ? "—" : `${Number(value).toLocaleString("ar-MA")} د.م`;
 const date = (value: string) => new Date(value).toLocaleString("ar-MA");
+const OWNER_ID = "a3b23013-76e3-4132-9983-c30230b859b0";
 
 function Gate({ title, detail, children }: { title: string; detail: string; children?: React.ReactNode }) {
   return <main className="oc-gate" dir="rtl"><section><span aria-hidden="true">🔐</span><h1>{title}</h1><p>{detail}</p>{children}</section></main>;
 }
 
 export default function OwnerConsole(props: OwnerConsoleProps) {
-  const { user, profileRole, profileLoading, profileError, onRefreshRole, onSignOut } = props;
-  const enabled = Boolean(user && profileRole === "admin" && !profileLoading && !profileError);
+  const { user, profileRole, profileLoading, profileError, onRefreshRole, onSignOut, onSignInWithPasskey, passkeyBusy, passkeyMessage } = props;
+  const enabled = Boolean(user?.id === OWNER_ID && profileRole === "admin" && !profileLoading && !profileError);
   const state = useOwnerConsole(enabled);
   const [paymentRef, setPaymentRef] = useState("");
   const [selectedAccount, setSelectedAccount] = useState("");
   const [deletePhrase, setDeletePhrase] = useState("");
 
-  if (!user) return <Gate title="غرفة المدير" detail="هذه المنطقة محمية. سجّل الدخول أولاً بحساب المالك عبر البريد الإلكتروني وكلمة المرور.">
+  if (!user) return <Gate title="غرفة المدير" detail="هذه المنطقة محمية. استخدم مفتاح المرور أو سجّل الدخول بحساب المالك.">
     <div className="oc-gate-links">
-      <a className="oc-button primary" href="./#entry-account">تسجيل الدخول</a>
+      <button className="oc-button primary" type="button" onClick={onSignInWithPasskey} disabled={passkeyBusy}>{passkeyBusy ? "جارٍ التحقق بالبصمة…" : "الدخول بالبصمة أو مفتاح المرور"}</button>
+      {passkeyMessage && <p role="status">{passkeyMessage}</p>}
+      <a className="oc-button" href="./#entry-account">الدخول بكلمة المرور</a>
       <a className="oc-button" href="./">العودة إلى المنصة</a>
     </div>
   </Gate>;
   if (profileLoading) return <Gate title="جارٍ التحقق من الصلاحية" detail="لن تظهر البيانات الإدارية قبل اكتمال التحقق." />;
   if (profileError) return <Gate title="تعذر التحقق من الصلاحية" detail="تم إيقاف الوصول احتياطياً.">
     <button className="oc-button primary" onClick={onRefreshRole}>إعادة التحقق</button>
+  </Gate>;
+  if (user.id !== OWNER_ID) return <Gate title="وصول مرفوض" detail="هذه الغرفة مخصصة لحساب مالك المنصة وحده.">
+    <button className="oc-button" onClick={onSignOut}>تسجيل الخروج</button>
   </Gate>;
   if (profileRole !== "admin") return <Gate title="وصول مرفوض" detail="هذه الغرفة مخصصة لحساب المدير الوحيد.">
     <button className="oc-button" onClick={onSignOut}>تسجيل الخروج</button>
