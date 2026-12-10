@@ -230,7 +230,7 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
         <strong>{Number(ch.amount_mad).toLocaleString("ar-MA")} درهم</strong><p>الرحلة #{ch.trip_id} · {ch.payer_role==="owner"?"عمولة صاحب البضاعة":"عمولة السائق"}</p>
         <p className="muted">{ch.status==="paid"?"تم التحصيل":ch.status==="waived"?"معفاة":"مستحقة"}</p></article>)}
     </div>
-    <div className="workspace-block"><h3>رحلاتي</h3>
+    <div className="workspace-block" id="workspace-contact-center"><h3>التواصل بين الأطراف · رحلاتي</h3><p className="muted">هنا تتواصل مع الطرف المرتبط برحلتك بعد الاتفاق، وتتابع حالة النقل والتقييم.</p>
       {trips.length===0?<p className="empty">لا توجد رحلات مرتبطة بحسابك حالياً.</p>:trips.map(t=><article className="cargo-card" key={t.id}>
         <img className="cargo-vehicle-image" src={vehiclePhotoFor(t.cargo?.truck_type)} alt={t.cargo?.truck_type || "مركبة الرحلة"} loading="lazy" decoding="async"/>
         <h3>الرحلة #{t.id}</h3><p>{tripLabels[t.status]??t.status} · {Number(t.agreed_price_mad).toLocaleString("ar-MA")} درهم</p>{role==="owner"&&t.status!=="delivered"&&t.status!=="cancelled"&&<div className="trip-review-panel"><strong>تقييم الرحلة</strong><p className="muted">سيظهر نموذج التقييم هنا مباشرة بعد تأكيد تسليم الشحنة.</p></div>}
