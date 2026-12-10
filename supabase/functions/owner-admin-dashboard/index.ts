@@ -2,38 +2,57 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const OWNER_ID = "a3b23013-76e3-4132-9983-c30230b859b0";
-const cors = {
-  "Access-Control-Allow-Origin": "https://hadanizakaria08-svg.github.io",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Vary": "Origin",
-};
+const ALLOWED_ORIGINS = new Set([
+  "https://hadanizakaria08-svg.github.io",
+  "https://feature-manual-driver-manage.barkoul-ma-3ik.pages.dev",
+  "https://barkoul.ma",
+  "capacitor://localhost",
+  "http://localhost",
+]);
 
-function json(body: unknown, status = 200) {
+function corsHeaders(origin: string | null): HeadersInit {
+  return {
+    ...(origin && ALLOWED_ORIGINS.has(origin)
+      ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" }
+      : {}),
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+  };
+}
+
+function json(body: unknown, status = 200, origin: string | null = null) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...cors, "Content-Type": "application/json; charset=utf-8" },
+    headers: { ...corsHeaders(origin), "Content-Type": "application/json; charset=utf-8" },
   });
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  const origin = req.headers.get("Origin");
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return new Response("Origin not allowed", { status: 403 });
+  }
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { status: 200, headers: corsHeaders(origin) });
+  }
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405, origin);
 
   const authHeader = req.headers.get("Authorization") ?? "";
-  const token = authHeader.replace(/^Bearer\s+/i, "");
-  if (!token || token === authHeader) return json({ error: "Unauthorized" }, 401);
+  const token = authHeader.replace(/^Bearer\\s+/i, "");
+  if (!token || token === authHeader) return json({ error: "Unauthorized" }, 401, origin);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!supabaseUrl || !anonKey || !serviceRoleKey) return json({ error: "Server configuration unavailable" }, 500);
+  if (!supabaseUrl || !anonKey || !serviceRoleKey) {
+    return json({ error: "Server configuration unavailable" }, 500, origin);
+  }
 
   const authClient = createClient(supabaseUrl, anonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data: authData, error: authError } = await authClient.auth.getUser(token);
-  if (authError || authData.user?.id !== OWNER_ID) return json({ error: "Forbidden" }, 403);
+  if (authError || authData.user?.id !== OWNER_ID) return json({ error: "Forbidden" }, 403, origin);
 
   const db = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -54,7 +73,7 @@ Deno.serve(async (req: Request) => {
   const failed = results.find((result) => result.error);
   if (failed?.error) {
     console.error("owner-admin-dashboard query failed", failed.error.message);
-    return json({ error: "تعذر تحميل بيانات لوحة الإدارة بأمان." }, 500);
+    return json({ error: "تعذر تحميل بيانات لوحة الإدارة بأمان." }, 500, origin);
   }
 
   const profileRows = profiles.data ?? [];
@@ -84,5 +103,5 @@ Deno.serve(async (req: Request) => {
     driver_documents: documents.data ?? [],
     role_requests: requests.data ?? [],
     audit_log: audit.data ?? [],
-  });
+  }, 200, origin);
 });
