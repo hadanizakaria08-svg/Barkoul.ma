@@ -12,19 +12,17 @@ function Gate({ title, detail, children }: { title: string; detail: string; chil
 }
 
 export default function OwnerConsole(props: OwnerConsoleProps) {
-  const { user, profileRole, profileLoading, profileError, onRefreshRole, onSignOut, onSignInWithPasskey, passkeyBusy, passkeyMessage } = props;
+  const { user, profileRole, profileLoading, profileError, onRefreshRole, onSignOut } = props;
   const enabled = Boolean(user && profileRole === "admin" && !profileLoading && !profileError);
   const state = useOwnerConsole(enabled);
   const [paymentRef, setPaymentRef] = useState("");
   const [selectedAccount, setSelectedAccount] = useState("");
   const [deletePhrase, setDeletePhrase] = useState("");
 
-  if (!user) return <Gate title="غرفة المدير" detail="هذه المنطقة محمية. سجّل الدخول أولاً بحساب المالك.">
-    <button className="oc-button primary" onClick={onSignInWithPasskey} disabled={passkeyBusy}>{passkeyBusy ? "جارٍ التحقق…" : "الدخول بالبصمة أو مفتاح المرور"}</button>
-    {passkeyMessage && <p role="status">{passkeyMessage}</p>}
+  if (!user) return <Gate title="غرفة المدير" detail="هذه المنطقة محمية. سجّل الدخول أولاً بحساب المالك عبر البريد الإلكتروني وكلمة المرور.">
     <div className="oc-gate-links">
-      <a className="oc-button" href="/">العودة إلى المنصة</a>
-      <a className="oc-button" href="/?page=login">تسجيل الدخول</a>
+      <a className="oc-button primary" href="./#entry-account">الدخول بالبريد وكلمة المرور</a>
+      <a className="oc-button" href="./">العودة إلى المنصة</a>
     </div>
   </Gate>;
   if (profileLoading) return <Gate title="جارٍ التحقق من الصلاحية" detail="لن تظهر البيانات الإدارية قبل اكتمال التحقق." />;
