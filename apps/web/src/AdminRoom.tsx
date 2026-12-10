@@ -62,7 +62,7 @@ export default function AdminRoom({
   const homeLink = <a className="button button-light" href="#">العودة إلى المنصة</a>;
   const loadRequests = useCallback(async () => {
     const db = getSupabase();
-    if (!db || !isSoleOwner || profileRole !== "admin" || isOwnerReadOnlyPreview) return;
+    if (!db || !isSoleOwner || profileRole !== "admin") return;
     setLoadingRequests(true); setRequestError("");
     try {
       const { data, error } = await db.functions.invoke("owner-admin-dashboard", { body: {} });
@@ -74,7 +74,7 @@ export default function AdminRoom({
   }, [isSoleOwner, profileRole]);
 
   const loadAdminData = useCallback(async () => {
-    const db=getSupabase(); if(!db||!isSoleOwner||profileRole!=="admin"||isOwnerReadOnlyPreview)return;
+    const db=getSupabase(); if(!db||!isSoleOwner||profileRole!=="admin")return;
     setAdminDataError("");
     try {
       const { data, error } = await db.functions.invoke("owner-admin-dashboard", { body: {} });
