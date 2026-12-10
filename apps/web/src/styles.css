@@ -1468,3 +1468,26 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .public-contact-button:hover,.public-contact-button:focus-visible{background:linear-gradient(135deg,#0c5da9,#073d76);outline:3px solid #f0b429;outline-offset:2px}
 .entry-topbar .public-contact-button{white-space:nowrap}
 @media(max-width:680px){.entry-topbar .public-contact-button{width:100%;order:3}.approved-services-topbar nav .public-contact-button{grid-column:1/-1;width:100%}}
+
+
+/* Full dashboard layout: right-side navigation, compact command centre, responsive mobile. */
+.admin-shell{min-height:100vh;background:#f3f6fb}
+.admin-topbar{position:sticky;top:0;z-index:30;min-height:68px;padding:10px 24px;background:linear-gradient(105deg,#062b5c,#0756a2);box-shadow:0 4px 18px #092d5526}
+.admin-main{max-width:none;margin:0 236px 0 0;padding:22px 24px 48px}
+.owner-admin-nav{position:fixed;z-index:25;top:82px;right:14px;bottom:14px;width:204px;overflow:auto;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px;margin:0;padding:13px;border:1px solid #d5e1ef;border-radius:16px;background:linear-gradient(180deg,#082f68,#064987);box-shadow:0 10px 28px #082d5926}
+.owner-admin-nav a{justify-content:flex-start;min-height:42px;padding:10px 12px;border-radius:9px;background:#ffffff12;color:#fff;font-size:12px}
+.owner-admin-nav a:hover,.owner-admin-nav a:focus-visible{background:#ffffff28;outline:2px solid #9ed1ff}
+.owner-admin-nav .owner-contact-button{margin-top:auto;background:#0c9b78;color:#fff}
+.owner-dashboard-hero{min-height:164px;border-radius:18px;box-shadow:0 10px 28px #143d700d}
+.owner-panel{border-radius:15px;box-shadow:0 5px 18px #123b690c}
+.owner-cargo-thumb{overflow:hidden}
+.owner-cargo-thumb img{width:100%;height:100%;object-fit:contain}
+@media(max-width:800px){
+ .admin-main{margin:0;padding:14px 12px 32px}
+ .owner-admin-nav{position:static;width:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 14px;padding:9px;background:#083c79}
+ .owner-admin-nav a{justify-content:center;min-height:40px;text-align:center}
+ .owner-admin-nav .owner-contact-button{margin-top:0}
+ .admin-topbar{position:static;padding:12px 14px}
+ .owner-dashboard-hero{grid-template-columns:1fr}
+ .owner-hero-vehicles{height:100px}
+}
