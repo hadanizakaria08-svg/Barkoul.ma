@@ -7,6 +7,9 @@ import "./owner-console.css";
 const money = (value: number | null | undefined) => value == null ? "—" : `${Number(value).toLocaleString("ar-MA")} د.م`;
 const date = (value: string) => new Date(value).toLocaleString("ar-MA");
 const OWNER_ID = "a3b23013-76e3-4132-9983-c30230b859b0";
+const IS_TEST_PREVIEW = typeof window !== "undefined"
+  && window.location.hostname.endsWith(".barkoul-ma-3ik.pages.dev")
+  && window.location.hostname !== "barkoul-ma-3ik.pages.dev";
 
 function Gate({ title, detail, children }: { title: string; detail: string; children?: React.ReactNode }) {
   return <main className="oc-gate" dir="rtl"><section><span aria-hidden="true">🔐</span><h1>{title}</h1><p>{detail}</p>{children}</section></main>;
@@ -14,7 +17,7 @@ function Gate({ title, detail, children }: { title: string; detail: string; chil
 
 export default function OwnerConsole(props: OwnerConsoleProps) {
   const { user, profileRole, profileLoading, profileError, onRefreshRole, onSignOut, onSignInWithPasskey, passkeyBusy, passkeyMessage } = props;
-  const enabled = Boolean(user?.id === OWNER_ID && profileRole === "admin" && !profileLoading && !profileError);
+  const enabled = Boolean((user?.id === OWNER_ID || IS_TEST_PREVIEW) && profileRole === "admin" && !profileLoading && !profileError);
   const state = useOwnerConsole(enabled);
   const [paymentRef, setPaymentRef] = useState("");
   const [selectedAccount, setSelectedAccount] = useState("");
@@ -32,7 +35,7 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
   if (profileError) return <Gate title="تعذر التحقق من الصلاحية" detail="تم إيقاف الوصول احتياطياً.">
     <button className="oc-button primary" onClick={onRefreshRole}>إعادة التحقق</button>
   </Gate>;
-  if (user.id !== OWNER_ID) return <Gate title="وصول مرفوض" detail="هذه الغرفة مخصصة لحساب مالك المنصة وحده.">
+  if (user.id !== OWNER_ID && !IS_TEST_PREVIEW) return <Gate title="وصول مرفوض" detail="هذه الغرفة مخصصة لحساب مالك المنصة وحده.">
     <button className="oc-button" onClick={onSignOut}>تسجيل الخروج</button>
   </Gate>;
   if (profileRole !== "admin") return <Gate title="صلاحية المدير غير مثبتة" detail="تم التحقق من الحساب، لكن لم تثبت صلاحية المدير بعد. أعد التحقق قبل عرض لوحة الإدارة.">
@@ -70,6 +73,7 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
           <span>{state.loading ? "جارٍ تحديث البيانات…" : "آخر البيانات المتاحة"}</span>
           <button className="oc-button primary" onClick={() => void state.refresh()} disabled={state.loading}>تحديث شامل</button>
         </div>
+        {IS_TEST_PREVIEW && <p className="oc-alert" role="status">هذه معاينة اختبارية منفصلة عن بيانات الإنتاج. العرض فقط؛ الحذف واعتماد الوثائق وتسجيل العمولات معطلة هنا.</p>}
         {state.error && <p className="oc-alert" role="alert">{state.error}</p>}
         {state.message && <p className="oc-message" role="status">{state.message}</p>}
         <section id="oc-overview" className="oc-metrics">
@@ -88,7 +92,7 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
               <option value="">اختر حساباً</option>{accounts.map(a=><option key={a.id} value={a.id}>{a.full_name || a.phone || a.id} · {a.role}</option>)}
             </select>
             <input value={deletePhrase} onChange={e=>setDeletePhrase(e.target.value)} placeholder="اكتب: حذف نهائياً"/>
-            <button className="oc-button danger" disabled={!selected || deletePhrase !== "حذف نهائياً" || state.busy}
+            <button className="oc-button danger" disabled={IS_TEST_PREVIEW || !selected || deletePhrase !== "حذف نهائياً" || state.busy}
               onClick={() => { if (selected && window.confirm("هل راجعت ارتباطات الحساب وتريد طلب حذفه نهائياً؟")) { void state.deleteAccount(selected.id); setSelectedAccount(""); setDeletePhrase(""); } }}>حذف الحساب المحدد</button>
           </div>
         </section>
@@ -99,14 +103,14 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
         <section id="oc-requests" className="oc-section">
           <header><div><small>طلبات الأدوار</small><h2>طلبات التفعيل</h2></div><b>{pendingRequests.length}</b></header>
           <div className="oc-grid">{pendingRequests.map(r=><article key={r.id}><h3>{r.requested_role === "driver" ? "طلب تفعيل سائق" : "طلب تفعيل صاحب بضائع"}</h3><p>الحساب: <bdi>{r.user_id}</bdi></p><small>{date(r.created_at)}</small>
-            <div className="oc-actions"><button className="oc-button primary" disabled={state.busy} onClick={()=>void state.approveRole(r.id,true)}>اعتماد</button><button className="oc-button" disabled={state.busy} onClick={()=>void state.approveRole(r.id,false)}>رفض</button></div></article>)}</div>
+            <div className="oc-actions"><button className="oc-button primary" disabled={IS_TEST_PREVIEW || state.busy} onClick={()=>void state.approveRole(r.id,true)}>اعتماد</button><button className="oc-button" disabled={IS_TEST_PREVIEW || state.busy} onClick={()=>void state.approveRole(r.id,false)}>رفض</button></div></article>)}</div>
           {!pendingRequests.length && <p className="oc-empty">لا توجد طلبات معلقة.</p>}
         </section>
         <section id="oc-documents" className="oc-section">
           <header><div><small>التحقق من الهوية المهنية</small><h2>وثائق السائقين</h2></div><b>{snapshot.driver_documents.length}</b></header>
           <div className="oc-grid">{snapshot.driver_documents.map(d=><article key={d.id}><h3>{d.document_type}</h3><p>السائق: <bdi>{d.driver_id}</bdi></p><p>الحالة: {d.review_status}</p><small>{date(d.uploaded_at)}</small>
             {d.signed_url && <a className="oc-link" href={d.signed_url} target="_blank" rel="noopener noreferrer">فتح الوثيقة برابط مؤقت</a>}
-            {d.review_status === "pending" && <div className="oc-actions"><button className="oc-button primary" disabled={state.busy} onClick={()=>void state.reviewDocument(d.id,"verified")}>اعتماد</button><button className="oc-button" disabled={state.busy} onClick={()=>void state.reviewDocument(d.id,"rejected")}>رفض</button></div>}</article>)}</div>
+            {d.review_status === "pending" && <div className="oc-actions"><button className="oc-button primary" disabled={IS_TEST_PREVIEW || state.busy} onClick={()=>void state.reviewDocument(d.id,"verified")}>اعتماد</button><button className="oc-button" disabled={IS_TEST_PREVIEW || state.busy} onClick={()=>void state.reviewDocument(d.id,"rejected")}>رفض</button></div>}</article>)}</div>
           {!snapshot.driver_documents.length && <p className="oc-empty">لا توجد وثائق.</p>}
         </section>
         <section id="oc-cargos" className="oc-section">
@@ -126,7 +130,7 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
           <header><div><small>التحصيل المالي</small><h2>العمولات</h2></div><b>{snapshot.commission_charges.length}</b></header>
           <label className="oc-reference">مرجع الدفع الإلكتروني<input value={paymentRef} onChange={e=>setPaymentRef(e.target.value)} maxLength={120} placeholder="أدخل المرجع بعد التحقق"/></label>
           <div className="oc-grid">{snapshot.commission_charges.map(c=><article key={c.id}><h3>{money(c.amount_mad)}</h3><p>رحلة #{c.trip_id} · {c.payer_role === "owner" ? "صاحب البضاعة" : "السائق"}</p><p>الحالة: {c.status}</p><small>الحساب: <bdi>{c.payer_id}</bdi></small>
-            {c.status === "due" && <div className="oc-actions"><button className="oc-button primary" disabled={state.busy} onClick={()=>void state.recordPayment(c.id,"cash")}>تحصيل نقدي</button><button className="oc-button" disabled={state.busy || !paymentRef.trim()} onClick={()=>void state.recordPayment(c.id,"electronic",paymentRef)}>تحصيل إلكتروني</button></div>}</article>)}</div>
+            {c.status === "due" && <div className="oc-actions"><button className="oc-button primary" disabled={IS_TEST_PREVIEW || state.busy} onClick={()=>void state.recordPayment(c.id,"cash")}>تحصيل نقدي</button><button className="oc-button" disabled={IS_TEST_PREVIEW || state.busy || !paymentRef.trim()} onClick={()=>void state.recordPayment(c.id,"electronic",paymentRef)}>تحصيل إلكتروني</button></div>}</article>)}</div>
         </section>
         <section id="oc-audit" className="oc-section">
           <header><div><small>الأمان والمساءلة</small><h2>سجل التدقيق</h2></div><b>{snapshot.audit_log.length}</b></header>
