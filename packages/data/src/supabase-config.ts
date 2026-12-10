@@ -9,7 +9,7 @@ export type SupabaseConfig = {
   source: "environment" | "owner-preview" | "isolated-preview";
 };
 
-const OWNER_PREVIEW_HOST = "fix-admin-preview-console-au.barkoul-ma-3ik.pages.dev";
+const OWNER_PREVIEW_HOST = "fix-original-owner-readonly.barkoul-ma-3ik.pages.dev";
 const OWNER_PREVIEW_SUPABASE_URL = "https://ajvpinnumhazuyziphwn.supabase.co";
 const OWNER_PREVIEW_PUBLISHABLE_KEY = "sb_publishable_kuEvoxEh2a0AAt8IMS5CWg_5oEO6gKn";
 const TEST_SUPABASE_URL = "https://ptgoviwthscwmefcfmqx.supabase.co";
