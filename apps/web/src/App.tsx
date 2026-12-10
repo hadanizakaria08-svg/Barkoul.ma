@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { canPublishCargo, filterCargos, matchesGoodsCategory, normalizeCargoDraft, TRUCK_TYPES, BUS_TYPES, validateCargoDraft, type Cargo, type CargoDraft, type ProfileRole } from "@barkoul/domain";
 import { getCurrentProfileRole, getSupabase, listOpenCargos, publishCargo } from "@barkoul/data";
-import OwnerConsole from "./owner-console/OwnerConsole";
+import AdminRoom from "./owner-console/OwnerConsole";
 import { vehiclePhotoFor } from "./vehiclePhotos";
 import Workspace from "./Workspace";
 import { meetsBarkoulPasswordPolicy } from "./security/pwned-password";
@@ -593,7 +593,7 @@ export default function App() {
   }
 
   if (adminRoute) {
-    return <OwnerConsole
+    return <AdminRoom
       user={user}
       profileRole={profileRole}
       profileLoading={profileLoading}
