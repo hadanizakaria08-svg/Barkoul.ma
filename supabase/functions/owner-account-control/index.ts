@@ -4,11 +4,24 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const OWNER_ID = "a3b23013-76e3-4132-9983-c30230b859b0";
 const allowedOrigins = new Set([
   "https://hadanizakaria08-svg.github.io",
+  "https://barkoul.ma",
+  "https://www.barkoul.ma",
   "capacitor://localhost",
   "http://localhost",
 ]);
+const isAllowedOrigin = (origin: string): boolean => {
+  if (allowedOrigins.has(origin)) return true;
+  try {
+    const parsed = new URL(origin);
+    return parsed.protocol === "https:" &&
+      parsed.hostname.endsWith(".barkoul-ma-3ik.pages.dev") &&
+      parsed.origin === origin;
+  } catch {
+    return false;
+  }
+};
 const corsHeaders = (origin: string | null): HeadersInit => ({
-  ...(origin && allowedOrigins.has(origin) ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" } : {}),
+  ...(origin && isAllowedOrigin(origin) ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" } : {}),
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Content-Type": "application/json",
@@ -18,7 +31,7 @@ const reply = (status: number, body: Record<string, unknown>, origin: string | n
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("Origin");
-  if (origin && !allowedOrigins.has(origin)) return new Response("Origin not allowed", { status: 403 });
+  if (origin && !isAllowedOrigin(origin)) return new Response("Origin not allowed", { status: 403 });
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(origin) });
   if (req.method !== "POST") return reply(405, { error: "Method not allowed" }, origin);
   const authHeader = req.headers.get("Authorization") ?? "";
