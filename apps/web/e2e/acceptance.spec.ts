@@ -100,6 +100,7 @@ test("keeps the welcome screen focused on the approved roles, full Morocco map a
   await expect(page.locator(".approved-map-attribution")).toBeHidden();
   await expect(page.locator(".barkoul-mock-title")).toContainText("ربط أصحاب البضائع بسائقي الشاحنات");
   await expect(page.locator(".approved-entry-footer")).toContainText("contact.barkoul@gmail.com");
+  await expect(page.locator(".barkoul-email-disclaimer")).toContainText("لا تربط Barkoul.ma أي صفة");
   await expect(page.locator(".approved-entry-footer a[href^='mailto:']")).toHaveAttribute("href", "mailto:contact.barkoul@gmail.com");
 });
 
