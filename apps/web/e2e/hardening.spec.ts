@@ -33,6 +33,7 @@ test("keeps the signed-out administrator gate usable on narrow screens", async (
 
 test("allows choosing a driver or customer role and switching between signup and login", async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("link", { name: /تسجيل الدخول/ }).click();
   await page.getByRole("button", { name: /أنا سائق/ }).click();
   await expect(page.getByRole("heading", { name: "إنشاء حساب جديد" })).toBeVisible();
   await expect(page.getByLabel("الاسم الكامل")).toBeVisible();
