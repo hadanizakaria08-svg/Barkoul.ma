@@ -693,12 +693,6 @@ export default function App() {
       <main className="approved-entry-main">
         <section className="approved-entry-hero" aria-labelledby="entry-title">
           <div className="approved-entry-visual">
-            <img className="approved-entry-desert-photo" src="https://live.staticflickr.com/65535/49342229727_3cd9df6a50_o.jpg" alt="كثبان عرق الشبي في الصحراء المغربية" loading="eager" decoding="async" referrerPolicy="no-referrer" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Erg_Chebbi,_Sahara_Desert_Morocco.jpg";}}/>
-            <div className="approved-entry-map">
-              <div className="approved-map-art">
-                <MoroccoMark/>
-              </div>
-            </div>
             <div className="approved-entry-vehicles">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg" alt="شاحنات كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg" alt="شاحنة صغيرة إيسوزو NPR-HD" fetchPriority="high"/>
