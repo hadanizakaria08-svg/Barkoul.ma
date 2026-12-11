@@ -1841,3 +1841,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     width:62px!important;height:48px!important;max-width:62px!important;max-height:48px!important;
   }
 }
+
+
+/* User-approved revision: show the complete Morocco map and the official contact email. */
+.barkoul-mock-hero .approved-entry-map{
+  display:flex!important;position:relative!important;inset:auto!important;
+  width:100%!important;height:clamp(150px,24vw,230px)!important;
+  margin:0 auto 8px!important;align-items:center!important;justify-content:center!important;
+  z-index:5!important;
+}
+.barkoul-mock-hero .approved-entry-map .morocco-mark{
+  display:block!important;width:auto!important;height:100%!important;
+  max-width:min(100%,280px)!important;max-height:100%!important;
+  object-fit:contain!important;filter:none!important;
+}
+.barkoul-mock-hero .approved-entry-visual{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-start!important;gap:10px!important;
+}
+.barkoul-visible-email{
+  grid-column:1/-1!important;margin:4px 0!important;text-align:center!important;
+  color:#083d80!important;font-size:13px!important;font-weight:800!important;
+  direction:rtl!important;
+}
+.barkoul-visible-email a{color:#0759b9!important;text-decoration:underline!important}
+@media(max-width:600px){
+  .barkoul-mock-hero .approved-entry-map{height:160px!important;margin:0 auto 5px!important}
+  .barkoul-mock-hero .approved-entry-map .morocco-mark{max-width:190px!important}
+  .barkoul-visible-email{font-size:11px!important}
+}
