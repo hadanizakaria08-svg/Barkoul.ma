@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { loadAllRows } from "./pagination.ts";
+
+test("loads every page and preserves order without truncating at 500 rows", async () => {
+  const calls: Array<[number, number]> = [];
+  const rows = Array.from({ length: 1_205 }, (_, id) => ({ id }));
+  const result = await loadAllRows(async (from, to) => {
+    calls.push([from, to]);
+    return { data: rows.slice(from, to + 1), error: null };
+  });
+  assert.equal(result.error, null);
+  assert.equal(result.data?.length, 1_205);
+  assert.deepEqual(result.data?.[0], { id: 0 });
+  assert.deepEqual(result.data?.at(-1), { id: 1_204 });
+  assert.deepEqual(calls, [[0, 499], [500, 999], [1_000, 1_499]]);
+});
+
+test("stops after a short final page", async () => {
+  const calls: number[] = [];
+  const result = await loadAllRows(async (from) => {
+    calls.push(from);
+    return { data: from === 0 ? [1, 2] : [], error: null };
+  }, 3);
+  assert.deepEqual(result.data, [1, 2]);
+  assert.deepEqual(calls, [0]);
+});
+
+test("propagates page errors without returning a partial success", async () => {
+  const result = await loadAllRows(async (from) => from === 0
+    ? { data: [1, 2], error: null }
+    : { data: null, error: { message: "permission denied" } }, 2);
+  assert.equal(result.data, null);
+  assert.deepEqual(result.error, { message: "permission denied" });
+});
+
+test("rejects invalid page sizes", async () => {
+  await assert.rejects(() => loadAllRows(async () => ({ data: [], error: null }), 0), RangeError);
+});
