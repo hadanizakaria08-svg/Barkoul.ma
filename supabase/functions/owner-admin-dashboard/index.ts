@@ -2,6 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 import { isAllowedOwnerDashboardOrigin, ownerDashboardJsonResponse, ownerDashboardPreflightResponse } from "./cors.ts";
+import { loadAllRows } from "./pagination.ts";
 
 const OWNER_ID = "a3b23013-76e3-4132-9983-c30230b859b0";
 
@@ -36,15 +37,17 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
+  const page = <T,>(load: (from: number, to: number) => Promise<{ data: T[] | null; error: { message: string } | null }>) =>
+    loadAllRows(load, 500);
   const [profiles, cargos, trips, negotiations, charges, documents, requests, audit] = await Promise.all([
-    db.from("profiles").select("id,full_name,phone,role,created_at").order("created_at", { ascending: false }).limit(500),
-    db.from("cargos").select("id,title,origin_city,destination_city,goods_type,weight_text,truck_type,loading_date,offered_price_mad,notes,status,created_at,owner_id").order("created_at", { ascending: false }).limit(500),
-    db.from("trips").select("id,cargo_id,owner_id,driver_id,agreed_price_mad,status,last_latitude,last_longitude,location_updated_at,created_at").order("created_at", { ascending: false }).limit(500),
-    db.from("negotiations").select("id,cargo_id,proposer_id,proposed_price_mad,message,status,created_at").order("created_at", { ascending: false }).limit(500),
-    db.from("commission_charges").select("id,trip_id,payer_id,payer_role,amount_mad,status,payment_method,payment_reference,paid_at,created_at").order("created_at", { ascending: false }).limit(500),
-    db.from("driver_documents").select("id,driver_id,document_type,storage_path,review_status,uploaded_at").order("uploaded_at", { ascending: false }).limit(500),
-    db.from("profile_role_requests").select("id,user_id,requested_role,status,created_at,reviewed_at,reviewed_by").order("created_at", { ascending: false }).limit(500),
-    db.from("admin_audit_log").select("id,admin_id,action,target_table,target_id,created_at").order("created_at", { ascending: false }).limit(200),
+    page((from, to) => db.from("profiles").select("id,full_name,phone,role,created_at").order("created_at", { ascending: false }).range(from, to)),
+    page((from, to) => db.from("cargos").select("id,title,origin_city,destination_city,goods_type,weight_text,truck_type,loading_date,offered_price_mad,notes,status,created_at,owner_id").order("created_at", { ascending: false }).range(from, to)),
+    page((from, to) => db.from("trips").select("id,cargo_id,owner_id,driver_id,agreed_price_mad,status,last_latitude,last_longitude,location_updated_at,created_at").order("created_at", { ascending: false }).range(from, to)),
+    page((from, to) => db.from("negotiations").select("id,cargo_id,proposer_id,proposed_price_mad,message,status,created_at").order("created_at", { ascending: false }).range(from, to)),
+    page((from, to) => db.from("commission_charges").select("id,trip_id,payer_id,payer_role,amount_mad,status,payment_method,payment_reference,paid_at,created_at").order("created_at", { ascending: false }).range(from, to)),
+    page((from, to) => db.from("driver_documents").select("id,driver_id,document_type,storage_path,review_status,uploaded_at").order("uploaded_at", { ascending: false }).range(from, to)),
+    page((from, to) => db.from("profile_role_requests").select("id,user_id,requested_role,status,created_at,reviewed_at,reviewed_by").order("created_at", { ascending: false }).range(from, to)),
+    page((from, to) => db.from("admin_audit_log").select("id,admin_id,action,target_table,target_id,created_at").order("created_at", { ascending: false }).range(from, to)),
   ]);
 
   const results = [profiles, cargos, trips, negotiations, charges, documents, requests, audit];
