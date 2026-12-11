@@ -11,7 +11,7 @@
     "dev": "npm run dev --workspace @barkoul/web",
     "build": "npm run build --workspace @barkoul/web",
     "typecheck": "npm run typecheck --workspace @barkoul/web",
-    "test": "npm run test --workspace @barkoul/domain && tsx --test apps/web/src/admin-session.test.ts apps/web/src/driver-document-upload.test.ts apps/web/src/optional-schema.test.ts apps/web/src/workspace-session.test.ts apps/web/src/security/pwned-password.test.ts supabase/functions/owner-admin-dashboard/cors.test.ts && node --test scripts/service-worker.test.mjs scripts/security-migrations.test.mjs scripts/rpc-contracts.test.mjs scripts/version-at-least.test.mjs",
+    "test": "npm run test --workspace @barkoul/domain && tsx --test apps/web/src/admin-session.test.ts apps/web/src/driver-document-upload.test.ts apps/web/src/optional-schema.test.ts apps/web/src/workspace-session.test.ts apps/web/src/security/pwned-password.test.ts supabase/functions/owner-admin-dashboard/cors.test.ts supabase/functions/owner-admin-dashboard/pagination.test.ts && node --test scripts/service-worker.test.mjs scripts/security-migrations.test.mjs scripts/rpc-contracts.test.mjs scripts/version-at-least.test.mjs",
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm test && npm run build",
     "security:runtime-deps": "node scripts/check-runtime-dependency-boundary.mjs",
