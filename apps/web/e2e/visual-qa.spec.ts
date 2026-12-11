@@ -55,7 +55,7 @@ test("welcome hero keeps the approved brand and three real vehicle photos clear 
         (image as HTMLImageElement).decode().catch(() => undefined)
       ));
     });
-    await expect(page.locator(".approved-entry-map")).toBeHidden();
+    await expect(page.locator(".approved-entry-map")).toBeVisible();
     const visual = await page.locator(".approved-entry-visual").boundingBox();
     const brand = await page.locator(".barkoul-mock-title").boundingBox();
     const vehicles = await page.locator(".approved-entry-vehicles").boundingBox();
