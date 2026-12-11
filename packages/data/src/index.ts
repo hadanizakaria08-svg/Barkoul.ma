@@ -5,8 +5,8 @@ import { buildCargoInsertPayload, canPublishCargo, type Cargo, type CargoDraft, 
 let client: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient | null {
-  // Explicit build configuration wins. Cloudflare branch previews may use only
-  // the isolated Barkoul-test project; unknown/custom domains fail closed.
+  // Explicit build configuration wins. The dedicated owner preview resolves
+  // to the production auth project; unknown/custom domains fail closed.
   const hostname = typeof window !== "undefined" ? window.location.hostname : "";
   const config = resolveSupabaseConfig({
     VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL as string | undefined,
