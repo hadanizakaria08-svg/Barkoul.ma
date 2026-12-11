@@ -696,8 +696,16 @@ export default function App() {
             <div className="approved-entry-map">
               <div className="approved-map-art">
                 <MoroccoMark/>
+                <span className="approved-city-point" style={{left:"38%",top:"8%"}}>طنجة</span>
+                <span className="approved-city-point" style={{left:"34%",top:"21%"}}>الرباط</span>
+                <span className="approved-city-point" style={{left:"18%",top:"29%"}}>الدار البيضاء</span>
+                <span className="approved-city-point" style={{left:"61%",top:"25%"}}>فاس</span>
+                <span className="approved-city-point" style={{left:"35%",top:"45%"}}>مراكش</span>
+                <span className="approved-city-point" style={{left:"25%",top:"59%"}}>أكادير</span>
+                <span className="approved-city-point" style={{left:"39%",top:"78%"}}>العيون</span>
+                <span className="approved-city-point" style={{left:"46%",top:"92%"}}>الداخلة</span>
               </div>
-              <span>خريطة المغرب كاملة</span>
+              <span>خريطة المغرب ومدنه</span>
             </div>
             <div className="approved-entry-vehicles">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg" alt="شاحنات كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
@@ -747,7 +755,7 @@ export default function App() {
         </section>
         <a className="approved-guest-entry" href="?page=services">تصفح خدمات الموقع كزائر <span>←</span></a>
       </main>
-      <footer className="approved-entry-footer"><span>♧ دعم فني ومساعدة</span><span>✓ أمان وموثوقية</span><span>♧ سهولة في الاستخدام</span><span>▣ نقل سريع ومضمون</span><strong>Barkoul.ma — نقل آمن، تجارتك في أمان</strong><details className="approved-map-attribution"><summary>مصادر الصور وحقوق الاستخدام</summary><span>مصدر خريطة المغرب: <a href="https://commons.wikimedia.org/wiki/File:Morocco_full_map.svg" target="_blank" rel="noreferrer">Vegeta228</a> · <a href="https://commons.wikimedia.org/wiki/File:Moscow,_Hyundai_PorterII,_July_2025_02.jpg" target="_blank" rel="noreferrer">Hyundai Porter II (2025)</a> · <a href="https://commons.wikimedia.org/wiki/File:2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White,_front_left,_2026-05-09.jpg" target="_blank" rel="noreferrer">Isuzu NPR-HD 2024 — Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Irizar_i6.jpg" target="_blank" rel="noreferrer">Irizar i6 con chasis Volvo — Jaime Collado Roldán (CC BY-SA 3.0)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></span></details></footer>
+      <footer className="approved-entry-footer"><span>♧ دعم فني ومساعدة</span><span>✓ أمان وموثوقية</span><span>♧ سهولة في الاستخدام</span><span>▣ نقل سريع ومضمون</span><strong>Barkoul.ma — نقل آمن، تجارتك في أمان</strong><details className="approved-map-attribution"><summary>مصادر الصور وحقوق الاستخدام</summary><span>مصدر صورة الصحراء المغربية: <a href="https://commons.wikimedia.org/wiki/File:Erg_Chebbi,_Sahara_Desert_Morocco.jpg" target="_blank" rel="noreferrer">كثبان عرق الشبي – cattan2011 (CC BY 2.0)</a> · مصدر خريطة المغرب: <a href="https://commons.wikimedia.org/wiki/File:Morocco_full_map.svg" target="_blank" rel="noreferrer">Vegeta228</a> · <a href="https://commons.wikimedia.org/wiki/File:Moscow,_Hyundai_PorterII,_July_2025_02.jpg" target="_blank" rel="noreferrer">Hyundai Porter II (2025)</a> · <a href="https://commons.wikimedia.org/wiki/File:2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White,_front_left,_2026-05-09.jpg" target="_blank" rel="noreferrer">Isuzu NPR-HD 2024 — Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Irizar_i6.jpg" target="_blank" rel="noreferrer">Irizar i6 con chasis Volvo — Jaime Collado Roldán (CC BY-SA 3.0)</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></span></details></footer>
     </div>;
   }
 
