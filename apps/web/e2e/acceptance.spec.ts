@@ -13,7 +13,8 @@ test("renders the approved Arabic RTL welcome screen with role choices and three
   await expect(page.getByRole("button", { name: /أنا سائق/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /أنا زبون/ })).toBeVisible();
   await expect(page.locator("#entry-account")).toBeVisible();
-  await expect(page.locator(".approved-entry-map")).toBeHidden();
+  await expect(page.locator(".approved-entry-map")).toBeVisible();
+  await expect(page.locator(".approved-entry-map img")).toHaveAttribute("alt", "خريطة المغرب كاملة بحدوده الجنوبية");
 });
 
 test("opens the separate services and publishing routes without exposing the cargo form to guests", async ({ page }) => {
@@ -90,11 +91,12 @@ test("blocks direct access to the private admin room for signed-out visitors", a
   await expect(page.getByRole("button", { name: "تسجيل الخروج" })).toHaveCount(0);
 });
 
-test("keeps the welcome screen focused on the approved roles and vehicle photos without a map", async ({ page }) => {
+test("keeps the welcome screen focused on the approved roles, full Morocco map and vehicle photos", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".account-type-option")).toHaveCount(2);
   await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
-  await expect(page.locator(".approved-entry-map")).toBeHidden();
+  await expect(page.locator(".approved-entry-map")).toBeVisible();
+  await expect(page.locator(".approved-entry-map img")).toHaveAttribute("src", /Morocco_full_map/);
   await expect(page.locator(".approved-map-attribution")).toBeHidden();
   await expect(page.locator(".barkoul-mock-title")).toContainText("ربط أصحاب البضائع بسائقي الشاحنات");
   await expect(page.locator(".approved-entry-footer")).toContainText("contact.barkoul@gmail.com");
@@ -132,7 +134,7 @@ test("keeps the clean welcome visual free of the removed map and shows all three
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await expect(page.locator(".approved-entry-map, .morocco-mark")).toHaveCount(0);
+    await expect(page.locator(".approved-entry-map, .morocco-mark")).toBeVisible();
     const visual = await page.locator(".approved-entry-visual").boundingBox();
     const brand = await page.locator(".barkoul-mock-title").boundingBox();
     const vehicles = await page.locator(".approved-entry-vehicles").boundingBox();
