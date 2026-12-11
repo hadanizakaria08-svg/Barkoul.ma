@@ -693,18 +693,18 @@ export default function App() {
       <main className="approved-entry-main">
         <section className="approved-entry-hero" aria-labelledby="entry-title">
           <div className="approved-entry-visual">
-            <img className="approved-entry-desert-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Erg_Chebbi,_Sahara_Desert_Morocco.jpg?width=640" alt="كثبان عرق الشبي في الصحراء المغربية" loading="eager" decoding="async"/>
+            <img className="approved-entry-desert-photo" src="https://live.staticflickr.com/65535/49342229727_3cd9df6a50_o.jpg" alt="كثبان عرق الشبي في الصحراء المغربية" loading="eager" decoding="async" referrerPolicy="no-referrer" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Erg_Chebbi,_Sahara_Desert_Morocco.jpg";}}/>
             <div className="approved-entry-map">
               <div className="approved-map-art">
                 <MoroccoMark/>
-                <span className="approved-city-point" style={{left:"38%",top:"8%"}}>طنجة</span>
-                <span className="approved-city-point" style={{left:"34%",top:"21%"}}>الرباط</span>
-                <span className="approved-city-point" style={{left:"18%",top:"29%"}}>الدار البيضاء</span>
-                <span className="approved-city-point" style={{left:"61%",top:"25%"}}>فاس</span>
-                <span className="approved-city-point" style={{left:"35%",top:"45%"}}>مراكش</span>
-                <span className="approved-city-point" style={{left:"25%",top:"59%"}}>أكادير</span>
-                <span className="approved-city-point" style={{left:"39%",top:"78%"}}>العيون</span>
-                <span className="approved-city-point" style={{left:"46%",top:"92%"}}>الداخلة</span>
+                <span className="approved-city-point" style={{left:"66%",top:"10%"}}><b>طنجة</b></span>
+                <span className="approved-city-point" style={{left:"61%",top:"24%"}}><b>الرباط</b></span>
+                <span className="approved-city-point" style={{left:"57%",top:"28%"}}><b>الدار البيضاء</b></span>
+                <span className="approved-city-point" style={{left:"72%",top:"23%"}}><b>فاس</b></span>
+                <span className="approved-city-point" style={{left:"53%",top:"40%"}}><b>مراكش</b></span>
+                <span className="approved-city-point" style={{left:"45%",top:"49%"}}><b>أكادير</b></span>
+                <span className="approved-city-point" style={{left:"29%",top:"68%"}}><b>العيون</b></span>
+                <span className="approved-city-point" style={{left:"22%",top:"84%"}}><b>الداخلة</b></span>
               </div>
               <span>خريطة المغرب ومدنه</span>
             </div>
