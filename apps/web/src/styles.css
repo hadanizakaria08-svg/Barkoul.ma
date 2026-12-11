@@ -1296,3 +1296,66 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .approved-entry-brand .approved-entry-bus-photo{width:112px;height:72px}
   .account-type-option .account-role-photo{width:60px;height:50px}
 }
+
+
+/* 2026-12-11: compact reception imagery to preserve the interface and controls. */
+.approved-entry-brand .approved-entry-bus-photo{
+  width:76px !important;
+  height:46px !important;
+  max-width:22vw;
+  object-fit:contain !important;
+  padding:2px;
+  border-width:1px;
+  border-radius:8px;
+  box-shadow:none;
+  background:#ffffffb8;
+}
+.account-type-option{
+  min-height:88px !important;
+  padding:7px 6px !important;
+  gap:4px !important;
+}
+.account-type-option .account-role-photo{
+  width:46px !important;
+  height:34px !important;
+  max-width:100%;
+  padding:1px;
+  border-radius:6px;
+  object-fit:contain !important;
+}
+.approved-entry-vehicles{
+  height:24% !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  align-items:center !important;
+  gap:6px !important;
+  padding:0 9px 9px !important;
+}
+.approved-entry-vehicles img,
+.approved-entry-vehicles img+img{
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  max-height:none !important;
+  padding:3px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  border:1px solid #d8e6f2;
+  border-radius:9px !important;
+  background:#ffffffd9;
+  box-shadow:0 2px 7px #062b5b12;
+}
+@media(max-width:900px){
+  .approved-entry-vehicles{height:22% !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:5px !important}
+  .approved-entry-vehicles img,.approved-entry-vehicles img+img{object-fit:contain !important}
+}
+@media(max-width:600px){
+  .approved-entry-visual{min-height:440px !important}
+  .approved-entry-brand{gap:4px !important;padding:8px 12px 0 !important}
+  .approved-entry-brand .approved-entry-bus-photo{width:60px !important;height:36px !important}
+  .approved-entry-brand strong{font-size:clamp(30px,8vw,38px) !important}
+  .approved-entry-brand b{font-size:12px !important;line-height:1.4 !important}
+  .approved-entry-vehicles{height:21% !important;gap:4px !important;padding:0 6px 6px !important}
+  .approved-entry-vehicles img,.approved-entry-vehicles img+img{padding:2px !important;border-radius:7px !important}
+  .account-type-option{min-height:78px !important;padding:6px 4px !important}
+  .account-type-option .account-role-photo{width:40px !important;height:29px !important}
+}
