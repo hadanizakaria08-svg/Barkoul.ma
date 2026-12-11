@@ -1814,3 +1814,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .barkoul-footer-contact,.barkoul-footer-services{font-size:12px;padding:10px 4px}
  .barkoul-mock-footer>strong{font-size:11px;padding:12px 4px;margin:0 -10px -10px}
 }
+
+
+/* Keep the brand suffix readable on the light welcome header. */
+.approved-entry-topbar .home-brand .brand-word>span{color:#005a9c}
