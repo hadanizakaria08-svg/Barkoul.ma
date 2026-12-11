@@ -1377,3 +1377,27 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     height:36px;
   }
 }
+
+
+/* 2026-12-11: make the real bus a tiny title mark, not a standalone header image. */
+.entry-topbar .entry-topbar-bus-photo{
+  width:32px !important;
+  height:22px !important;
+  max-width:32px !important;
+  max-height:22px !important;
+  object-fit:contain !important;
+  padding:0 !important;
+  margin-inline-end:5px !important;
+  border:0 !important;
+  border-radius:4px !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+@media(max-width:640px){
+  .entry-topbar .entry-topbar-bus-photo{
+    width:27px !important;
+    height:19px !important;
+    max-width:27px !important;
+    max-height:19px !important;
+  }
+}
