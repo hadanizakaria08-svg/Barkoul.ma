@@ -1526,3 +1526,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-trip-actions>a{background:#0c9b60}
 @media(max-width:1050px){.owner-trip-focus-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.owner-trip-focus{padding:11px}.owner-trip-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-trip-route,.owner-trip-actions{grid-column:1/-1}.owner-trip-vehicle img{height:90px}}
+
+
+/* Barkoul welcome preview on main: compact, image-led role selection. */
+.account-type-picker .account-type-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.account-type-picker .account-type-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:132px;padding:12px;border:1px solid #b9d3ef;border-radius:16px;background:#f7fbff;color:#123d70}
+.account-type-picker .account-role-photo{display:block;width:min(100%,116px);height:64px;object-fit:contain;border-radius:6px}
+.account-type-picker .account-type-option strong{font-weight:900}
+.barkoul-visible-email{margin:8px 0 2px;text-align:center;color:#083d80;font-size:13px;font-weight:800;direction:rtl}
+.barkoul-visible-email a{color:#0759b9;text-decoration:underline}
+.barkoul-email-disclaimer{max-width:760px;margin:4px auto 8px;padding:7px 12px;border:1px solid #d7e2f0;border-radius:8px;background:#f5f8fc;color:#263b55;text-align:center;font-size:12px;line-height:1.7;direction:rtl}
+@media(max-width:600px){
+ .account-type-picker .account-type-options{gap:7px}
+ .account-type-picker .account-type-option{min-height:108px;padding:7px;border-radius:12px;gap:5px}
+ .account-type-picker .account-role-photo{width:82px;height:48px}
+ .barkoul-visible-email{font-size:11px}
+ .barkoul-email-disclaimer{font-size:10px;padding:6px 8px}
+}
