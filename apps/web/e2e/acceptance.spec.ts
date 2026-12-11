@@ -102,7 +102,8 @@ test("keeps the welcome screen focused on the approved roles, full Morocco map a
   await expect(page.locator(".approved-entry-footer")).toContainText("contact.barkoul@gmail.com");
   await expect(page.locator(".barkoul-email-disclaimer")).toContainText("لا تربط Barkoul.ma أي صفة");
   await expect(page.locator(".approved-entry-footer a[href^='mailto:']")).toHaveCount(2);
-  await expect(page.locator(".approved-entry-footer a[href^='mailto:']")).toHaveAttribute("href", "mailto:contact.barkoul@gmail.com");
+  await expect(page.locator(".approved-entry-footer a[href^='mailto:']").first()).toHaveAttribute("href", "mailto:contact.barkoul@gmail.com");
+  await expect(page.locator(".approved-entry-footer a[href^='mailto:']").nth(1)).toHaveAttribute("href", "mailto:contact.barkoul@gmail.com");
 });
 
 test("vehicle subtype choices always include a visible photo and update the route filter", async ({ page }) => {
