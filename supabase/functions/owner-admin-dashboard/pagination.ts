@@ -1,0 +1,24 @@
+export type PageResult<T> = {
+  data: T[] | null;
+  error: { message: string } | null;
+};
+
+/** Load a complete ordered result in bounded pages instead of silently truncating at one limit. */
+export async function loadAllRows<T>(
+  loadPage: (from: number, to: number) => Promise<PageResult<T>>,
+  pageSize = 500,
+): Promise<PageResult<T>> {
+  if (!Number.isInteger(pageSize) || pageSize < 1) {
+    throw new RangeError("pageSize must be a positive integer");
+  }
+
+  const rows: T[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const page = await loadPage(from, from + pageSize - 1);
+    if (page.error) return { data: null, error: page.error };
+    const items = page.data ?? [];
+    rows.push(...items);
+    if (items.length < pageSize) break;
+  }
+  return { data: rows, error: null };
+}
