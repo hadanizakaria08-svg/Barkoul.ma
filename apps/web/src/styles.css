@@ -1643,3 +1643,28 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .approved-entry-desert-photo{left:2% !important;top:17% !important;width:53% !important;height:55% !important}
   .approved-entry-map{top:15% !important;right:2% !important;width:41% !important;height:58% !important}
 }
+
+
+/* 2026-12-11: final compact image sizing for the reception screen. */
+.approved-entry-brand .approved-entry-bus-photo{
+  width:28px !important;height:19px !important;max-width:28px !important;max-height:19px !important;
+  object-fit:contain !important;padding:0 !important;margin-inline-end:4px !important;
+}
+.account-type-option .account-role-photo{
+  width:34px !important;height:25px !important;max-width:34px !important;max-height:25px !important;
+  object-fit:contain !important;padding:0 !important;border-radius:4px !important;
+}
+.account-type-option{min-height:70px !important;padding:5px 4px !important;gap:3px !important}
+.approved-entry-vehicles{height:19% !important;gap:5px !important;padding:0 8px 8px !important}
+.approved-entry-vehicles img,.approved-entry-vehicles img+img{
+  width:100% !important;height:100% !important;max-height:none !important;min-width:0 !important;
+  object-fit:contain !important;object-position:center !important;padding:2px !important;
+}
+@media(max-width:600px){
+  .approved-entry-visual{min-height:420px !important}
+  .approved-entry-brand .approved-entry-bus-photo{width:25px !important;height:17px !important;max-width:25px !important;max-height:17px !important}
+  .account-type-option{min-height:66px !important;padding:4px 3px !important}
+  .account-type-option .account-role-photo{width:30px !important;height:22px !important;max-width:30px !important;max-height:22px !important}
+  .approved-entry-vehicles{height:18% !important;gap:4px !important;padding:0 6px 6px !important}
+  .approved-entry-vehicles img,.approved-entry-vehicles img+img{padding:1px !important;border-radius:6px !important}
+}
