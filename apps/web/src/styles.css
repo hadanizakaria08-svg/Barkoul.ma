@@ -1616,3 +1616,30 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   }
   .approved-map-art{width:clamp(105px,34vw,132px) !important;height:clamp(180px,55vw,220px) !important}
 }
+
+
+/* 2026-12-11: keep the large Sahara photo and the Morocco map visibly side by side. */
+.approved-entry-desert-photo{
+  left:3% !important; right:auto !important; top:8% !important;
+  width:57% !important; height:66% !important;
+  object-fit:cover !important; object-position:center 54% !important;
+}
+.approved-entry-map{
+  position:absolute !important; top:7% !important; right:3% !important; left:auto !important;
+  width:34% !important; height:68% !important; margin:0 !important;
+  display:flex !important; align-items:center !important; justify-content:center !important;
+}
+.approved-map-art{width:100% !important;height:100% !important;display:flex !important;align-items:center !important;justify-content:center !important}
+.approved-map-art .morocco-mark{
+  display:block !important; width:100% !important; height:100% !important;
+  max-width:100% !important; max-height:100% !important; object-fit:contain !important;
+}
+@media(max-width:900px){
+  .approved-entry-desert-photo{left:2% !important;top:15% !important;width:55% !important;height:59% !important}
+  .approved-entry-map{position:absolute !important;top:12% !important;right:2% !important;left:auto !important;width:39% !important;height:63% !important;margin:0 !important;align-self:auto !important}
+  .approved-map-art{width:100% !important;height:100% !important}
+}
+@media(max-width:420px){
+  .approved-entry-desert-photo{left:2% !important;top:17% !important;width:53% !important;height:55% !important}
+  .approved-entry-map{top:15% !important;right:2% !important;width:41% !important;height:58% !important}
+}
