@@ -1818,3 +1818,26 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
 /* Keep the brand suffix readable on the light welcome header. */
 .approved-entry-topbar .home-brand .brand-word>span{color:#005a9c}
+
+
+/* Preview polish: restore readable brand and real role photos at the approved compact sizes. */
+.barkoul-header-brand .brand-word,
+.barkoul-header-brand .brand-word>span{
+  color:#0b3d73!important;
+}
+.barkoul-header-brand .entry-topbar-bus-photo{
+  width:64px!important;height:44px!important;max-width:64px!important;max-height:44px!important;
+  object-fit:cover!important;object-position:center!important;border-radius:7px!important;
+}
+.barkoul-mock-role-picker .account-role-photo{
+  width:78px!important;height:62px!important;max-width:78px!important;max-height:62px!important;
+  object-fit:contain!important;padding:2px!important;
+}
+@media(max-width:600px){
+  .barkoul-header-brand .entry-topbar-bus-photo{
+    width:48px!important;height:34px!important;max-width:48px!important;max-height:34px!important;
+  }
+  .barkoul-mock-role-picker .account-role-photo{
+    width:62px!important;height:48px!important;max-width:62px!important;max-height:48px!important;
+  }
+}
