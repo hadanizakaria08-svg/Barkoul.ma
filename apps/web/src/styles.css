@@ -1668,3 +1668,65 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .approved-entry-vehicles{height:18% !important;gap:4px !important;padding:0 6px 6px !important}
   .approved-entry-vehicles img,.approved-entry-vehicles img+img{padding:1px !important;border-radius:6px !important}
 }
+
+
+/* 2026-12-11: approved clean reception preview — no map or desert image. */
+.approved-entry-map,
+.approved-entry-desert-photo,
+.approved-map-art,
+.approved-entry-footer .approved-map-attribution{display:none!important}
+.approved-entry-visual{
+  min-height:500px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  gap:0!important;
+  background:linear-gradient(155deg,#f7fbff 0%,#ffffff 58%,#edf6fd 100%)!important;
+}
+.approved-entry-brand{
+  order:0!important;
+  align-self:center!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:24px 18px 0!important;
+  justify-items:center!important;
+  text-align:center!important;
+}
+.approved-entry-vehicles{
+  order:2!important;
+  position:relative!important;
+  inset:auto!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:center!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0 12px 12px!important;
+  gap:8px!important;
+}
+.approved-entry-vehicles img,
+.approved-entry-vehicles img+img{
+  display:block!important;
+  width:100%!important;
+  height:clamp(92px,16vw,150px)!important;
+  min-width:0!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:4px!important;
+  border:1px solid #d8e6f2!important;
+  border-radius:10px!important;
+  background:#fff!important;
+}
+@media(max-width:600px){
+  .approved-entry-visual{min-height:420px!important}
+  .approved-entry-brand{padding:18px 12px 0!important}
+  .approved-entry-brand strong{font-size:clamp(32px,8vw,40px)!important}
+  .approved-entry-brand b{font-size:12px!important;line-height:1.5!important}
+  .approved-entry-vehicles{padding:0 7px 8px!important;gap:4px!important}
+  .approved-entry-vehicles img,
+  .approved-entry-vehicles img+img{height:clamp(74px,22vw,96px)!important;padding:2px!important;border-radius:7px!important}
+}
