@@ -1546,3 +1546,73 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .approved-map-art .approved-city-point{font-size:6.5px !important;max-width:54px !important}
   .approved-map-art .approved-city-point:before{width:5px !important;height:5px !important}
 }
+
+
+/* 2026-12-11: clean Morocco silhouette and give the Sahara photo the full open space beside it. */
+.approved-entry-desert-photo{
+  position:absolute !important;
+  left:3% !important;
+  right:auto !important;
+  top:8% !important;
+  width:56% !important;
+  height:68% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:cover !important;
+  object-position:center 54% !important;
+  border:4px solid #fff !important;
+  border-radius:18px !important;
+  box-shadow:0 10px 28px #69451f35 !important;
+  z-index:2 !important;
+}
+.approved-entry-map{
+  position:absolute !important;
+  top:5% !important;
+  right:3% !important;
+  left:auto !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  z-index:4 !important;
+}
+.approved-map-art{
+  width:clamp(135px,20vw,220px) !important;
+  height:clamp(235px,38vw,365px) !important;
+}
+.approved-map-art .morocco-mark{
+  width:100% !important;
+  height:100% !important;
+  filter:brightness(0) saturate(100%) invert(18%) sepia(94%) saturate(6041%) hue-rotate(352deg) brightness(93%) contrast(112%) drop-shadow(0 5px 7px #6f101044) !important;
+}
+.approved-map-art .approved-city-point{display:none !important}
+@media(max-width:900px){
+  .approved-entry-visual{min-height:440px !important}
+  .approved-entry-desert-photo{
+    left:2% !important;
+    top:15% !important;
+    width:53% !important;
+    height:61% !important;
+    border-width:3px !important;
+    border-radius:13px !important;
+  }
+  .approved-entry-map{
+    position:absolute !important;
+    top:5% !important;
+    right:2% !important;
+    left:auto !important;
+    margin:0 !important;
+  }
+  .approved-map-art{
+    width:clamp(112px,35vw,158px) !important;
+    height:clamp(190px,57vw,250px) !important;
+  }
+}
+@media(max-width:420px){
+  .approved-entry-desert-photo{
+    left:2% !important;
+    top:17% !important;
+    width:52% !important;
+    height:57% !important;
+  }
+  .approved-map-art{width:clamp(105px,34vw,132px) !important;height:clamp(180px,55vw,220px) !important}
+}
