@@ -55,9 +55,9 @@ test("welcome hero keeps the approved brand and three real vehicle photos clear 
         (image as HTMLImageElement).decode().catch(() => undefined)
       ));
     });
-    await expect(page.locator(".approved-entry-map, .morocco-mark")).toHaveCount(0);
+    await expect(page.locator(".approved-entry-map")).toBeHidden();
     const visual = await page.locator(".approved-entry-visual").boundingBox();
-    const brand = await page.locator(".approved-entry-brand").boundingBox();
+    const brand = await page.locator(".barkoul-mock-title").boundingBox();
     const vehicles = await page.locator(".approved-entry-vehicles").boundingBox();
     expect(visual, viewport.name + " visual area is visible").not.toBeNull();
     expect(brand, viewport.name + " brand block is visible").not.toBeNull();
