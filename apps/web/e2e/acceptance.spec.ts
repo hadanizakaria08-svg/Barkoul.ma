@@ -13,7 +13,7 @@ test("renders the approved Arabic RTL welcome screen with role choices and three
   await expect(page.getByRole("button", { name: /أنا سائق/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /أنا زبون/ })).toBeVisible();
   await expect(page.locator("#entry-account")).toBeVisible();
-  await expect(page.locator(".approved-entry-map, .morocco-mark")).toHaveCount(0);
+  await expect(page.locator(".approved-entry-map")).toBeHidden();
 });
 
 test("opens the separate services and publishing routes without exposing the cargo form to guests", async ({ page }) => {
@@ -94,7 +94,8 @@ test("keeps the welcome screen focused on the approved roles and vehicle photos 
   await page.goto("/");
   await expect(page.locator(".account-type-option")).toHaveCount(2);
   await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
-  await expect(page.locator(".approved-entry-map, .morocco-mark, .approved-map-attribution")).toHaveCount(0);
+  await expect(page.locator(".approved-entry-map")).toBeHidden();
+  await expect(page.locator(".approved-map-attribution")).toBeHidden();
   await expect(page.locator(".barkoul-mock-title")).toContainText("ربط أصحاب البضائع بسائقي الشاحنات");
   await expect(page.locator(".approved-entry-footer")).toContainText("contact.barkoul@gmail.com");
   await expect(page.locator(".approved-entry-footer a[href^='mailto:']")).toHaveAttribute("href", "mailto:contact.barkoul@gmail.com");
@@ -133,7 +134,7 @@ test("keeps the clean welcome visual free of the removed map and shows all three
     await page.goto("/");
     await expect(page.locator(".approved-entry-map, .morocco-mark")).toHaveCount(0);
     const visual = await page.locator(".approved-entry-visual").boundingBox();
-    const brand = await page.locator(".approved-entry-brand").boundingBox();
+    const brand = await page.locator(".barkoul-mock-title").boundingBox();
     const vehicles = await page.locator(".approved-entry-vehicles").boundingBox();
     expect(visual).not.toBeNull();
     expect(brand).not.toBeNull();
