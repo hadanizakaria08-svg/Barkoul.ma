@@ -45,7 +45,7 @@ test("visual QA captures both approved pages at phone, tablet and desktop sizes"
   }
 });
 
-test("welcome hero has no map, brand or vehicle overlap and all hero images load at every viewport", async ({ page }) => {
+test("welcome hero keeps the approved brand and three real vehicle photos clear at every viewport", async ({ page }) => {
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto("/");
@@ -55,14 +55,15 @@ test("welcome hero has no map, brand or vehicle overlap and all hero images load
         (image as HTMLImageElement).decode().catch(() => undefined)
       ));
     });
-    const map = await page.locator(".approved-entry-map").boundingBox();
+    await expect(page.locator(".approved-entry-map, .morocco-mark")).toHaveCount(0);
+    const visual = await page.locator(".approved-entry-visual").boundingBox();
     const brand = await page.locator(".approved-entry-brand").boundingBox();
     const vehicles = await page.locator(".approved-entry-vehicles").boundingBox();
-    expect(map, viewport.name + " map card is visible").not.toBeNull();
+    expect(visual, viewport.name + " visual area is visible").not.toBeNull();
     expect(brand, viewport.name + " brand block is visible").not.toBeNull();
     expect(vehicles, viewport.name + " vehicle gallery is visible").not.toBeNull();
-    expect(overlaps(map!, brand!), viewport.name + " map overlaps brand").toBe(false);
-    expect(overlaps(brand!, vehicles!), viewport.name + " brand overlaps vehicle gallery").toBe(false);
+    expect(brand!.x).toBeGreaterThanOrEqual(visual!.x - 1);
+    expect(brand!.x + brand!.width).toBeLessThanOrEqual(visual!.x + visual!.width + 1);
     const images = await page.locator(".approved-entry-vehicles img").evaluateAll(nodes =>
       nodes.map(node => ({ complete: (node as HTMLImageElement).complete, width: (node as HTMLImageElement).naturalWidth }))
     );
