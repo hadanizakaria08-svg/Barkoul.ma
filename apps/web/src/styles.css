@@ -1401,3 +1401,80 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     max-height:19px !important;
   }
 }
+
+
+/* Sahara image and named city points on the entry map — compact, responsive, no layout overlap. */
+.approved-entry-desert-photo{
+  position:absolute;
+  z-index:2;
+  left:4%;
+  top:9%;
+  display:block;
+  width:clamp(145px,20vw,225px);
+  height:clamp(100px,14vw,145px);
+  object-fit:cover;
+  object-position:center 55%;
+  border:4px solid #fff;
+  border-radius:16px;
+  box-shadow:0 8px 22px #69451f2b;
+}
+.approved-map-art .approved-city-point{
+  position:absolute;
+  z-index:6;
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  max-width:78px;
+  padding:2px 5px;
+  border:1px solid #fff;
+  border-radius:10px;
+  background:#fff;
+  color:#a31520;
+  box-shadow:0 1px 4px #54101845;
+  font-size:clamp(7px,.65vw,9px);
+  font-weight:950;
+  line-height:1.25;
+  white-space:nowrap;
+  transform:translate(-50%,-50%);
+}
+.approved-map-art .approved-city-point:before{
+  content:"";
+  width:5px;
+  height:5px;
+  flex:0 0 5px;
+  border:1px solid #fff;
+  border-radius:50%;
+  background:#a80e1a;
+  box-shadow:0 0 0 1px #a80e1a;
+}
+@media(max-width:900px){
+  .approved-entry-desert-photo{
+    left:3%;
+    top:18px;
+    width:clamp(112px,30vw,145px);
+    height:clamp(82px,22vw,108px);
+    border-width:3px;
+    border-radius:12px;
+  }
+  .approved-map-art .approved-city-point{
+    max-width:68px;
+    padding:1px 3px;
+    gap:2px;
+    font-size:7px;
+  }
+  .approved-map-art .approved-city-point:before{width:4px;height:4px;flex-basis:4px}
+}
+@media(max-width:420px){
+  .approved-entry-desert-photo{
+    top:20px;
+    left:2%;
+    width:clamp(105px,30vw,124px);
+    height:78px;
+    border-width:2px;
+  }
+  .approved-map-art .approved-city-point{
+    max-width:58px;
+    padding:1px 2px;
+    font-size:6.5px;
+  }
+}
