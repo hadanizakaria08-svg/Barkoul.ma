@@ -1,7 +1,7 @@
 name: Barkoul CI
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "fix/home-layout-social-links-2026-12-08"]
   push:
     branches: [main, "rebuild/**"]
 permissions:
