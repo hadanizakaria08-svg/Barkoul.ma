@@ -705,7 +705,7 @@ export default function App() {
               <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg" alt="حافلة Irizar Volvo لنقل الركاب" fetchPriority="high"/>
             </div>
             <div className="approved-entry-brand">
-              <BrandTruck/><strong>Barkoul<span>.ma</span></strong>
+              <img className="approved-entry-bus-photo" src="https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg" alt="حافلة حقيقية فوق اسم Barkoul.ma" loading="eager"/><strong>Barkoul<span>.ma</span></strong>
               <b>ربط أصحاب البضائع بسائقي الشاحنات</b>
             </div>
           </div>
@@ -723,8 +723,8 @@ export default function App() {
               {!recoveryMode && !resetMode && <div className="account-type-picker" role="group" aria-label="نوع الحساب">
                 <h2>قبل المتابعة، اختر نوع حسابك</h2>
                 <div className="account-type-options">
-                  <button type="button" className={selectedAccountType==="driver"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="driver"} onClick={()=>{setSelectedAccountType("driver");setAuthMode("signup");setAuthMessage("");}}><span aria-hidden="true">🚚</span><strong>أنا سائق</strong><small>أستقبل طلبات نقل الشحنات</small></button>
-                  <button type="button" className={selectedAccountType==="customer"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="customer"} onClick={()=>{setSelectedAccountType("customer");setAuthMode("signup");setAuthMessage("");}}><span aria-hidden="true">👤</span><strong>أنا زبون</strong><small>أطلب خدمة النقل وأتابع طلبي</small></button>
+                  <button type="button" className={selectedAccountType==="driver"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="driver"} onClick={()=>{setSelectedAccountType("driver");setAuthMode("signup");setAuthMessage("");}}><img className="account-role-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg" alt="" aria-hidden="true" loading="lazy"/><strong>أنا سائق</strong><small>أستقبل طلبات نقل الشحنات</small></button>
+                  <button type="button" className={selectedAccountType==="customer"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="customer"} onClick={()=>{setSelectedAccountType("customer");setAuthMode("signup");setAuthMessage("");}}><img className="account-role-photo" src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Cardboard_box.jpg" alt="" aria-hidden="true" loading="lazy"/><strong>أنا زبون</strong><small>أطلب خدمة النقل وأتابع طلبي</small></button>
                   
                 </div>
                 {!selectedAccountType && <p className="account-type-hint">اختر نوع الحساب للمتابعة.</p>}
