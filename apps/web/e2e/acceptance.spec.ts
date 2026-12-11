@@ -101,6 +101,7 @@ test("keeps the welcome screen focused on the approved roles, full Morocco map a
   await expect(page.locator(".barkoul-mock-title")).toContainText("ربط أصحاب البضائع بسائقي الشاحنات");
   await expect(page.locator(".approved-entry-footer")).toContainText("contact.barkoul@gmail.com");
   await expect(page.locator(".barkoul-email-disclaimer")).toContainText("لا تربط Barkoul.ma أي صفة");
+  await expect(page.locator(".approved-entry-footer a[href^='mailto:']")).toHaveCount(2);
   await expect(page.locator(".approved-entry-footer a[href^='mailto:']")).toHaveAttribute("href", "mailto:contact.barkoul@gmail.com");
 });
 
@@ -131,11 +132,11 @@ test("services screen passes automated WCAG 2.2 AA checks", async ({ page }) => 
   expect(results.violations).toEqual([]);
 });
 
-test("keeps the clean welcome visual free of the removed map and shows all three vehicle photos", async ({ page }) => {
+test("keeps the welcome visual map and all three vehicle photos visible", async ({ page }) => {
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await expect(page.locator(".approved-entry-map, .morocco-mark")).toBeVisible();
+    await expect(page.locator(".approved-entry-map")).toBeVisible();
     const visual = await page.locator(".approved-entry-visual").boundingBox();
     const brand = await page.locator(".barkoul-mock-title").boundingBox();
     const vehicles = await page.locator(".approved-entry-vehicles").boundingBox();
