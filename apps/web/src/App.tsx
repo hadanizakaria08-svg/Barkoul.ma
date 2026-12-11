@@ -697,16 +697,7 @@ export default function App() {
             <div className="approved-entry-map">
               <div className="approved-map-art">
                 <MoroccoMark/>
-                <span className="approved-city-point" style={{left:"66%",top:"10%"}}><b>طنجة</b></span>
-                <span className="approved-city-point" style={{left:"61%",top:"24%"}}><b>الرباط</b></span>
-                <span className="approved-city-point" style={{left:"57%",top:"28%"}}><b>الدار البيضاء</b></span>
-                <span className="approved-city-point" style={{left:"72%",top:"23%"}}><b>فاس</b></span>
-                <span className="approved-city-point" style={{left:"53%",top:"40%"}}><b>مراكش</b></span>
-                <span className="approved-city-point" style={{left:"45%",top:"49%"}}><b>أكادير</b></span>
-                <span className="approved-city-point" style={{left:"29%",top:"68%"}}><b>العيون</b></span>
-                <span className="approved-city-point" style={{left:"22%",top:"84%"}}><b>الداخلة</b></span>
               </div>
-              <span>خريطة المغرب ومدنه</span>
             </div>
             <div className="approved-entry-vehicles">
               <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg" alt="شاحنات كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
