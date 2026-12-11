@@ -693,6 +693,7 @@ export default function App() {
       <main className="approved-entry-main">
         <section className="approved-entry-hero" aria-labelledby="entry-title">
           <div className="approved-entry-visual">
+            <img className="approved-entry-desert-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Erg_Chebbi,_Sahara_Desert_Morocco.jpg?width=640" alt="كثبان عرق الشبي في الصحراء المغربية" loading="eager" decoding="async"/>
             <div className="approved-entry-map">
               <div className="approved-map-art">
                 <MoroccoMark/>
