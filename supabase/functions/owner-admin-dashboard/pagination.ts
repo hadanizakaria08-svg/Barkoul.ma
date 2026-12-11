@@ -5,7 +5,7 @@ export type PageResult<T> = {
 
 /** Load a complete ordered result in bounded pages instead of silently truncating at one limit. */
 export async function loadAllRows<T>(
-  loadPage: (from: number, to: number) => Promise<PageResult<T>>,
+  loadPage: (from: number, to: number) => PromiseLike<PageResult<T>>,
   pageSize = 500,
 ): Promise<PageResult<T>> {
   if (!Number.isInteger(pageSize) || pageSize < 1) {
