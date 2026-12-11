@@ -1526,3 +1526,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-trip-actions>a{background:#0c9b60}
 @media(max-width:1050px){.owner-trip-focus-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.owner-trip-focus{padding:11px}.owner-trip-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-trip-route,.owner-trip-actions{grid-column:1/-1}.owner-trip-vehicle img{height:90px}}
+
+
+/* Preview-only: enlarge the complete Morocco map without cropping or distortion. */
+.approved-map-art{width:clamp(155px,19vw,225px);height:clamp(255px,34vw,360px)}
+@media(max-width:900px){
+  .approved-map-art{width:clamp(155px,42vw,215px);height:clamp(265px,72vw,350px)}
+}
+@media(max-width:560px){
+  .approved-map-art{width:clamp(150px,46vw,205px);height:clamp(255px,78vw,330px)}
+}
