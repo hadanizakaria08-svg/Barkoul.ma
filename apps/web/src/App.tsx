@@ -202,7 +202,7 @@ export default function App() {
   const [profileError, setProfileError] = useState("");
   const [roleRequest, setRoleRequest] = useState<{id:number;requested_role:"driver"|"owner";status:"pending"|"approved"|"rejected"} | null>(null);
   const [roleRequestMessage, setRoleRequestMessage] = useState("");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(() => isIsolatedPreviewHost() ? "hadanizakaria08@gmail.com" : "");
   const [fullName, setFullName] = useState("");
   const [password, setPassword] = useState("");
   const [authMode, setAuthMode] = useState<"login"|"signup">(() => !isIsolatedPreviewHost() && new URLSearchParams(window.location.search).get("join") === "1" ? "signup" : "login");
