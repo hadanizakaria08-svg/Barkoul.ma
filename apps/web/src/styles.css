@@ -1359,3 +1359,21 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .account-type-option{min-height:78px !important;padding:6px 4px !important}
   .account-type-option .account-role-photo{width:40px !important;height:29px !important}
 }
+
+
+/* Real bus photo in the very top header of the entry screen */
+.entry-topbar .entry-topbar-bus-photo{
+  display:block;
+  width:76px;
+  height:46px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:8px;
+  flex:0 0 auto;
+}
+@media(max-width:640px){
+  .entry-topbar .entry-topbar-bus-photo{
+    width:58px;
+    height:36px;
+  }
+}
