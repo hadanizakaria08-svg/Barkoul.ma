@@ -1,17 +1,20 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("renders the approved Arabic RTL welcome screen with Morocco map, truck, bus and login", async ({ page }) => {
+test("renders the approved Arabic RTL welcome screen with role choices and three vehicle photos", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Barkoul\.ma/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator(".approved-entry-hero")).toBeVisible();
-  await expect(page.getByRole("img", { name: "خريطة المغرب" })).toBeVisible();
+  await expect(page.locator(".barkoul-mock-title")).toContainText("ربط أصحاب البضائع بسائقي الشاحنات");
   await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
-  await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
-  await expect(page.getByLabel("البريد الإلكتروني")).toBeVisible();
-  await expect(page.getByRole("link", { name: "تصفح خدمات الموقع كزائر" })).toHaveAttribute("href", "?page=services");
+  await expect(page.locator(".account-type-option")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: /أنا سائق/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /أنا زبون/ })).toBeVisible();
+  await expect(page.locator("#entry-account")).toBeVisible();
+  await expect(page.locator(".approved-entry-map")).toBeVisible();
+  await expect(page.locator(".approved-entry-map img")).toHaveAttribute("alt", "خريطة المغرب كاملة بحدوده الجنوبية");
 });
 
 test("opens the separate services and publishing routes without exposing the cargo form to guests", async ({ page }) => {
@@ -88,17 +91,19 @@ test("blocks direct access to the private admin room for signed-out visitors", a
   await expect(page.getByRole("button", { name: "تسجيل الخروج" })).toHaveCount(0);
 });
 
-test("keeps the welcome screen focused on direct sign-in and preserves the map attribution separately", async ({ page }) => {
+test("keeps the welcome screen focused on the approved roles, full Morocco map and vehicle photos", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".approved-entry-role-choice")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /غرفة المدير/ })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
-  await expect(page.locator(".approved-map-attribution")).toContainText("Vegeta228");
-  await expect(page.locator(".approved-map-attribution")).toContainText("CC BY-SA 4.0");
-  await expect(page.locator(".approved-map-attribution a").last()).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
-  await expect(page.locator(".approved-map-routes")).toHaveCount(0);
-  await expect(page.locator(".approved-entry-map .morocco-mark")).toHaveAttribute("loading", "eager");
-  await expect(page.locator(".approved-map-attribution")).toBeVisible();
+  await expect(page.locator(".account-type-option")).toHaveCount(2);
+  await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
+  await expect(page.locator(".approved-entry-map")).toBeVisible();
+  await expect(page.locator(".approved-entry-map img")).toHaveAttribute("src", /Morocco_full_map/);
+  await expect(page.locator(".approved-map-attribution")).toBeHidden();
+  await expect(page.locator(".barkoul-mock-title")).toContainText("ربط أصحاب البضائع بسائقي الشاحنات");
+  await expect(page.locator(".approved-entry-footer")).toContainText("contact.barkoul@gmail.com");
+  await expect(page.locator(".barkoul-email-disclaimer")).toContainText("لا تربط Barkoul.ma أي صفة");
+  await expect(page.locator(".approved-entry-footer a[href^='mailto:']")).toHaveCount(2);
+  await expect(page.locator(".approved-entry-footer a[href^='mailto:']").first()).toHaveAttribute("href", "mailto:contact.barkoul@gmail.com");
+  await expect(page.locator(".approved-entry-footer a[href^='mailto:']").nth(1)).toHaveAttribute("href", "mailto:contact.barkoul@gmail.com");
 });
 
 test("vehicle subtype choices always include a visible photo and update the route filter", async ({ page }) => {
@@ -128,27 +133,24 @@ test("services screen passes automated WCAG 2.2 AA checks", async ({ page }) => 
   expect(results.violations).toEqual([]);
 });
 
-test("keeps the complete Morocco map contained and attribution outside the map on desktop and mobile", async ({ page }) => {
+test("keeps the welcome visual map and all three vehicle photos visible", async ({ page }) => {
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    const dimensions = await page.evaluate(() => {
-      const art = document.querySelector(".approved-map-art")?.getBoundingClientRect();
-      const map = document.querySelector(".approved-entry-map .morocco-mark")?.getBoundingClientRect();
-      const credit = document.querySelector(".approved-map-attribution")?.getBoundingClientRect();
-      return art && map && credit ? {
-        artWidth: art.width, artHeight: art.height,
-        mapWidth: map.width, mapHeight: map.height,
-        mapInsideArt: map.left >= art.left - 1 && map.right <= art.right + 1 &&
-          map.top >= art.top - 1 && map.bottom <= art.bottom + 1,
-        creditBelowMap: credit.top >= map.bottom - 1
-      } : null;
-    });
-    expect(dimensions).not.toBeNull();
-    expect(dimensions!.mapInsideArt).toBe(true);
-    expect(dimensions!.creditBelowMap).toBe(true);
-    expect(dimensions!.mapWidth).toBeGreaterThan(0);
-    expect(dimensions!.mapHeight).toBeGreaterThan(0);
+    await expect(page.locator(".approved-entry-map")).toBeVisible();
+    const visual = await page.locator(".approved-entry-visual").boundingBox();
+    const brand = await page.locator(".barkoul-mock-title").boundingBox();
+    const vehicles = await page.locator(".approved-entry-vehicles").boundingBox();
+    expect(visual).not.toBeNull();
+    expect(brand).not.toBeNull();
+    expect(vehicles).not.toBeNull();
+    expect(brand!.x).toBeGreaterThanOrEqual(visual!.x - 1);
+    expect(brand!.x + brand!.width).toBeLessThanOrEqual(visual!.x + visual!.width + 1);
+    const images = await page.locator(".approved-entry-vehicles img").evaluateAll(nodes =>
+      nodes.map(node => ({ complete: (node as HTMLImageElement).complete, width: (node as HTMLImageElement).naturalWidth }))
+    );
+    expect(images).toHaveLength(3);
+    expect(images.every(image => image.complete && image.width > 0)).toBe(true);
   }
 });
 

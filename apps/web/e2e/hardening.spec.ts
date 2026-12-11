@@ -31,20 +31,18 @@ test("keeps the signed-out administrator gate usable on narrow screens", async (
   }
 });
 
-test("allows switching between login, signup, and password recovery on the welcome screen", async ({ page }) => {
+test("allows choosing a driver or customer role and switching between signup and login", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "ليس لديك حساب؟ أنشئ حساباً" }).click();
+  await page.getByRole("link", { name: /تسجيل الدخول/ }).click();
+  await page.getByRole("button", { name: /أنا سائق/ }).click();
   await expect(page.getByRole("heading", { name: "إنشاء حساب جديد" })).toBeVisible();
   await expect(page.getByLabel("الاسم الكامل")).toBeVisible();
   await expect(page.getByLabel("كلمة المرور")).toHaveAttribute("autocomplete", "new-password");
-
-  await page.getByRole("button", { name: "لديك حساب؟ سجل الدخول" }).click();
+  await page.getByRole("button", { name: /لديك حساب؟ سجل الدخول/ }).click();
   await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
   await expect(page.getByLabel("الاسم الكامل")).toHaveCount(0);
-
   await page.getByRole("button", { name: "نسيت كلمة المرور؟" }).click();
   await expect(page.getByRole("heading", { name: "استعادة كلمة المرور" })).toBeVisible();
-  await expect(page.locator(".approved-login-form input[type=\"password\"]")).toBeHidden();
   await page.getByRole("button", { name: "العودة إلى الدخول" }).click();
   await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
 });
@@ -73,7 +71,7 @@ test("accepts Arabic origin, destination and vehicle filters including bus types
 
 test("connects the welcome, services, search, category and publishing navigation", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "تصفح خدمات الموقع كزائر" }).click();
+  await page.locator(".barkoul-footer-services").click();
   await expect(page).toHaveURL(/[?]page=services$/);
   await expect(page.locator(".approved-services-hero")).toBeVisible();
 

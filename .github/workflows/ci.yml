@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main, "fix/home-layout-social-links-2026-12-08"]
   push:
-    branches: [main, "rebuild/**"]
+    branches: [main, "rebuild/**", "fix/three-vehicle-photos-compact-2026-12-11"]
 permissions:
   contents: read
 jobs:
