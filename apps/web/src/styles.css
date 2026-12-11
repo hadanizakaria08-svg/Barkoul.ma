@@ -1269,3 +1269,30 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .approved-entry-vehicles{height:30% !important;gap:5px !important;padding:0 7px 7px !important;}
   .approved-entry-vehicles img,.approved-entry-vehicles img+img{height:100% !important;padding:3px !important;border-radius:8px !important;}
 }
+
+
+/* 2026-12-11: real reception photos requested by the owner; preserve existing layout and actions. */
+.approved-entry-brand .approved-entry-bus-photo{
+  display:block;
+  width:clamp(112px,18vw,168px);
+  height:clamp(72px,11vw,104px);
+  object-fit:cover;
+  object-position:center;
+  border:3px solid #fff;
+  border-radius:14px;
+  box-shadow:0 8px 20px #062b5b25;
+}
+.account-type-option .account-role-photo{
+  display:block;
+  width:clamp(64px,8vw,82px);
+  height:clamp(54px,7vw,68px);
+  object-fit:contain;
+  object-position:center;
+  padding:3px;
+  border-radius:10px;
+  background:#f2f8fd;
+}
+@media(max-width:560px){
+  .approved-entry-brand .approved-entry-bus-photo{width:112px;height:72px}
+  .account-type-option .account-role-photo{width:60px;height:50px}
+}
