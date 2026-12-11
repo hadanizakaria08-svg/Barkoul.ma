@@ -5,6 +5,7 @@ import AdminRoom from "./AdminRoom";
 import { vehiclePhotoFor } from "./vehiclePhotos";
 import Workspace from "./Workspace";
 import { meetsBarkoulPasswordPolicy } from "./security/pwned-password";
+import { BARKOUL_REFRESH_EVENT, installRuntimeSelfHealing } from "./security/runtime-self-healing";
 import { authErrorMessage, clearAuthCooldown, getAuthCooldownRemaining, isAuthRateLimitError, startAuthCooldown } from "./security/auth-guard";
 import { currentPasskeyEnvironment, evaluatePasskeyEnvironment, passkeyEnvironmentMessage, passkeySecurityController } from "./security/passkey-controller";
 
@@ -252,6 +253,18 @@ export default function App() {
     catch { setError("تعذر تحميل الشحنات حالياً. تحقق من الاتصال ثم حاول مجدداً."); }
     finally { setLoading(false); }
   }
+
+  // Recover fresh server data after connectivity returns or the app becomes visible.
+  // Keep the last verified cargo list if refresh fails; never replace it with empty/error data.
+  useEffect(() => {
+    const recover = () => { void refresh(); };
+    const uninstall = installRuntimeSelfHealing();
+    window.addEventListener(BARKOUL_REFRESH_EVENT, recover);
+    return () => {
+      window.removeEventListener(BARKOUL_REFRESH_EVENT, recover);
+      uninstall();
+    };
+  }, []);
 
   async function refreshProfileRole() {
     if (!db || !user) return;
