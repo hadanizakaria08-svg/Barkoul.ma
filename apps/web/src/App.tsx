@@ -177,16 +177,6 @@ function BrandTruck() {
   </svg>;
 }
 
-function MoroccoMark() {
-  return <img
-    className="morocco-mark"
-    src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Morocco_full_map.svg"
-    alt="خريطة المغرب كاملة"
-    loading="eager"
-    decoding="async"
-    fetchPriority="high"
-  />;
-}
 
 export default function App() {
   // Always share the public entry page, not a temporary preview or an internal route.
