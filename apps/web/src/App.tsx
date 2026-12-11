@@ -691,10 +691,10 @@ export default function App() {
         <section className="approved-entry-hero barkoul-mock-hero" aria-labelledby="entry-title">
           <div className="barkoul-mock-title"><h1>Barkoul.ma</h1><strong>ربط أصحاب البضائع بسائقي الشاحنات</strong><p>بكل سهولة وأمان في المغرب</p></div>
           <div className="approved-entry-visual">
-            <div className="approved-entry-vehicles">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg" alt="شاحنات كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg" alt="شاحنة صغيرة إيسوزو NPR-HD" fetchPriority="high"/>
-              <img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg" alt="حافلة Irizar Volvo لنقل الركاب" fetchPriority="high"/>
+            <div className="approved-entry-vehicles barkoul-mock-vehicle-list">
+              <div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Volvo_FH_%282024%29.jpg/960px-Volvo_FH_%282024%29.jpg" alt="شاحنات كبيرة فولفو للنقل الثقيل" fetchPriority="high" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.style.display="none";}}/><strong>شاحنات كبيرة</strong></div>
+              <div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg/960px-2024_Isuzu_NPR-HD_Box_Truck_in_Mineral_White%2C_front_left%2C_2026-05-09.jpg" alt="شاحنة صغيرة إيسوزو NPR-HD" fetchPriority="high"/><strong>شاحنات صغيرة</strong></div>
+              <div><img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg" alt="حافلة Irizar Volvo لنقل الركاب" fetchPriority="high"/><strong>حافلة</strong></div>
             </div>
             <div className="approved-entry-brand">
               <img className="approved-entry-bus-photo" src="https://upload.wikimedia.org/wikipedia/commons/6/67/Irizar_i6.jpg" alt="حافلة حقيقية فوق اسم Barkoul.ma" loading="eager"/><strong>Barkoul<span>.ma</span></strong>
