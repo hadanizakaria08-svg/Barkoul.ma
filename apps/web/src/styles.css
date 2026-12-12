@@ -1552,3 +1552,55 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   object-fit:contain!important;
   object-position:center!important;
 }
+
+
+/* Homepage map feature aligned with the approved Arabic RTL reference */
+.barkoul-map-feature {
+  width: min(1280px, calc(100% - 32px));
+  margin: 24px auto;
+  padding: clamp(18px, 3vw, 34px);
+  display: grid;
+  grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
+  gap: clamp(18px, 3vw, 34px);
+  align-items: center;
+  direction: rtl;
+  text-align: right;
+  background: #fff;
+  border: 1px solid #d6e4f0;
+  border-radius: 22px;
+  box-shadow: 0 8px 26px rgba(11, 79, 138, .08);
+}
+.barkoul-map-copy h2 { margin: 6px 0 10px; color: #073661; font-size: clamp(1.45rem, 2.5vw, 2.1rem); }
+.barkoul-map-copy > p:not(.eyebrow) { color: #4b6584; line-height: 1.8; }
+.barkoul-map-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; }
+.barkoul-public-email { color: #0b4f8a; font-weight: 700; text-decoration: none; }
+.barkoul-map-stage {
+  min-width: 0;
+  min-height: 280px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  background: #f4f8fc;
+  border: 1px solid #d6e4f0;
+  border-radius: 16px;
+}
+.barkoul-map-stage > img { display: block; width: 100%; max-height: 430px; object-fit: contain; }
+.barkoul-map-vehicle-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.barkoul-map-vehicle-strip span {
+  min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 8px 4px; color: #073661; font-size: .82rem; font-weight: 700; text-align: center;
+  background: #fff; border: 1px solid #d6e4f0; border-radius: 12px;
+}
+.barkoul-map-vehicle-strip img { width: 100%; height: 64px; object-fit: contain; }
+@media (max-width: 760px) {
+  .barkoul-map-feature { grid-template-columns: 1fr; }
+  .barkoul-map-stage { min-height: 220px; }
+  .barkoul-map-stage > img { max-height: 300px; }
+}
+@media (max-width: 420px) {
+  .barkoul-map-feature { width: calc(100% - 20px); padding: 14px; }
+  .barkoul-map-vehicle-strip span { font-size: .72rem; }
+  .barkoul-map-vehicle-strip img { height: 48px; }
+}
