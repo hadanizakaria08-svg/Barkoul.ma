@@ -27,7 +27,7 @@ test("keeps the signed-out owner-console gate usable on narrow screens", async (
     }));
     expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
     await expect(page.getByRole("link", { name: "العودة إلى المنصة" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "تسجيل الدخول" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "الدخول بحساب المالك بالبريد وكلمة المرور" })).toBeVisible();
   }
 });
 
