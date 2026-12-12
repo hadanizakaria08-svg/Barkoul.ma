@@ -4,7 +4,7 @@ on:
   workflow_run:
     workflows: ["Barkoul CI"]
     types: [completed]
-    branches: [main]
+    branches: [main, production]
   workflow_dispatch:
 
 permissions:
