@@ -5,6 +5,8 @@ on:
     workflows: ["Barkoul CI"]
     types: [completed]
     branches: [main, production]
+  push:
+    branches: [production]
   workflow_dispatch:
 
 permissions:
