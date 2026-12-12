@@ -16,7 +16,8 @@ assert.match(app, /approved-login-card/, "The approved login and password recove
 assert.match(app, /approved-services-hero/, "The approved services screen must be present");
 assert.match(app, /approved-category-grid/, "The cargo photo catalogue must be present");
 assert.match(app, /شحنات أخرى/, "The other cargo option must remain present");
-assert.match(app, /MoroccoMark/, "The Morocco map must be present");
+assert.match(app, /approved-entry-desert/, "The desert transport scene must be present");
+assert.doesNotMatch(app + admin, /MoroccoMark|morocco-transport-map|approved-entry-map|owner-map-panel/, "Legacy Morocco map components must be removed from all app interfaces");
 assert.match(app, /أبحث عن شحنة/, "The search action must be present");
 assert.match(app, /أنشر شحنة/, "The publish action must be present");
 assert.match(app, /AdminRoom/, "The protected admin interface must remain integrated");
