@@ -6,6 +6,7 @@ import { vehiclePhotoFor } from "./vehiclePhotos";
 import Workspace from "./Workspace";
 import { meetsBarkoulPasswordPolicy } from "./security/pwned-password";
 import { authErrorMessage, clearAuthCooldown, getAuthCooldownRemaining, isAuthRateLimitError, startAuthCooldown } from "./security/auth-guard";
+import { isPasskeyOriginConfigured } from "./security/passkey-origin";
 
 const PUBLIC_CONTACT_EMAIL = "contact.barkoul@gmail.com";
 
@@ -107,12 +108,7 @@ const todayLocal = () => {
   return [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
 };
 
-function isPasskeyOriginConfigured(): boolean {
-  // Supabase is still configured for the legacy GitHub Pages RP ID/origin.
-  // Keep ceremonies restricted to that exact origin until Supabase is migrated.
-  return window.isSecureContext
-    && window.location.origin === "https://hadanizakaria08-svg.github.io";
-}
+
 
 function passkeyOriginNotice(): string {
   return "الدخول بالبصمة متوقف مؤقتاً على هذا النطاق لتجنب خطأ WebAuthn. استخدم البريد وكلمة المرور؛ سيُعاد تفعيله بعد تثبيت النطاق النهائي وضبطه في Supabase.";
