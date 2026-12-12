@@ -803,24 +803,21 @@ export default function App() {
         <div className="approved-services-hero-copy"><p className="home-kicker">منصتكم للنقل والشحن في المغرب</p><h1>Barkoul.ma</h1><h2>ربط أصحاب البضائع بسائقي الشاحنات</h2><div className="hero-actions"><a className="button button-primary" href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أنشر شحنة</a><a className="button button-light" href="#search">أبحث عن شحنة</a></div></div>
         <div className="approved-services-hero-photo approved-hero-vehicle-showcase"><figure className="approved-hero-vehicle-card"><img src="./vehicles/large-truck-960.webp" srcSet="./vehicles/large-truck-480.webp 480w, ./vehicles/large-truck-960.webp 960w, ./vehicles/large-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة فولفو كبيرة للنقل الثقيل" fetchPriority="high" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryArtwork("smallTruck");}}/><figcaption>شاحنات كبيرة</figcaption></figure><figure className="approved-hero-vehicle-card"><img src="./vehicles/small-truck-960.webp" srcSet="./vehicles/small-truck-480.webp 480w, ./vehicles/small-truck-960.webp 960w, ./vehicles/small-truck-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="شاحنة إيسوزو NPR-HD حديثة" fetchPriority="high" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryArtwork("smallTruck");}}/><figcaption>شاحنات صغيرة</figcaption></figure><figure className="approved-hero-vehicle-card"><img src="./vehicles/coach-bus-960.webp" srcSet="./vehicles/coach-bus-480.webp 480w, ./vehicles/coach-bus-960.webp 960w, ./vehicles/coach-bus-1440.webp 1440w" sizes="(max-width: 600px) 33vw, (max-width: 1000px) 45vw, 30vw" alt="حافلة Irizar i6 على هيكل Volvo" fetchPriority="high" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=categoryArtwork("bus");}}/><figcaption>الحافلات</figcaption></figure></div>
       </section>
-      <section className="barkoul-map-feature" aria-labelledby="barkoul-map-title">
-        <div className="barkoul-map-copy">
+      <section className="barkoul-transport-banner" aria-labelledby="barkoul-transport-title">
+        <div className="barkoul-transport-copy">
           <p className="eyebrow">تغطية النقل والرحلات عبر المغرب</p>
-          <h2 id="barkoul-map-title">منصة واحدة تربط المغرب</h2>
-          <p>اختر دورك، حدّد وسيلة النقل، وتابع فرص الشحن بين المدن المغربية.</p>
-          <div className="barkoul-map-actions">
+          <h2 id="barkoul-transport-title">خدمات النقل في جميع أنحاء المغرب</h2>
+          <p>منصة واحدة تجمع أصحاب البضائع بالسائقين، وتسهّل العثور على فرص النقل بين المدن المغربية.</p>
+          <div className="barkoul-transport-actions">
             <a className="button button-primary" href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أنا صاحب بضائع</a>
             <a className="button button-light" href="#available-cargos">أنا سائق — اكتشف الشحنات</a>
           </div>
           <a className="barkoul-public-email" href="mailto:contact.barkoul@gmail.com">contact.barkoul@gmail.com</a>
         </div>
-        <div className="barkoul-map-stage">
-          <img src="./morocco-transport-map.svg" alt="خريطة المغرب ومسارات النقل" loading="eager" decoding="async"/>
-          <div className="barkoul-map-vehicle-strip" aria-label="فئات المركبات الثلاث">
-            <span><img src="./vehicles/large-truck-480.webp" alt="" loading="lazy"/>الشاحنات الكبيرة</span>
-            <span><img src="./vehicles/small-truck-480.webp" alt="" loading="lazy"/>الشاحنات الصغيرة</span>
-            <span><img src="./vehicles/coach-bus-480.webp" alt="" loading="lazy"/>الحافلة</span>
-          </div>
+        <div className="barkoul-transport-vehicles" aria-label="وسائل النقل المتاحة">
+          <figure><img src="./vehicles/large-truck-960.webp" alt="شاحنة كبيرة للنقل بين المدن" loading="eager" decoding="async"/><figcaption>الشاحنات الكبيرة</figcaption></figure>
+          <figure><img src="./vehicles/small-truck-960.webp" alt="شاحنة صغيرة للتوزيع والنقل" loading="eager" decoding="async"/><figcaption>الشاحنات الصغيرة</figcaption></figure>
+          <figure><img src="./vehicles/coach-bus-960.webp" alt="حافلة للنقل" loading="eager" decoding="async"/><figcaption>الحافلات</figcaption></figure>
         </div>
       </section>
       <section className="approved-search-panel" id="search"><div className="approved-search-actions"><a className="button button-primary" href={user ? "?page=publish#publish" : "?page=publish#publish-account"}>أنشر شحنة</a><a className="button button-light" href="#available-cargos">أبحث عن شحنة</a></div><div className="filters"><label>من مدينة<input value={origin} onChange={e=>setOrigin(e.target.value)} placeholder="مثلاً الدار البيضاء"/></label><label>إلى مدينة<input value={destination} onChange={e=>setDestination(e.target.value)} placeholder="مثلاً مراكش"/></label><label>نوع المركبة<select value={truck} onChange={e=>setTruck(e.target.value)}><option value="">جميع الأنواع</option>{TRUCK_TYPES.map(t=><option key={t}>{t}</option>)}<optgroup label="الحافلات">{BUS_TYPES.map(t=><option key={t}>{t}</option>)}</optgroup></select></label><button className="button button-primary" onClick={()=>document.getElementById("available-cargos")?.scrollIntoView({behavior:"smooth"})}>بحث الآن</button></div></section>
