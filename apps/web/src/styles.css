@@ -1666,3 +1666,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .cargo-card-image { max-height: 88px !important; }
   .approved-category-grid > a img { height: 82px !important; }
 }
+
+
+/* Account role artwork: compact real truck photo and cargo box illustration. */
+.account-type-option .account-type-image{display:block;width:76px;height:58px;max-width:100%;object-fit:contain;object-position:center;margin:0 auto 2px;border-radius:9px;background:#f2f8fd}
+.account-type-option .account-type-truck{padding:3px}
+.account-type-option .account-type-box{padding:2px}
+@media(max-width:560px){.account-type-option .account-type-image{width:68px;height:50px}}
