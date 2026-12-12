@@ -1532,3 +1532,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .approved-entry-map{z-index:3;top:2%;right:2%;display:flex;align-items:center;justify-content:center;gap:8px;}
 .approved-entry-map .morocco-mark{width:clamp(150px,21vw,220px);height:clamp(210px,31vw,320px);max-width:100%;object-fit:contain;object-position:center;}
 @media(min-width:901px){.approved-entry-visual{min-height:620px}.approved-entry-map{left:3%;right:auto;width:40%;max-width:40%;}.approved-entry-map .morocco-mark{width:clamp(150px,21vw,220px);height:clamp(210px,31vw,320px)}}
+
+
+/* 2026-12-12: keep the complete Morocco map image inside its measured frame at every viewport. */
+.approved-map-art{position:relative!important;display:block!important;flex:0 0 auto!important;width:clamp(120px,15vw,180px)!important;height:clamp(205px,28vw,300px)!important;overflow:hidden}
+.approved-map-art .morocco-mark{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important}
+@media(max-width:900px){.approved-map-art{width:clamp(112px,34vw,165px)!important;height:clamp(205px,60vw,285px)!important}}
