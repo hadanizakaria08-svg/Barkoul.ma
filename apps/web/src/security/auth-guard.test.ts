@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { authErrorMessage, clearAuthCooldown, getAuthCooldownRemaining, isAuthRateLimitError, startAuthCooldown } from "./auth-guard.ts";
+import { isPasskeyOriginConfigured } from "./passkey-origin.ts";
 
 test("detects Supabase rate limits from status and nested context", () => {
   assert.equal(isAuthRateLimitError({ status: 429 }), true);
@@ -22,4 +23,8 @@ test("cooldown is scoped to normalized email and can be cleared", () => {
   assert.equal(getAuthCooldownRemaining("other@example.com"), 0);
   clearAuthCooldown("TEST@example.com");
   assert.equal(getAuthCooldownRemaining("test@example.com"), 0);
+});
+
+test("keeps WebAuthn disabled until the final production domain is configured", () => {
+  assert.equal(isPasskeyOriginConfigured(), false);
 });
