@@ -101,17 +101,15 @@ test("blocks direct access to the new owner console for signed-out visitors", as
   await expect(page.getByRole("button", { name: "تسجيل الخروج" })).toHaveCount(0);
 });
 
-test("keeps the welcome screen focused on direct sign-in and preserves the map attribution separately", async ({ page }) => {
+test("keeps the welcome screen focused on direct sign-in and uses the original Barkoul map artwork", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".approved-entry-role-choice")).toHaveCount(0);
   await expect(page.getByRole("link", { name: /غرفة المدير/ })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
-  await expect(page.locator(".approved-map-attribution")).toContainText("Vegeta228");
-  await expect(page.locator(".approved-map-attribution")).toContainText("CC BY-SA 4.0");
-  await expect(page.locator(".approved-map-attribution a").last()).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
-  await expect(page.locator(".approved-map-routes")).toHaveCount(0);
+  await expect(page.locator(".approved-map-attribution")).toHaveCount(0);
+  await expect(page.locator(".approved-entry-map .morocco-mark")).toHaveAttribute("src", "./morocco-transport-map.svg");
   await expect(page.locator(".approved-entry-map .morocco-mark")).toHaveAttribute("loading", "eager");
-  await expect(page.locator(".approved-map-attribution")).toBeVisible();
+  await expect(page.locator(".approved-entry-footer")).toContainText("رسم توضيحي خاص بمنصة Barkoul");
 });
 
 test("vehicle subtype choices always include a visible photo and update the route filter", async ({ page }) => {
@@ -141,25 +139,24 @@ test("services screen passes automated WCAG 2.2 AA checks", async ({ page }) => 
   expect(results.violations).toEqual([]);
 });
 
-test("keeps the complete Morocco map contained and attribution outside the map on desktop and mobile", async ({ page }) => {
+test("keeps the complete original Morocco map visible on desktop and mobile", async ({ page }) => {
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     const dimensions = await page.evaluate(() => {
-      const art = document.querySelector(".approved-map-art")?.getBoundingClientRect();
+      const frame = document.querySelector(".approved-entry-map")?.getBoundingClientRect();
       const map = document.querySelector(".approved-entry-map .morocco-mark")?.getBoundingClientRect();
-      const credit = document.querySelector(".approved-map-attribution")?.getBoundingClientRect();
-      return art && map && credit ? {
-        artWidth: art.width, artHeight: art.height,
+      const image = document.querySelector(".approved-entry-map .morocco-mark");
+      return frame && map && image ? {
         mapWidth: map.width, mapHeight: map.height,
-        mapInsideArt: map.left >= art.left - 1 && map.right <= art.right + 1 &&
-          map.top >= art.top - 1 && map.bottom <= art.bottom + 1,
-        creditBelowMap: credit.top >= map.bottom - 1
+        mapInsideFrame: map.left >= frame.left - 1 && map.right <= frame.right + 1 &&
+          map.top >= frame.top - 1 && map.bottom <= frame.bottom + 1,
+        imageLoaded: image.complete && image.naturalWidth > 0
       } : null;
     });
     expect(dimensions).not.toBeNull();
-    expect(dimensions!.mapInsideArt).toBe(true);
-    expect(dimensions!.creditBelowMap).toBe(true);
+    expect(dimensions!.mapInsideFrame).toBe(true);
+    expect(dimensions!.imageLoaded).toBe(true);
     expect(dimensions!.mapWidth).toBeGreaterThan(0);
     expect(dimensions!.mapHeight).toBeGreaterThan(0);
   }
