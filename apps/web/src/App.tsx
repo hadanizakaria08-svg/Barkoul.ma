@@ -154,7 +154,7 @@ function MoroccoMark() {
   return <img
     className="morocco-mark"
     src="./morocco-transport-map.svg"
-    alt="شبكة نقل توضيحية داخل المغرب — الحدود الرسمية قيد الاعتماد"
+    alt="خريطة جغرافية للمغرب توضح نطاق تغطية خدمات Barkoul والمدن الرئيسية"
     loading="eager"
     decoding="async"
     fetchPriority="high"
@@ -694,7 +694,7 @@ export default function App() {
               <div className="approved-map-art">
                 <MoroccoMark/>
               </div>
-              <span>خريطة المغرب كاملة</span>
+              <span>نربط الزبناء والسائقين في جميع أنحاء المغرب</span>
             </div>
             <nav className="approved-entry-vehicles" aria-label="اختر فئة المركبة">
               <a className="approved-entry-vehicle-card" href="?page=services&vehicle=large#vehicle-categories" aria-label="اختيار الشاحنات الكبيرة">

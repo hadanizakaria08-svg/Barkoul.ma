@@ -1676,3 +1676,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .account-type-option .account-type-truck{padding:3px}
 .account-type-option .account-type-box{padding:2px}
 @media(max-width:560px){.account-type-option .account-type-image{width:68px;height:50px}}
+
+/* Barkoul full-country marketing map: preserve geographic aspect ratio. */
+.approved-map-art{width:clamp(150px,20vw,235px)!important;height:auto!important;aspect-ratio:760/850!important;overflow:visible!important}
+.approved-map-art .morocco-mark{width:100%!important;height:100%!important;max-width:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important;filter:none!important}
+.approved-entry-map .morocco-mark{filter:none!important}
+.approved-entry-map>span{max-width:220px!important;text-align:center!important}
+@media(max-width:900px){.approved-map-art{width:clamp(132px,38vw,190px)!important;height:auto!important;aspect-ratio:760/850!important}}
+@media(max-width:640px){.approved-map-art{width:clamp(138px,42vw,185px)!important;height:auto!important;aspect-ratio:760/850!important}}
