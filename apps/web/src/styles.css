@@ -1538,3 +1538,24 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .approved-map-art{position:relative!important;display:block!important;flex:0 0 auto!important;width:clamp(120px,15vw,180px)!important;height:clamp(205px,28vw,300px)!important;overflow:hidden}
 .approved-map-art .morocco-mark{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important}
 @media(max-width:900px){.approved-map-art{width:clamp(112px,34vw,165px)!important;height:clamp(205px,60vw,285px)!important}}
+
+
+/* QA fix: make the Morocco map image's rendered border box exactly match its frame.
+   This prevents intrinsic image sizing and inherited image rules from extending below
+   the frame on tablet widths while retaining the complete source via object-fit:contain. */
+.approved-map-art { box-sizing:border-box!important; }
+.approved-map-art .morocco-mark {
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  vertical-align:top!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
