@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getSupabase } from "@barkoul/data";
 import { vehiclePhotoFor } from "../vehiclePhotos";
 import { useOwnerConsole } from "./useOwnerConsole";
 import type { OwnerConsoleProps } from "./types";
@@ -19,6 +20,24 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
   const [paymentRef, setPaymentRef] = useState("");
   const [selectedAccount, setSelectedAccount] = useState("");
   const [deletePhrase, setDeletePhrase] = useState("");
+  const [newLoginEmail, setNewLoginEmail] = useState("contact.barkoul@gmail.com");
+  const [emailChangeMessage, setEmailChangeMessage] = useState("");
+  const [emailChangeBusy, setEmailChangeBusy] = useState(false);
+  const requestOwnerEmailChange = async () => {
+    const nextEmail = newLoginEmail.trim().toLowerCase();
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(nextEmail)) { setEmailChangeMessage("أدخل بريداً إلكترونياً صحيحاً."); return; }
+    const db = getSupabase();
+    if (!db) { setEmailChangeMessage("تعذر الاتصال بخدمة الحسابات."); return; }
+    setEmailChangeBusy(true); setEmailChangeMessage("");
+    try {
+      const { error } = await db.auth.updateUser({ email: nextEmail });
+      if (error) throw error;
+      setEmailChangeMessage("أُرسل طلب تغيير البريد. افتح رسالة التأكيد واتبع التعليمات؛ سيبقى البريد الحالي فعالاً حتى اكتمال التحقق.");
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "تعذر إرسال طلب تغيير البريد.";
+      setEmailChangeMessage(message);
+    } finally { setEmailChangeBusy(false); }
+  };
 
   if (!user) return <Gate title="غرفة المدير" detail="سجّل الدخول أولاً. هذه المنطقة محمية. استخدم مفتاح المرور أو سجّل الدخول بحساب المالك.">
     <div className="oc-gate-links">
@@ -70,6 +89,15 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
           <span>{state.loading ? "جارٍ تحديث البيانات…" : "آخر البيانات المتاحة"}</span>
           <button className="oc-button primary" onClick={() => void state.refresh()} disabled={state.loading}>تحديث شامل</button>
         </div>
+        <section className="oc-section" aria-labelledby="oc-email-heading">
+          <header><div><small>هوية الحساب الإداري</small><h2 id="oc-email-heading">تغيير بريد دخول المدير</h2></div></header>
+          <p>يُرسل النظام طلب تأكيد إلى البريد الجديد. لا يتغير بريد الدخول إلا بعد إكمال التحقق المطلوب من Supabase.</p>
+          <div className="oc-inline">
+            <input type="email" value={newLoginEmail} onChange={event => setNewLoginEmail(event.target.value)} autoComplete="email" aria-label="البريد الإلكتروني الجديد" />
+            <button className="oc-button primary" type="button" disabled={emailChangeBusy} onClick={() => void requestOwnerEmailChange()}>{emailChangeBusy ? "جارٍ الإرسال…" : "إرسال طلب التغيير"}</button>
+          </div>
+          {emailChangeMessage && <p className="oc-message" role="status">{emailChangeMessage}</p>}
+        </section>
         {state.error && <p className="oc-alert" role="alert">{state.error}</p>}
         {state.message && <p className="oc-message" role="status">{state.message}</p>}
         <section id="oc-overview" className="oc-metrics">
