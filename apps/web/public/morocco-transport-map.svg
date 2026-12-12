@@ -1,6 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="448.686 136.02 53.343999999999994 55.12099999999998" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-<title id="title">خريطة المغرب — Barkoul.ma</title>
-<desc id="desc">حدود جغرافية مبسطة للمغرب من بيانات Natural Earth، مع مسارات نقل ونقاط المدن.</desc>
-<defs><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f15b63"/><stop offset="1" stop-color="#ad1735"/></linearGradient><filter id="shadow" x="-20%" y="-10%" width="140%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#123b68" flood-opacity=".22"/></filter></defs>
-<path d="M486.445,141.035L487.996,142.387L490.485,142.167L493.186,142.870L494.322,142.904L495.297,144.925L495.443,146.837L496.337,150.157L497.030,150.825L496.541,152.047L493.075,152.577L491.867,153.740L490.331,154.014L490.191,156.343L487.064,157.587L486.021,159.162L483.827,160.007L481.154,160.486L476.796,162.807L476.745,166.533L476.337,166.533L476.337,166.533L476.364,168.217L474.701,168.319L473.818,169.034L472.597,169.034L471.634,168.626L469.363,168.963L468.422,171.414L467.573,171.644L466.198,175.609L462.362,179.002L461.368,183.344L460.221,184.757L459.868,185.890L453.734,186.141L453.686,186.136L453.855,184.679L454.922,183.822L455.855,182.183L455.708,181.119L456.698,178.900L458.256,176.901L459.180,176.394L459.943,174.560L460.064,172.885L461.103,170.941L462.934,169.795L464.736,166.584L464.787,166.540L466.171,165.332L468.673,164.985L470.839,162.835L472.200,161.998L474.489,159.372L473.939,155.460L475.025,152.754L475.427,151.098L477.183,148.974L479.861,147.537L481.840,146.237L483.659,142.976L484.524,141.020L486.445,141.035" fill="url(#land)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" filter="url(#shadow)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="title desc">
+<title id="title">شبكة النقل داخل المغرب — خريطة الحدود الرسمية قيد الاعتماد</title>
+<desc id="desc">تصور توضيحي لشبكة طرق ونقاط نقل دون رسم حدود جغرافية أو سياسية.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaf6ff"/><stop offset="1" stop-color="#cfe8fb"/></linearGradient>
+ <linearGradient id="road" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#168be2"/><stop offset="1" stop-color="#07529b"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#174b75" flood-opacity=".18"/></filter>
+</defs>
+<rect width="640" height="520" rx="28" fill="url(#bg)"/>
+<g opacity=".32" fill="none" stroke="#8bbbdc" stroke-width="2">
+ <path d="M40 100H600M40 180H600M40 260H600M40 340H600M40 420H600"/>
+ <path d="M100 35V485M200 35V485M300 35V485M400 35V485M500 35V485"/>
+</g>
+<g fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M135 390 215 315 285 350 365 245 470 185 535 110"/>
+ <path d="M215 315 195 205 280 130 365 245 430 370 520 410"/>
+ <path d="M285 350 330 440 430 370"/>
+</g>
+<g fill="none" stroke="url(#road)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M135 390 215 315 285 350 365 245 470 185 535 110"/>
+ <path d="M215 315 195 205 280 130 365 245 430 370 520 410"/>
+ <path d="M285 350 330 440 430 370"/>
+</g>
+<g filter="url(#shadow)">
+ <g fill="#fff" stroke="#0b67b1" stroke-width="7">
+  <circle cx="135" cy="390" r="18"/><circle cx="215" cy="315" r="18"/><circle cx="195" cy="205" r="18"/>
+  <circle cx="280" cy="130" r="18"/><circle cx="285" cy="350" r="18"/><circle cx="365" cy="245" r="18"/>
+  <circle cx="470" cy="185" r="18"/><circle cx="535" cy="110" r="18"/><circle cx="430" cy="370" r="18"/><circle cx="520" cy="410" r="18"/>
+ </g>
+ <g fill="#f5bd35"><circle cx="135" cy="390" r="7"/><circle cx="215" cy="315" r="7"/><circle cx="195" cy="205" r="7"/><circle cx="280" cy="130" r="7"/><circle cx="285" cy="350" r="7"/><circle cx="365" cy="245" r="7"/><circle cx="470" cy="185" r="7"/><circle cx="535" cy="110" r="7"/><circle cx="430" cy="370" r="7"/><circle cx="520" cy="410" r="7"/></g>
+</g>
+<g transform="translate(245 215)" filter="url(#shadow)">
+ <rect x="0" y="0" width="150" height="86" rx="18" fill="#fff"/>
+ <path d="M20 25h65v34H20z" fill="#168be2" stroke="#07529b" stroke-width="4"/>
+ <path d="M85 36h24l22 23H85z" fill="#ffd24a" stroke="#07529b" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="43" cy="65" r="10" fill="#173d5b" stroke="#fff" stroke-width="4"/><circle cx="111" cy="65" r="10" fill="#173d5b" stroke="#fff" stroke-width="4"/>
+</g>
+<rect x="78" y="455" width="484" height="42" rx="21" fill="#fff" opacity=".96"/>
+<text x="320" y="483" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="20" font-weight="700" fill="#124a7b">شبكة نقل توضيحية — الحدود الرسمية قيد الاعتماد</text>
 </svg>
