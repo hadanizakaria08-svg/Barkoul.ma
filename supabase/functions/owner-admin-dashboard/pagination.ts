@@ -22,3 +22,8 @@ export async function loadAllRows<T>(
   }
   return { data: rows, error: null };
 }
+
+/** Build an O(1) lookup for related dashboard rows after pagination completes. */
+export function indexRowsById<T extends { id: string | number }>(rows: readonly T[]): Map<T["id"], T> {
+  return new Map(rows.map((row) => [row.id, row]));
+}
