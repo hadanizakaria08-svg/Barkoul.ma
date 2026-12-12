@@ -1,0 +1,13 @@
+Barkoul Morocco coverage map — source and licence
+
+Geometry source:
+- zkousama/morocco-communes, data/v1/geometry/01.topojson through 12.topojson
+- Communal boundary geometry derived from OpenStreetMap relations at admin_level=8, matched to HCP codes.
+- Source repository: https://github.com/zkousama/morocco-communes
+- Geometry licence: Open Database License (ODbL) v1.0
+- Attribution: © OpenStreetMap contributors.
+- This modified map/database is distributed under ODbL v1.0 (share-alike).
+- Licence text: https://opendatacommons.org/licenses/odbl/1-0/
+
+Use:
+This is a commercial service-coverage illustration. City markers show major cities within the intended service area; they are not a count or proof of active customers in those cities. It is not a cadastral, legal, or surveying map.
