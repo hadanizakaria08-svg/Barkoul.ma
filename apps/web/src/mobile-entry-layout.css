@@ -132,3 +132,35 @@
  .approved-entry-map span{display:none!important}
 }
 @media(max-width:380px){.approved-entry-map .morocco-mark{width:148px!important;height:205px!important}}
+
+
+/* Final cascade correction: mobile-entry-layout.css loads after styles.css.
+   Match the map frame dimensions here too, so tablet overrides cannot enlarge
+   the image beyond its frame. The source artwork remains uncropped. */
+.approved-entry-map .approved-map-art {
+  box-sizing:border-box!important;
+  flex:0 0 auto!important;
+  width:clamp(112px,34vw,165px)!important;
+  height:clamp(205px,60vw,285px)!important;
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.approved-entry-map .approved-map-art .morocco-mark {
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  flex:0 0 100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(min-width:901px){
+  .approved-entry-map .approved-map-art{width:clamp(150px,21vw,220px)!important;height:clamp(210px,31vw,320px)!important;}
+}
