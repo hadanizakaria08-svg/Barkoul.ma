@@ -154,7 +154,7 @@ function MoroccoMark() {
   return <img
     className="morocco-mark"
     src="./morocco-transport-map.svg"
-    alt="خريطة المغرب كاملة"
+    alt="شبكة نقل توضيحية داخل المغرب — الحدود الرسمية قيد الاعتماد"
     loading="eager"
     decoding="async"
     fetchPriority="high"
