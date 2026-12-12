@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadAllRows } from "./pagination.ts";
+import { indexRowsById, loadAllRows } from "./pagination.ts";
 
 test("loads every page and preserves order without truncating at 500 rows", async () => {
   const calls: Array<[number, number]> = [];
@@ -36,4 +36,12 @@ test("propagates page errors without returning a partial success", async () => {
 
 test("rejects invalid page sizes", async () => {
   await assert.rejects(() => loadAllRows(async () => ({ data: [], error: null }), 0), RangeError);
+});
+
+test("indexes related rows by id without changing source order", () => {
+  const rows = [{ id: "cargo-a", title: "A" }, { id: "cargo-b", title: "B" }];
+  const indexed = indexRowsById(rows);
+  assert.equal(indexed.get("cargo-a")?.title, "A");
+  assert.equal(indexed.get("cargo-b")?.title, "B");
+  assert.equal(indexed.size, 2);
 });
