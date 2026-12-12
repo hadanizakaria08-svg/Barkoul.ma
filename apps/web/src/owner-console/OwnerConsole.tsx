@@ -25,7 +25,7 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
   const [emailChangeBusy, setEmailChangeBusy] = useState(false);
   const requestOwnerEmailChange = async () => {
     const nextEmail = newLoginEmail.trim().toLowerCase();
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(nextEmail)) { setEmailChangeMessage("أدخل بريداً إلكترونياً صحيحاً."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail)) { setEmailChangeMessage("أدخل بريداً إلكترونياً صحيحاً."); return; }
     const db = getSupabase();
     if (!db) { setEmailChangeMessage("تعذر الاتصال بخدمة الحسابات."); return; }
     setEmailChangeBusy(true); setEmailChangeMessage("");
