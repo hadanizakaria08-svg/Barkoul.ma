@@ -728,7 +728,7 @@ export default function App() {
               <a className="button button-primary" href={user?.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "./#owner-console" : "?page=services"}>{user?.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "العودة إلى غرفة المدير" : "الدخول إلى الموقع"}</a>
             </div> : <>
               <div className="approved-login-heading"><span aria-hidden="true">♙</span><h1 id="entry-account-title">{recoveryMode ? "تعيين كلمة مرور جديدة" : resetMode ? "استعادة كلمة المرور" : authMode === "login" ? "تسجيل الدخول" : "إنشاء حساب جديد"}</h1></div>
-              {!recoveryMode && !resetMode && <div className="account-type-picker" role="group" aria-label="نوع الحساب">
+              {!recoveryMode && !resetMode && authMode === "signup" && <div className="account-type-picker" role="group" aria-label="نوع الحساب">
                 <h2>قبل المتابعة، اختر نوع حسابك</h2>
                 <div className="account-type-options">
                   <button type="button" className={selectedAccountType==="driver"?"account-type-option selected":"account-type-option"} aria-pressed={selectedAccountType==="driver"} onClick={()=>{setSelectedAccountType("driver");setAuthMode("signup");setAuthMessage("");}}><img className="account-role-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Moscow%2C_Hyundai_PorterII%2C_July_2025_02.jpg/960px-Moscow%2C_Hyundai_PorterII%2C_July_2025_02.jpg" alt="" aria-hidden="true" loading="lazy"/><strong>أنا سائق</strong><small>أستقبل طلبات نقل الشحنات</small></button>
