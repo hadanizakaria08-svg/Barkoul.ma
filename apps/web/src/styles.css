@@ -1526,3 +1526,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-trip-actions>a{background:#0c9b60}
 @media(max-width:1050px){.owner-trip-focus-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.owner-trip-focus{padding:11px}.owner-trip-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-trip-route,.owner-trip-actions{grid-column:1/-1}.owner-trip-vehicle img{height:90px}}
+
+
+/* 2026-12-12: enlarge the complete Morocco map in the approved entry hero. */
+.approved-entry-map{z-index:3;top:2%;right:2%;display:flex;align-items:center;justify-content:center;gap:8px;}
+.approved-entry-map .morocco-mark{width:clamp(190px,29vw,350px);height:clamp(300px,49vw,470px);max-width:100%;object-fit:contain;object-position:center;}
+@media(min-width:901px){.approved-entry-visual{min-height:620px}.approved-entry-map .morocco-mark{width:clamp(260px,30vw,390px);height:clamp(360px,47vw,490px)}}
