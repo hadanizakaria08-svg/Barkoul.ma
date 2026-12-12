@@ -13,8 +13,8 @@
 
 ## النشر والوظائف
 
-- النشر الحالي عبر GitHub Pages؛ سيُضاف رابط النطاق المحايد بعد إعداد Cloudflare Pages والتحقق منه.
-- GitHub Actions يبني التطبيق من `apps/web` ثم ينشر محتويات `apps/web/dist` إلى GitHub Pages.
+- لا يوجد نشر إنتاجي مؤكد حالياً. سير عمل Cloudflare Pages اليدوي موجود في `.github/workflows/deploy-cloudflare-pages.yml` ويحتاج السرّين `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` في إعدادات GitHub.
+- سير العمل لا يعمل تلقائياً ولا يغيّر DNS؛ بعد إضافة السرّين يمكن تشغيله يدوياً من GitHub Actions لنشر `apps/web/dist` إلى مشروع Cloudflare Pages باسم `barkoul-ma`. لا يُعلن عمل `barkoul.ma` قبل إتمام DNS والتحقق من الرابط المنشور.
 - الواجهة تتضمن تصفح الشحنات، الحسابات، طلبات تفعيل الأدوار، نشر الشحنات، التفاوض، الرحلات، وثائق السائقين، العمولات، وغرفة الإدارة.
 - لا تغييرات على بيانات Supabase أو سياسات RLS ضمن عملية تنظيف الواجهات.
 
