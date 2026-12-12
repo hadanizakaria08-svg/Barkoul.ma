@@ -150,17 +150,6 @@ function BrandTruck() {
   </svg>;
 }
 
-function MoroccoMark() {
-  return <img
-    className="morocco-mark"
-    src="./morocco-transport-map.svg"
-    alt="شبكة نقل توضيحية داخل المغرب — الحدود الرسمية قيد الاعتماد"
-    loading="eager"
-    decoding="async"
-    fetchPriority="high"
-  />;
-}
-
 function SocialLinks({ shareUrl, shareText, className = "social-links" }: { shareUrl: string; shareText: string; className?: string }) {
   const items = [
     { name: "WhatsApp", href: `https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`, mark: "☎", color: "#25D366" },
@@ -690,11 +679,9 @@ export default function App() {
       <main className="approved-entry-main">
         <section className="approved-entry-hero" aria-labelledby="entry-title">
           <div className="approved-entry-visual">
-            <div className="approved-entry-map">
-              <div className="approved-map-art">
-                <MoroccoMark/>
-              </div>
-              <span>خريطة المغرب كاملة</span>
+            <div className="approved-entry-desert" role="img" aria-label="مشهد صحراوي يبرز خدمات النقل والمركبات في المغرب">
+              <span className="approved-desert-sun" aria-hidden="true"></span>
+              <div className="approved-desert-copy"><strong>النقل واللوجستيك في جميع أنحاء المغرب</strong><small>نربط أصحاب البضائع بالسائقين أينما كانت وجهتهم</small></div>
             </div>
             <nav className="approved-entry-vehicles" aria-label="اختر فئة المركبة">
               <a className="approved-entry-vehicle-card" href="?page=services&vehicle=large#vehicle-categories" aria-label="اختيار الشاحنات الكبيرة">

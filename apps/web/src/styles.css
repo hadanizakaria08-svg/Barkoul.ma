@@ -37,7 +37,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .reference-headline i{display:block;width:min(360px,42%);height:8px;margin:0 auto 8px;border-radius:50%;background:var(--gold);transform:rotate(-1deg)}
 .reference-landscape{position:relative;isolation:isolate;min-height:220px;height:clamp(230px,37vw,430px);overflow:hidden;border-radius:22px 22px 12px 12px;background:#8bd5ff;box-shadow:0 10px 25px #0c4d8422}
 .reference-hero-scene{position:absolute;inset:0;display:block;width:100%;height:100%}
-.morocco-mark{position:absolute;z-index:4;right:2.5%;top:3%;width:clamp(100px,16vw,190px);height:91%;filter:drop-shadow(0 5px 7px #083b7655)}
+
 .reference-actions{position:relative;z-index:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 clamp(2px,1vw,14px)}
 .reference-action{display:flex;align-items:center;justify-content:center;gap:12px;min-height:clamp(68px,8vw,94px);padding:12px;border:3px solid #fff;border-radius:20px;color:#fff;text-align:center;font-size:clamp(20px,3.2vw,35px);font-weight:950;box-shadow:0 7px 16px #063c7b35;transition:filter .18s,transform .18s}
 .reference-action:hover{filter:brightness(1.06);transform:translateY(-2px)}
@@ -147,7 +147,7 @@ input::placeholder,textarea::placeholder{color:#8b9aab}
  .reference-headline{padding-top:10px}
  .reference-headline h1{font-size:clamp(25px,7vw,36px);line-height:1.22}
  .reference-landscape{height:clamp(205px,60vw,270px);min-height:205px;border-radius:14px}
- .morocco-mark{right:1%;top:6%;width:clamp(84px,22vw,118px);height:86%}
+ 
  .reference-actions{gap:8px}
  .reference-action{min-height:66px;padding:8px 5px;border-width:2px;border-radius:15px;font-size:clamp(16px,4.5vw,22px);gap:5px}
  .reference-features{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:15px 8px 20px}
@@ -216,18 +216,18 @@ input::placeholder,textarea::placeholder{color:#8b9aab}
 .home-photo-caption{position:absolute;right:24px;bottom:24px;display:grid;gap:5px;color:#fff;text-shadow:0 2px 8px #001b36a6}
 .home-photo-caption span{font-size:12px;font-weight:800}
 .home-photo-caption strong{font-size:clamp(18px,2vw,25px);font-weight:950}
-.home-map-card{position:absolute;top:18px;right:18px;display:flex;align-items:center;gap:9px;max-width:260px;padding:10px 14px;border:1px solid #ffffffc7;border-radius:15px;background:#ffffffed;box-shadow:0 8px 24px #052d5526}
-.home-map-card .morocco-mark{position:static;display:block;width:38px;height:58px;flex:0 0 auto;filter:none}
-.home-map-card>div{display:grid;gap:4px}
-.home-map-card strong{color:#104778;font-size:13px;font-weight:950}
-.home-map-card span{color:#61788e;font-size:11px;font-weight:700}
+
+
+
+
+
 .home-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 clamp(20px,5vw,72px);padding:26px 0 32px}
 .home-feature-card{display:flex;align-items:center;gap:15px;min-width:0;min-height:126px;padding:12px;border:1px solid #dce9f4;border-radius:17px;background:#fff;box-shadow:0 6px 22px #123f690d;transition:transform .18s,border-color .18s,box-shadow .18s}
 .home-feature-card:hover{transform:translateY(-3px);border-color:#a8cce8;box-shadow:0 12px 25px #123f6915}
 .home-feature-visual{position:relative;display:grid;place-items:center;width:112px;height:98px;flex:0 0 112px;overflow:hidden;border-radius:12px;background:#eaf5fd}
 .home-feature-visual img{display:block;width:100%;height:100%;object-fit:cover}
-.home-feature-map{background:linear-gradient(145deg,#e8f5ff,#cfe8fa)}
-.home-feature-map .morocco-mark{position:static;width:45px;height:78px;filter:drop-shadow(0 2px 2px #124d7630)}
+
+
 .home-feature-copy{display:grid;gap:6px;min-width:0;color:#123e6b}
 .home-feature-copy strong{font-size:clamp(15px,1.55vw,19px);font-weight:950}
 .home-feature-copy span{color:#60768b;font-size:12px;line-height:1.7}
@@ -262,17 +262,17 @@ input::placeholder,textarea::placeholder{color:#8b9aab}
  .home-cta>span{font-size:19px}
  .home-trust-points{gap:9px 14px;margin-top:15px;font-size:10px}
  .home-hero-visual{height:clamp(225px,65vw,310px);min-height:225px;border-width:4px;border-radius:18px}
- .home-map-card{top:10px;right:10px;gap:6px;padding:7px 9px;border-radius:11px}
- .home-map-card .morocco-mark{width:29px;height:45px}
- .home-map-card strong{font-size:11px}
- .home-map-card span{font-size:9px}
+ 
+ 
+ 
+ 
  .home-photo-caption{right:14px;bottom:14px}
  .home-photo-caption span{font-size:10px}
  .home-photo-caption strong{font-size:18px}
  .home-features{grid-template-columns:1fr;gap:9px;margin:0 14px;padding:16px 0 22px}
  .home-feature-card{min-height:88px;gap:12px;padding:8px}
  .home-feature-visual{width:82px;height:70px;flex-basis:82px}
- .home-feature-map .morocco-mark{width:34px;height:58px}
+ 
  .home-feature-copy strong{font-size:15px}
  .home-feature-copy span{font-size:11px}
  .home-feature-copy b{margin-right:auto}
@@ -319,12 +319,12 @@ body{background:#F4F7FB;color:#26364A}
 .home-cta-secondary{border-color:#BFD3E7;background:#FFFFFF;color:#1558A6}
 .home-trust-points b{background:#E2F4EF;color:#137D68}
 .home-hero-visual{background:#EAF3FC}
-.home-map-card{border-color:#FFFFFF;background:#FFFFFF}
-.home-map-card strong{color:#123B68}
-.home-map-card span{color:#607286}
+
+
+
 .home-feature-card{border-color:#DCE5EF;background:#FFFFFF}
 .home-feature-card:hover{border-color:#AFC9E3}
-.home-feature-visual,.home-feature-map{background:linear-gradient(145deg,#EEF5FC,#DCEAF7)}
+
 .home-feature-copy{color:#123B68}
 .home-feature-copy b{color:#1558A6}
 .cargo-categories{border-color:#DCE5EF;background:#F4F7FB}
@@ -406,11 +406,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .entry-primary:hover{transform:translateY(-2px);box-shadow:0 13px 26px #075da544}
 .entry-primary span{font-size:25px}
 .entry-guest-note{margin:12px 0 0;color:#5d7790;font-size:12px;font-weight:750}
-.entry-map-panel{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;overflow:hidden;border:1px solid #c5e2f7;border-radius:22px;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#e7f5ff 48%,#cce8fb 100%)}
-.entry-map-panel .morocco-mark{position:relative;inset:auto;width:clamp(125px,19vw,185px);height:235px;filter:drop-shadow(0 8px 9px #083b7633)}
-.entry-map-panel>strong{position:relative;z-index:1;margin-top:4px;color:#104778;font-size:16px;font-weight:950}
-.entry-map-panel>span{position:relative;z-index:1;margin-top:5px;color:#5d7790;font-size:12px;font-weight:750}
-.entry-map-glow{position:absolute;inset:12%;border:1px dashed #8fc5eb;border-radius:50%;box-shadow:0 0 0 22px #fff4,0 0 0 44px #fff3}
+
+
+
+
+
 .entry-account{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:28px;margin-top:24px;padding:clamp(20px,3vw,32px);border:1px solid #dce9f4;border-radius:20px;background:#fff;box-shadow:0 8px 25px #123f690b}
 .entry-account-intro h2,.entry-signed-in h2{margin:7px 0;color:#103e70;font-size:clamp(22px,3vw,29px);font-weight:950}
 .entry-account-intro .muted,.entry-signed-in .muted{margin:0;line-height:1.9}
@@ -427,8 +427,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .entry-copy{text-align:center}
  .entry-copy h1{font-size:clamp(29px,8vw,42px)}
  .entry-copy>p:not(.home-kicker):not(.entry-guest-note){font-size:14px}
- .entry-map-panel{min-height:250px}
- .entry-map-panel .morocco-mark{height:175px;width:120px}
+ 
+ 
  .entry-account{grid-template-columns:1fr;gap:16px}
  .entry-signed-in{align-items:flex-start;flex-direction:column}
  .services-topbar{gap:12px}
@@ -445,10 +445,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .approved-entry-main{padding:clamp(12px,2vw,24px);background:linear-gradient(180deg,#eaf5ff,#fff)}
 .approved-entry-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.8fr);gap:clamp(14px,2vw,24px);max-width:1380px;margin:auto;align-items:stretch}
 .approved-entry-visual{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:570px;overflow:hidden;border:5px solid #fff;border-radius:24px;background:linear-gradient(145deg,#bfe4ff,#fff 52%,#c9e6fb);box-shadow:0 14px 38px #0a3c7022}
-.approved-entry-map{position:absolute;top:2%;right:2%;display:flex;align-items:center;gap:10px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;z-index:2}
-.approved-entry-map .morocco-mark{position:static;width:clamp(145px,20vw,245px);height:clamp(245px,43vw,385px);flex:0 0 auto;object-fit:contain;filter:brightness(0) saturate(100%) invert(18%) sepia(94%) saturate(6041%) hue-rotate(352deg) brightness(93%) contrast(112%) drop-shadow(0 5px 7px #6f101044)}
-.approved-entry-map small{display:block;margin-top:5px;font-size:9px;font-weight:700;line-height:1.4}.approved-entry-map small a{color:#27628f;text-decoration:underline}
-.approved-entry-map span{max-width:130px;padding:10px 12px;border:1px solid #ffffffd9;border-radius:14px;background:#ffffffed;box-shadow:0 7px 22px #063c7b20;color:#0c4683;font-size:13px;font-weight:900}
+
+
+
+
 .approved-entry-brand{position:relative;z-index:2;display:grid;justify-items:start;gap:5px;padding:25px 28px 0;color:#063b80}
 .approved-entry-brand svg{width:88px;height:54px}
 .approved-entry-brand strong{font-size:clamp(40px,6vw,76px);font-weight:1000;line-height:1;letter-spacing:-2px}
@@ -516,8 +516,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .approved-entry-visual{min-height:380px}
  .approved-entry-brand{padding:18px 16px 0}
  .approved-entry-brand strong{font-size:43px}
- .approved-entry-map .morocco-mark{width:58px;height:105px}
- .approved-entry-map span{font-size:10px}
+ 
+ 
  .approved-entry-vehicles{height:48%}
  .approved-entry-vehicles img{max-height:225px}
  .approved-login-card{padding:13px;border-width:3px}
@@ -543,70 +543,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .approved-entry-topbar .home-brand .brand-word>span{color:#9ed5ff}
 
 
-/* Mobile entry hero repair: keep the Morocco card, brand, and vehicle photos in separate rows. */
-@media(max-width:900px){
-  .approved-entry-visual{
-    min-height:500px;
-    justify-content:flex-start;
-    gap:0;
-  }
-  .approved-entry-map{
-    position:relative;
-    inset:auto;
-    align-self:flex-end;
-    width:max-content;
-    max-width:calc(100% - 28px);
-    margin:14px 14px 0;
-    padding:7px 10px;
-    gap:8px;
-  }
-  .approved-entry-map .morocco-mark{
-    width:48px;
-    height:82px;
-    flex:0 0 auto;
-  }
-  .approved-entry-map span{
-    max-width:150px;
-    font-size:12px;
-    line-height:1.5;
-  }
-  .approved-entry-brand{
-    align-self:flex-start;
-    width:100%;
-    padding:12px 18px 0;
-    gap:8px;
-  }
-  .approved-entry-brand strong{
-    font-size:clamp(38px,9vw,52px);
-    line-height:1.12;
-    letter-spacing:-1px;
-  }
-  .approved-entry-brand b{
-    max-width:100%;
-    font-size:clamp(14px,3.8vw,18px);
-    line-height:1.6;
-    overflow-wrap:anywhere;
-  }
-  .approved-entry-vehicles{
-    height:42%;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:7px;
-    padding:0 8px 8px;
-  }
-  .approved-entry-vehicles img,
-  .approved-entry-vehicles img+img{
-    width:100%;
-    height:100%;
-    max-height:230px;
-    min-width:0;
-    object-fit:contain;
-  }
-}
+
 @media(max-width:600px){
   .approved-entry-visual{min-height:500px}
-  .approved-entry-map{margin:12px 12px 0;max-width:calc(100% - 24px)}
-  .approved-entry-map .morocco-mark{width:42px;height:72px}
-  .approved-entry-map span{font-size:11px}
+  
+  
+  
   .approved-entry-brand{padding:10px 15px 0}
   .approved-entry-brand strong{font-size:clamp(36px,10vw,44px)}
   .approved-entry-brand b{font-size:14px;line-height:1.55}
@@ -657,7 +599,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .passkey-list { display: grid; gap: 12px; margin-top: 16px; }
 .passkey-list .offer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .passkey-list .offer-row .text-button { margin-inline-start: auto; }
-@media (max-width: 560px) { .passkey-list .offer-row { align-items: flex-start; flex-direction: column; } .passkey-list .offer-row .text-button { margin-inline-start: 0; } }
+@media (max-width: 560px){ .passkey-list .offer-row { align-items: flex-start; flex-direction: column; } .passkey-list .offer-row .text-button { margin-inline-start: 0; } }
 
 
 /* Dedicated bus category cards; retain the approved blue/white design. */
@@ -667,12 +609,11 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .approved-bus-categories .approved-category-grid strong{display:block;padding:10px 8px;color:var(--navy);text-align:center}
 
 
-/* Keep the Morocco map prominent and restore its approved red appearance. */
-.approved-small-truck-category{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}
+
 .approved-small-truck-category .approved-category-grid a{border:1px solid var(--line);background:#fff}
 .approved-small-truck-category .approved-category-grid img{object-fit:contain;aspect-ratio:16/10}
 .approved-small-truck-category .approved-category-grid strong{display:block;padding:10px 8px;color:var(--navy);text-align:center}
-@media(max-width:640px){.approved-entry-map{top:2%;right:1%;gap:4px}.approved-entry-map .morocco-mark{width:clamp(112px,34vw,165px);height:clamp(205px,60vw,285px)}.approved-entry-map span{max-width:105px;padding:7px 8px;font-size:11px}}
+@media(max-width:640px){}
 
 
 .cargo-space-field{grid-column:1/-1;min-width:0;margin:0;padding:14px;border:1px solid var(--line);border-radius:14px}
@@ -726,8 +667,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .vehicle-subtype-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:10px;background:#e2f0ff;color:#0b5cc1;font-size:22px}
 @media(max-width:640px){.vehicle-category-grid{gap:7px}.vehicle-category-card{border-radius:12px;padding-bottom:7px}.vehicle-category-card img{height:clamp(72px,24vw,112px)}.vehicle-category-card span{padding:8px 3px 2px;font-size:12px}.vehicle-category-card small{font-size:9px;padding:0 3px}.vehicle-category-card b{width:21px;height:21px;inset-inline-end:5px;top:5px;font-size:17px}.vehicle-subtype-panel{padding:10px}.vehicle-subtype-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vehicle-subtype-card{gap:5px;padding:6px}.vehicle-subtype-card img{height:56px}.vehicle-subtype-card strong{font-size:11px}.vehicle-subtype-card small{font-size:10px}}
 
-/* Keep the mobile welcome map and brand in separate, measurable rows. */
-@media(max-width:900px){.approved-entry-map{position:relative!important;inset:auto!important;align-self:flex-end;flex:0 0 auto;margin:12px 12px 0!important;z-index:3}.approved-entry-brand{position:relative!important;inset:auto!important;align-self:flex-start;flex:0 0 auto;margin-top:12px!important;z-index:2}.approved-entry-vehicles{z-index:1}}
+
 
 
 /* Mobile welcome hero: use normal document flow so the brand never collides with vehicle photos. */
@@ -740,14 +680,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 }
 
 
-/* Final entry-screen corrections: keep the approved direct login layout and map credit unobtrusive. */
-.approved-entry-role-choice{display:none!important}
-.approved-entry-map .morocco-mark{width:clamp(90px,8vw,112px);height:clamp(150px,13vw,185px)}
+
+
 @media(max-width:900px){
-  .approved-entry-map .morocco-mark{width:48px;height:82px}
+  
   }
 @media(max-width:640px){
-  .approved-entry-map .morocco-mark{width:clamp(112px,34vw,165px);height:clamp(205px,60vw,285px)}
+  
   }
 
 
@@ -758,26 +697,25 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @media(max-width:640px){.vehicle-subtype-card{grid-template-columns:88px minmax(0,1fr);gap:8px;min-height:82px}.vehicle-subtype-card img{width:80px!important;height:56px!important}.vehicle-subtype-card strong{font-size:11px}}
 
 
-/* Map presentation repair: keep the complete map clear; keep legal attribution in the footer. */
-.approved-entry-map{position:absolute;top:2%;right:2%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;z-index:2}
-.approved-map-art{position:relative;display:block;flex:0 0 auto;width:clamp(120px,15vw,180px);height:clamp(205px,28vw,300px)}
-.approved-map-art .morocco-mark{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:brightness(0) saturate(100%) invert(18%) sepia(94%) saturate(6041%) hue-rotate(352deg) brightness(93%) contrast(112%) drop-shadow(0 5px 7px #6f101044)}
-.approved-entry-map>span{max-width:180px;padding:7px 10px;border:1px solid #ffffffd9;border-radius:12px;background:#ffffffed;box-shadow:0 7px 22px #063c7b20;color:#0c4683;font-size:12px;font-weight:900;text-align:center}
-.approved-map-attribution{display:block;flex-basis:100%;width:100%;margin-top:8px;color:#607286;font-size:10px;line-height:1.6;text-align:center}
-.approved-map-attribution summary{cursor:pointer;color:#607286;font-size:10px;font-weight:800;list-style:none}
-.approved-map-attribution summary::-webkit-details-marker{display:none}
-.approved-map-attribution summary:after{content:" ＋";color:#27628f}
-.approved-map-attribution[open] summary:after{content:" −"}
-.approved-map-attribution span{display:block;margin-top:6px}
-.approved-map-attribution a{color:#27628f;text-decoration:underline}
+
+
+
+
+
+
+
+
+
+
+
 @media(max-width:900px){
- .approved-entry-map{position:relative!important;inset:auto!important;align-self:flex-end;flex:0 0 auto;margin:12px 12px 0!important}
- .approved-map-art{width:clamp(112px,34vw,165px);height:clamp(205px,60vw,285px)}
- .approved-entry-map>span{font-size:11px}
- .approved-map-attribution{font-size:9px}
+ 
+ 
+ 
+ 
 }
 @media(min-width:901px){
- .approved-entry-map{left:3%;right:auto;top:4%;width:auto;max-width:45%}
+ 
 }
 
 
@@ -1143,10 +1081,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-panel{min-width:0;padding:12px;border:1px solid #cbdcf3;border-radius:14px;background:#fff;box-shadow:0 4px 15px #153b6c0d}
 .owner-panel>header{display:flex;justify-content:space-between;align-items:center;margin:-12px -12px 10px;padding:11px 13px;border-bottom:1px solid #dce8f7;background:#eaf3ff;border-radius:14px 14px 0 0;color:#082f67}
 .owner-panel>header h2{margin:0;font-size:16px;font-weight:950}.owner-cargo-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #e5edf8}.owner-cargo-thumb{display:grid;place-items:center;width:58px;height:52px;border-radius:9px;background:#eaf3ff;font-size:27px}.owner-cargo-info{display:grid;gap:3px;flex:1;min-width:0}.owner-cargo-info strong{font-size:12px}.owner-cargo-info small{font-size:10px;color:#60758c}.owner-cargo-row>bdi{font-size:10px;color:#60758c}
-.owner-route-visual{position:relative;height:260px;overflow:hidden;border-radius:10px;background:linear-gradient(145deg,#0b5790,#072e68 60%,#0b5484)}.owner-route-water{position:absolute;inset:14px auto auto 14px;color:#b8e5ff;font-size:12px;font-style:italic}.owner-route-land{position:absolute;inset:18% 20% 8% 20%;background:linear-gradient(135deg,#ff8b8b,#dc2626 48%,#991b1b);clip-path:polygon(28% 0,78% 5%,94% 40%,72% 60%,65% 100%,28% 82%,14% 47%);opacity:.98;box-shadow:0 0 22px #ef444466}.owner-route-visual svg{position:absolute;inset:0;width:100%;height:100%}.owner-city{position:absolute;z-index:2;padding:5px 9px;border-radius:18px;background:#092c62;color:#fff;font-size:11px;font-weight:900}.owner-city-casa{left:28%;top:48%}.owner-city-tanger{left:59%;top:12%}.owner-city-marrakech{left:17%;top:72%}.owner-map-note{display:block;margin-top:8px;color:#71849a;font-size:10px}.owner-selected-panel>p{font-size:12px;line-height:1.8;color:#60758c}.owner-detail-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e5edf8;font-size:12px}.owner-detail-line strong{color:#087b43}.owner-owner-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:16px;border:1px solid #cbdcf3;border-radius:14px;background:#eaf2ff}.owner-owner-controls h2{margin:3px 0;color:#092f68;font-size:18px}.owner-owner-controls p{margin:0;color:#526b85;font-size:12px;line-height:1.7}.owner-owner-controls>div>small{color:#0b7b4c;font-weight:900}
+.owner-route-water{position:absolute;inset:14px auto auto 14px;color:#b8e5ff;font-size:12px;font-style:italic}.owner-route-land{position:absolute;inset:18% 20% 8% 20%;background:linear-gradient(135deg,#ff8b8b,#dc2626 48%,#991b1b);clip-path:polygon(28% 0,78% 5%,94% 40%,72% 60%,65% 100%,28% 82%,14% 47%);opacity:.98;box-shadow:0 0 22px #ef444466}.owner-selected-panel>p{font-size:12px;line-height:1.8;color:#60758c}.owner-detail-line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e5edf8;font-size:12px}.owner-detail-line strong{color:#087b43}.owner-owner-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:16px;border:1px solid #cbdcf3;border-radius:14px;background:#eaf2ff}.owner-owner-controls h2{margin:3px 0;color:#092f68;font-size:18px}.owner-owner-controls p{margin:0;color:#526b85;font-size:12px;line-height:1.7}.owner-owner-controls>div>small{color:#0b7b4c;font-weight:900}
 #owner-cargos{scroll-margin-top:16px}#owner-account-control-title{scroll-margin-top:16px}
 @media(max-width:1000px){.owner-dashboard-grid{grid-template-columns:1fr 1.4fr}.owner-selected-panel{grid-column:1/-1}}
-@media(max-width:680px){.owner-dashboard-hero{grid-template-columns:1fr;padding:14px}.owner-hero-vehicles{height:85px}.owner-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.owner-kpi{min-height:82px;padding:10px}.owner-kpi strong{font-size:20px}.owner-dashboard-grid{grid-template-columns:1fr}.owner-selected-panel{grid-column:auto}.owner-route-visual{height:210px}.owner-owner-controls{align-items:flex-start;flex-direction:column}.admin-main{padding:12px}}
+@media(max-width:680px){.owner-dashboard-hero{grid-template-columns:1fr;padding:14px}.owner-hero-vehicles{height:85px}.owner-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.owner-kpi{min-height:82px;padding:10px}.owner-kpi strong{font-size:20px}.owner-dashboard-grid{grid-template-columns:1fr}.owner-selected-panel{grid-column:auto}.owner-owner-controls{align-items:flex-start;flex-direction:column}.admin-main{padding:12px}}
 
 
 /* Owner dashboard: ten responsive navigation destinations */
@@ -1184,7 +1122,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-cargo-thumb{width:68px;height:58px;overflow:hidden;background:#edf5fc}
 .owner-cargo-thumb img{width:100%;height:100%;object-fit:contain}
 .owner-cargo-info strong{font-size:13px}
-.owner-route-visual{height:280px;border:1px solid #d7e6f4;box-shadow:inset 0 0 0 1px #ffffff18}
+
 .owner-owner-controls{border-radius:17px;background:linear-gradient(105deg,#e4f0ff,#fff);box-shadow:0 8px 22px #173d680b}
 .admin-section{margin-top:26px;padding:clamp(16px,2vw,24px);border:1px solid #d8e5f2;border-radius:18px;background:#fff;box-shadow:0 8px 24px #173d680a;scroll-margin-top:88px}
 .admin-section .section-heading{padding-bottom:13px;border-bottom:1px solid #e5edf6}
@@ -1192,13 +1130,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .admin-grid{gap:16px}
 .admin-card{min-width:0;padding:0 0 16px;overflow:hidden;border:1px solid #d8e5f2;border-radius:16px;background:#fff;box-shadow:0 7px 20px #153e680d;transition:transform .18s,box-shadow .18s,border-color .18s}
 .admin-card:hover{transform:translateY(-3px);border-color:#a9c9e7;box-shadow:0 13px 28px #153e6818}
-.admin-card h2,.admin-card>p,.admin-card>.hero-actions,.admin-card>.button,.admin-card>.admin-map-link,.admin-card>.admin-route-strip{margin-inline:16px}
+
 .admin-card h2{margin-top:14px;font-size:17px}
 .admin-card p{font-size:13px;line-height:1.8}
 .admin-visual-card{padding-bottom:17px}
 .admin-vehicle-photo{display:block;width:100%;height:170px;object-fit:contain;padding:8px 12px;background:linear-gradient(135deg,#eaf4fc,#f8fbff);border-bottom:1px solid #e0eaf4}
 .admin-visual-card-body{padding-top:1px}
-.admin-map-link{display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:9px 12px;border:1px solid #b9d5ec;border-radius:9px;background:#eff7ff;color:#075ba7;font-size:12px;font-weight:900}
+
 .admin-route-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding:11px 12px;border:1px solid #dce9f5;border-radius:11px;background:#f5f9fe;color:#17466f;font-size:12px;font-weight:900}
 .admin-route-strip span{min-width:0;overflow-wrap:anywhere}
 .admin-route-strip b{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#dceeff;color:#0875c7;font-size:18px}
@@ -1256,92 +1194,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @media(max-width:600px){.approved-entry-visual{min-height:500px}.approved-entry-vehicles{height:38% !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;padding:0 7px 7px !important;gap:5px !important}.approved-entry-vehicles img,.approved-entry-vehicles img+img{padding:3px !important;border-radius:9px !important}.entry-social-nav{gap:6px !important}.entry-social-nav a{width:33px;height:33px;flex-basis:33px;min-width:33px}}
 
 
-/* Mobile entry hero: keep map, vehicle gallery, and brand in normal flow. */
-@media (max-width: 900px) {
-  .approved-entry-visual {
-    box-sizing: border-box !important;
-    display: grid !important;
-    grid-template-rows: auto auto auto !important;
-    align-content: start !important;
-    justify-items: stretch !important;
-    gap: 12px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    height: auto !important;
-    padding: 12px !important;
-  }
-  .approved-entry-map {
-    position: relative !important;
-    inset: auto !important;
-    align-self: center !important;
-    justify-self: center !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    min-width: 0 !important;
-    justify-content: center !important;
-  }
-  .approved-entry-map .morocco-mark {
-    width: 42px !important;
-    height: 72px !important;
-    max-width: 42px !important;
-    flex: 0 0 42px !important;
-  }
-  .approved-entry-vehicles {
-    position: relative !important;
-    inset: auto !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-    gap: 6px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-    max-height: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  .approved-entry-vehicles img,
-  .approved-entry-vehicles img + img {
-    display: block !important;
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: clamp(92px, 25vw, 150px) !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    object-position: center !important;
-    padding: 3px !important;
-    border-radius: 10px !important;
-  }
-  .approved-entry-brand {
-    position: relative !important;
-    inset: auto !important;
-    align-self: stretch !important;
-    justify-self: stretch !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 0 4px 4px !important;
-    margin: 0 !important;
-  }
-  .approved-entry-brand svg {
-    width: 62px !important;
-    height: 42px !important;
-  }
-  .approved-entry-brand strong {
-    font-size: clamp(34px, 9vw, 48px) !important;
-    line-height: 1.05 !important;
-  }
-  .approved-entry-brand b {
-    font-size: clamp(12px, 3.5vw, 16px) !important;
-    line-height: 1.5 !important;
-  }
-}
-@media (max-width: 380px) {
+
+@media (max-width: 380px){
   .approved-entry-visual { padding: 9px !important; gap: 9px !important; }
   .approved-entry-vehicles { gap: 4px !important; }
   .approved-entry-vehicles img,
@@ -1436,7 +1290,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   outline:3px solid #f0b429;
   outline-offset:2px;
 }
-@media(max-width:680px) {
+@media(max-width:680px){
   .owner-admin-nav .owner-contact-button {
     grid-column:1 / -1;
     width:100%;
@@ -1521,91 +1375,41 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @media(max-width:680px){.owner-trip-focus{padding:11px}.owner-trip-focus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-trip-route,.owner-trip-actions{grid-column:1/-1}.owner-trip-vehicle img{height:90px}}
 
 
-/* 2026-12-12: enlarge the complete Morocco map while preserving the brand's separate desktop column. */
-.approved-entry-map{z-index:3;top:2%;right:2%;display:flex;align-items:center;justify-content:center;gap:8px;}
-.approved-entry-map .morocco-mark{width:clamp(150px,21vw,220px);height:clamp(210px,31vw,320px);max-width:100%;object-fit:contain;object-position:center;}
-@media(min-width:901px){.approved-entry-visual{min-height:620px}.approved-entry-map{left:3%;right:auto;width:40%;max-width:40%;}.approved-entry-map .morocco-mark{width:clamp(150px,21vw,220px);height:clamp(210px,31vw,320px)}}
 
 
-/* 2026-12-12: keep the complete Morocco map image inside its measured frame at every viewport. */
-.approved-map-art{position:relative!important;display:block!important;flex:0 0 auto!important;width:clamp(120px,15vw,180px)!important;height:clamp(205px,28vw,300px)!important;overflow:hidden}
-.approved-map-art .morocco-mark{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important}
-@media(max-width:900px){.approved-map-art{width:clamp(112px,34vw,165px)!important;height:clamp(205px,60vw,285px)!important}}
+@media(min-width:901px){.approved-entry-visual{min-height:620px}}
 
 
-/* QA fix: make the Morocco map image's rendered border box exactly match its frame.
-   This prevents intrinsic image sizing and inherited image rules from extending below
-   the frame on tablet widths while retaining the complete source via object-fit:contain. */
-.approved-map-art { box-sizing:border-box!important; }
-/* Corrected geographic outline is nearly square; size its frame to the source viewBox. */
-.approved-map-art { width:clamp(150px,18vw,220px)!important; height:auto!important; aspect-ratio:0.968/1!important; }
-@media(max-width:900px){.approved-map-art{width:clamp(120px,34vw,165px)!important;height:auto!important;aspect-ratio:0.968/1!important}}
-.approved-map-art .morocco-mark {
-  box-sizing:border-box!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  margin:0!important;
-  padding:0!important;
-  vertical-align:top!important;
-  object-fit:contain!important;
-  object-position:center!important;
-}
 
 
-/* Homepage map feature aligned with the approved Arabic RTL reference */
-.barkoul-map-feature {
-  width: min(1280px, calc(100% - 32px));
-  margin: 24px auto;
-  padding: clamp(18px, 3vw, 34px);
-  display: grid;
-  grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
-  gap: clamp(18px, 3vw, 34px);
-  align-items: center;
-  direction: rtl;
-  text-align: right;
-  background: #fff;
-  border: 1px solid #d6e4f0;
-  border-radius: 22px;
-  box-shadow: 0 8px 26px rgba(11, 79, 138, .08);
-}
-.barkoul-map-copy h2 { margin: 6px 0 10px; color: #073661; font-size: clamp(1.45rem, 2.5vw, 2.1rem); }
-.barkoul-map-copy > p:not(.eyebrow) { color: #4b6584; line-height: 1.8; }
-.barkoul-map-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; }
+@media(max-width:900px){}
+
+
+
+
+@media(max-width:900px){}
+
+
+
+
+
+
+
 .barkoul-public-email { color: #0b4f8a; font-weight: 700; text-decoration: none; }
-.barkoul-map-stage {
-  min-width: 0;
-  min-height: 280px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  background: #f4f8fc;
-  border: 1px solid #d6e4f0;
-  border-radius: 16px;
+
+
+
+
+
+@media (max-width: 760px){
+  
+  
+  
 }
-.barkoul-map-stage > img { display: block; align-self: center; width: 100%; height: clamp(360px, 43vw, 540px); max-height: none; object-fit: contain; object-position: center; }
-.barkoul-map-vehicle-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.barkoul-map-vehicle-strip span {
-  min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px;
-  padding: 8px 4px; color: #073661; font-size: .82rem; font-weight: 700; text-align: center;
-  background: #fff; border: 1px solid #d6e4f0; border-radius: 12px;
-}
-.barkoul-map-vehicle-strip img { width: 100%; height: 64px; object-fit: contain; }
-@media (max-width: 760px) {
-  .barkoul-map-feature { grid-template-columns: 1fr; }
-  .barkoul-map-stage { min-height: 220px; }
-  .barkoul-map-stage > img { height: clamp(300px, 82vw, 390px); }
-}
-@media (max-width: 420px) {
-  .barkoul-map-feature { width: calc(100% - 20px); padding: 14px; }
-  .barkoul-map-vehicle-strip span { font-size: .72rem; }
-  .barkoul-map-vehicle-strip img { height: 48px; }
+@media (max-width: 420px){
+  
+  
+  
 }
 
 /* 2026-12-12: compact vehicle and cargo photos so each complete image stays visible. */
@@ -1656,7 +1460,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .owner-trip-vehicle img { height: 82px !important; }
 .cargo-card-image { max-height: 112px !important; object-fit: contain !important; }
 .approved-category-grid > a img { height: 104px !important; object-fit: contain !important; }
-@media (max-width: 600px) {
+@media (max-width: 600px){
   .approved-entry-vehicle-card img { height: 62px !important; }
   .approved-hero-vehicle-card img,
   .approved-services-hero-photo.approved-hero-vehicle-showcase .approved-hero-vehicle-card img {
@@ -1678,14 +1482,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @media(max-width:560px){.account-type-option .account-type-image{width:68px;height:50px}}
 
 
-/* Homepage transport showcase: replaces the map panel without changing app flows. */
-.barkoul-transport-banner{
-  display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.4fr);gap:clamp(18px,3vw,38px);
-  align-items:center;margin:clamp(22px,4vw,44px) auto;padding:clamp(20px,3vw,36px);
-  width:min(1180px,calc(100% - 32px));border:1px solid #d7e7f6;border-radius:26px;
-  background:linear-gradient(135deg,#f8fcff 0%,#e8f3fc 55%,#dcecf9 100%);
-  box-shadow:0 18px 48px rgba(24,72,116,.10);overflow:hidden;
-}
+
 .barkoul-transport-copy{min-width:0}
 .barkoul-transport-copy h2{margin:8px 0 12px;color:#123b70;font-size:clamp(1.45rem,2.5vw,2.15rem);line-height:1.35}
 .barkoul-transport-copy>p:not(.eyebrow){margin:0 0 20px;color:#425d78;line-height:1.9}
@@ -1706,3 +1503,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .barkoul-transport-vehicles img{height:100px}
   .barkoul-transport-vehicles figcaption{font-size:.72rem}
 }
+
+/* Desert transport scene replacing all former map artwork. */
+.approved-entry-desert{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;min-height:clamp(190px,28vw,330px);overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#b8e3f5 0%,#f8d39a 43%,#d88a39 44%,#a9531e 100%);box-shadow:0 12px 30px #4e2a1230}
+.approved-entry-desert:before,.approved-entry-desert:after{content:"";position:absolute;z-index:-1;left:-8%;width:116%;height:65%;border-radius:50% 50% 0 0}
+.approved-entry-desert:before{bottom:8%;background:linear-gradient(165deg,#f6bd6e,#d77b32 65%,#a94e20);transform:rotate(-5deg)}
+.approved-entry-desert:after{bottom:-25%;background:linear-gradient(175deg,#e8a04a,#a94d1f 80%);transform:rotate(4deg)}
+.approved-desert-sun{position:absolute;top:12%;left:12%;width:clamp(42px,7vw,82px);aspect-ratio:1;border-radius:50%;background:#fff0bf;box-shadow:0 0 45px #fff2b8aa}
+.approved-desert-copy{position:relative;z-index:1;width:100%;padding:18px 14px;text-align:center;color:#fff;text-shadow:0 2px 5px #60300d99;background:linear-gradient(transparent,#6b351c66)}
+.approved-desert-copy strong{display:block;font-size:clamp(18px,3vw,30px);font-weight:950;line-height:1.5}
+.approved-desert-copy small{display:block;margin-top:4px;font-size:clamp(12px,1.5vw,16px);font-weight:700}
+.owner-transport-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.owner-transport-photos figure{margin:0;min-width:0;text-align:center;background:#f4f9fd;border:1px solid #d8e6f2;border-radius:12px;padding:7px}
+.owner-transport-photos img{display:block;width:100%;height:88px;object-fit:contain}
+.owner-transport-photos figcaption{padding-top:5px;color:#17466f;font-size:12px;font-weight:800}
+@media(max-width:600px){.approved-entry-desert{min-height:180px;border-radius:15px}.owner-transport-photos img{height:62px}.owner-transport-photos figure{padding:4px}.owner-transport-photos figcaption{font-size:10px}}

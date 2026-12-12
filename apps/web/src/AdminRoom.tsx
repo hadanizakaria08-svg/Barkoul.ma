@@ -250,14 +250,14 @@ export default function AdminRoom({
           </div>)}
           <a className="button button-light" href="#owner-cargos">عرض جميع الشحنات</a>
         </article>
-        <article className="owner-panel owner-map-panel">
-          <header><h2>خريطة المغرب – مسارات الشحن</h2><span>📍</span></header>
-          <div className="owner-route-visual" role="img" aria-label="رسم توضيحي لمسارات الشحن بين مدن المغرب">
-            <div className="owner-route-water">المحيط الأطلسي</div><div className="owner-route-land"></div>
-            <span className="owner-city owner-city-casa">الدار البيضاء</span><span className="owner-city owner-city-tanger">طنجة</span><span className="owner-city owner-city-marrakech">مراكش</span>
-            <svg viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true"><path d="M160 238 C205 205 218 165 290 158 S360 100 390 55" fill="none" stroke="#ffd12b" strokeWidth="6" strokeLinecap="round" strokeDasharray="10 8"/></svg>
+        <article className="owner-panel owner-transport-panel">
+          <header><h2>خدمات النقل عبر المغرب</h2><span>🚚</span></header>
+          <p>منصة واحدة لربط أصحاب البضائع بمختلف وسائل النقل.</p>
+          <div className="owner-transport-photos">
+            <figure><img src="./vehicles/small-truck-960.webp" alt="شاحنة صغيرة" loading="lazy"/><figcaption>شاحنات صغيرة</figcaption></figure>
+            <figure><img src="./vehicles/coach-bus-960.webp" alt="حافلة" loading="lazy"/><figcaption>حافلات</figcaption></figure>
+            <figure><img src="./vehicles/large-truck-960.webp" alt="شاحنة كبيرة" loading="lazy"/><figcaption>شاحنات كبيرة</figcaption></figure>
           </div>
-          <small className="owner-map-note">رسم توضيحي فقط؛ لا يعرض تتبع GPS حياً في هذه النسخة.</small>
         </article>
         <article className="owner-panel owner-selected-panel">
           <header><h2>تفاصيل الشحنات والعمليات</h2><span>🔎</span></header>
