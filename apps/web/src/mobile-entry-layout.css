@@ -123,3 +123,12 @@
     touch-action: manipulation !important;
   }
 }
+
+
+/* 2026-12-12: restore a prominent full-height Morocco map on mobile entry. */
+@media(max-width:900px){
+ .approved-entry-map{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;width:100%!important;min-height:0!important;}
+ .approved-entry-map .morocco-mark{display:block!important;width:clamp(150px,48vw,230px)!important;height:clamp(210px,58vw,300px)!important;max-width:100%!important;max-height:none!important;flex:0 0 auto!important;object-fit:contain!important;object-position:center!important;}
+ .approved-entry-map span{display:none!important}
+}
+@media(max-width:380px){.approved-entry-map .morocco-mark{width:148px!important;height:205px!important}}
