@@ -13,18 +13,17 @@ function Gate({ title, detail, children }: { title: string; detail: string; chil
 }
 
 export default function OwnerConsole(props: OwnerConsoleProps) {
-  const { user, profileRole, profileLoading, profileError, onRefreshRole, onSignOut, onSignInWithPasskey, passkeyBusy, passkeyMessage } = props;
+  const { user, profileRole, profileLoading, profileError, onRefreshRole, onSignOut } = props;
   const enabled = Boolean(user?.id === OWNER_ID && profileRole === "admin" && !profileLoading && !profileError);
   const state = useOwnerConsole(enabled);
   const [paymentRef, setPaymentRef] = useState("");
   const [selectedAccount, setSelectedAccount] = useState("");
   const [deletePhrase, setDeletePhrase] = useState("");
 
-  if (!user) return <Gate title="غرفة المدير" detail="سجّل الدخول أولاً. هذه المنطقة محمية. استخدم مفتاح المرور أو سجّل الدخول بحساب المالك.">
+  if (!user) return <Gate title="غرفة المدير" detail="سجّل الدخول بحساب المالك للوصول إلى لوحة الإدارة المحمية.">
     <div className="oc-gate-links">
-      <button className="oc-button primary" type="button" onClick={onSignInWithPasskey} disabled={passkeyBusy}>{passkeyBusy ? "جارٍ التحقق بالبصمة…" : "الدخول بالبصمة أو مفتاح المرور"}</button>
-      {passkeyMessage && <p role="status">{passkeyMessage}</p>}
-      <a className="oc-button" href="./#entry-account">تسجيل الدخول بكلمة المرور</a>
+      <p role="status">الدخول بالبريد الإلكتروني وكلمة المرور متاح. الدخول بالبصمة متوقف مؤقتاً إلى حين ضبط نطاق WebAuthn النهائي.</p>
+      <a className="oc-button primary" href="./#entry-account">الدخول بحساب المالك بالبريد وكلمة المرور</a>
       <a className="oc-button" href="./">العودة إلى المنصة</a>
     </div>
   </Gate>;
