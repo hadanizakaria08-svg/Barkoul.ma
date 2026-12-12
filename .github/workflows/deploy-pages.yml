@@ -1,4 +1,5 @@
 name: Deploy Barkoul.ma to GitHub Pages
+# Production pushes are deployed by the default-branch workflow.
 
 on:
   workflow_run:
