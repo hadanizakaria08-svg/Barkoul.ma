@@ -1604,3 +1604,65 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .barkoul-map-vehicle-strip span { font-size: .72rem; }
   .barkoul-map-vehicle-strip img { height: 48px; }
 }
+
+/* 2026-12-12: compact vehicle and cargo photos so each complete image stays visible. */
+.approved-entry-vehicle-card img {
+  width: 100% !important;
+  height: clamp(58px, 9vw, 104px) !important;
+  max-height: 104px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+.approved-hero-vehicle-card img,
+.approved-services-hero-photo.approved-hero-vehicle-showcase .approved-hero-vehicle-card img {
+  width: 100% !important;
+  height: clamp(72px, 10vw, 118px) !important;
+  max-height: 118px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+.approved-services-hero-photo.approved-hero-vehicle-showcase {
+  height: auto !important;
+  min-height: 0 !important;
+}
+.approved-hero-vehicle-card {
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+.vehicle-category-tab img,
+.vehicle-picker-layout .vehicle-feature > img,
+.vehicle-picker-layout .vehicle-icon-card .vehicle-type-picture img,
+.vehicle-subtype-card img,
+.vehicle-category-card img,
+.admin-vehicle-photo,
+.owner-hero-vehicles img,
+.owner-trip-vehicle img,
+.cargo-vehicle-image {
+  object-fit: contain !important;
+  object-position: center !important;
+  max-width: 100% !important;
+}
+.vehicle-picker-layout .vehicle-feature > img {
+  height: clamp(96px, 15vw, 145px) !important;
+}
+.vehicle-picker-layout .vehicle-icon-card .vehicle-type-picture {
+  height: clamp(64px, 12vw, 96px) !important;
+}
+.admin-vehicle-photo { height: 132px !important; }
+.owner-hero-vehicles { height: 92px !important; }
+.owner-trip-vehicle img { height: 82px !important; }
+.cargo-card-image { max-height: 112px !important; object-fit: contain !important; }
+.approved-category-grid > a img { height: 104px !important; object-fit: contain !important; }
+@media (max-width: 600px) {
+  .approved-entry-vehicle-card img { height: 62px !important; }
+  .approved-hero-vehicle-card img,
+  .approved-services-hero-photo.approved-hero-vehicle-showcase .approved-hero-vehicle-card img {
+    height: 72px !important;
+  }
+  .vehicle-picker-layout .vehicle-feature > img { height: 96px !important; }
+  .vehicle-picker-layout .vehicle-icon-card .vehicle-type-picture { height: 64px !important; }
+  .admin-vehicle-photo { height: 108px !important; }
+  .owner-hero-vehicles { height: 76px !important; }
+  .cargo-card-image { max-height: 88px !important; }
+  .approved-category-grid > a img { height: 82px !important; }
+}
