@@ -7,7 +7,7 @@ test("renders the approved Arabic RTL welcome screen with transport illustration
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator(".approved-entry-hero")).toBeVisible();
-  await expect(page.getByRole("img", { name: "شبكة نقل توضيحية داخل المغرب — الحدود الرسمية قيد الاعتماد" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "خريطة جغرافية للمغرب توضح نطاق تغطية خدمات Barkoul والمدن الرئيسية" })).toBeVisible();
   await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
   await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
   await expect(page.locator(".account-type-picker")).toHaveCount(0);
