@@ -1537,6 +1537,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
    This prevents intrinsic image sizing and inherited image rules from extending below
    the frame on tablet widths while retaining the complete source via object-fit:contain. */
 .approved-map-art { box-sizing:border-box!important; }
+/* Corrected geographic outline is nearly square; size its frame to the source viewBox. */
+.approved-map-art { width:clamp(150px,18vw,220px)!important; height:auto!important; aspect-ratio:0.968/1!important; }
+@media(max-width:900px){.approved-map-art{width:clamp(120px,34vw,165px)!important;height:auto!important;aspect-ratio:0.968/1!important}}
 .approved-map-art .morocco-mark {
   box-sizing:border-box!important;
   display:block!important;
