@@ -741,7 +741,7 @@ export default function App() {
         </section>
         <a className="approved-guest-entry" href="?page=services">تصفح خدمات الموقع كزائر <span>←</span></a>
       </main>
-      <footer className="approved-entry-footer"><span>♧ دعم فني ومساعدة</span><span>✓ أمان وموثوقية</span><span>♧ سهولة في الاستخدام</span><span>▣ نقل سريع ومضمون</span><strong>Barkoul.ma — نقل آمن، تجارتك في أمان</strong><span className="approved-map-note">رسم توضيحي خاص بمنصة Barkoul</span></footer>
+      <footer className="approved-entry-footer"><span>♧ دعم فني ومساعدة</span><span>✓ أمان وموثوقية</span><span>♧ سهولة في الاستخدام</span><span>▣ نقل سريع ومضمون</span><strong>Barkoul.ma — نقل آمن، تجارتك في أمان</strong><span className="approved-nationwide-note">رسم توضيحي خاص بمنصة Barkoul</span></footer>
     </div>;
   }
 

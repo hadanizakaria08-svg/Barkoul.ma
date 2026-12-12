@@ -557,13 +557,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 
 /* Desktop/tablet landscape: use two non-overlapping columns inside the hero. */
 @media(min-width:901px){
-  .approved-entry-map{
     left:3%;right:auto;top:5%;
     width:40%;max-width:40%;
     padding:8px 10px;gap:7px;
   }
-  .approved-entry-map .morocco-mark{width:clamp(52px,6vw,76px);height:clamp(88px,10vw,124px)}
-  .approved-entry-map span{max-width:clamp(80px,11vw,118px);font-size:clamp(10px,1.05vw,13px);line-height:1.45}
   .approved-entry-brand{
     position:absolute;top:6%;right:3%;left:auto;
     width:52%;max-width:52%;
@@ -673,7 +670,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 /* Mobile welcome hero: use normal document flow so the brand never collides with vehicle photos. */
 @media(max-width:900px){
  .approved-entry-visual{min-height:0!important;justify-content:flex-start!important;gap:12px}
- .approved-entry-map{position:relative!important;inset:auto!important;align-self:flex-end;flex:0 0 auto;margin:12px 12px 0!important}
  .approved-entry-brand{position:relative!important;inset:auto!important;align-self:flex-start;flex:0 0 auto;margin:8px 0 0!important;padding:0 18px!important}
  .approved-entry-vehicles{position:relative!important;inset:auto!important;display:grid!important;flex:0 0 auto;width:100%;height:auto!important;min-height:190px;margin:8px 0 0!important;padding:0 8px 8px!important}
  .approved-entry-vehicles img,.approved-entry-vehicles img+img{height:clamp(150px,42vw,230px)!important;max-height:none!important}
