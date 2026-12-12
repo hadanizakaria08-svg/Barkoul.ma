@@ -1,9 +1,9 @@
 name: Barkoul CI
 on:
   pull_request:
-    branches: [main]
+    branches: [main, production]
   push:
-    branches: [main, "rebuild/**"]
+    branches: [main, production, "rebuild/**"]
 permissions:
   contents: read
 jobs:
