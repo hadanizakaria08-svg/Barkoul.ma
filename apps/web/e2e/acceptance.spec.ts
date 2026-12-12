@@ -96,7 +96,7 @@ test("retires the legacy admin hash route without opening the owner console", as
 test("blocks direct access to the new owner console for signed-out visitors", async ({ page }) => {
   await page.goto("/#owner-console");
   await expect(page.getByRole("heading", { name: "غرفة المدير" })).toBeVisible();
-  await expect(page.getByText("سجّل الدخول أولاً", { exact: false })).toBeVisible();
+  await expect(page.getByText("سجّل الدخول بحساب المالك للوصول إلى لوحة الإدارة المحمية.", { exact: false })).toBeVisible();
   await expect(page.getByText("مركز التحكم")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "تسجيل الخروج" })).toHaveCount(0);
 });
