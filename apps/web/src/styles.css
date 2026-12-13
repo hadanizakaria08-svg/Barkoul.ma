@@ -1706,3 +1706,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .barkoul-transport-vehicles img{height:100px}
   .barkoul-transport-vehicles figcaption{font-size:.72rem}
 }
+
+
+/* 2026-12-13: retire Morocco map artwork in every legacy and current interface variant. */
+.morocco-mark,
+.approved-entry-map,
+.approved-map-art,
+.home-map-card,
+.home-feature-map,
+.entry-map-panel,
+.barkoul-map-feature,
+.barkoul-map-stage { display:none !important; }
