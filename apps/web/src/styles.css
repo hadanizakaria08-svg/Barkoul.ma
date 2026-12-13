@@ -1559,3 +1559,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   object-fit:contain!important;
   object-position:center!important;
 }
+
+
+/* 2026-12-13: retire the Morocco map artwork across all legacy and current interface variants. */
+.morocco-mark,
+.approved-entry-map,
+.approved-map-art,
+.home-map-card,
+.home-feature-map,
+.entry-map-panel,
+.barkoul-map-feature,
+.barkoul-map-stage { display:none !important; }
