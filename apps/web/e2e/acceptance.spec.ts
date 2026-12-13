@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("renders the approved Arabic RTL welcome screen with transport illustration, truck, bus and login", async ({ page }) => {
+test("renders the approved Arabic RTL welcome screen with three vehicle photos and login", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Barkoul\.ma/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator(".approved-entry-hero")).toBeVisible();
-  await expect(page.getByRole("img", { name: "شبكة نقل توضيحية داخل المغرب — الحدود الرسمية قيد الاعتماد" })).toBeVisible();
+  await expect(page.locator(".approved-entry-map, .approved-map-art, img.morocco-mark")).toHaveCount(0);
   await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
   await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
   await expect(page.locator(".account-type-picker")).toHaveCount(0);
@@ -101,15 +101,14 @@ test("blocks direct access to the new owner console for signed-out visitors", as
   await expect(page.getByRole("button", { name: "تسجيل الخروج" })).toHaveCount(0);
 });
 
-test("keeps the welcome screen focused on direct sign-in and uses the original Barkoul map artwork", async ({ page }) => {
+test("keeps the welcome screen focused on direct sign-in without retired map artwork", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".approved-entry-role-choice")).toHaveCount(0);
   await expect(page.getByRole("link", { name: /غرفة المدير/ })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "تسجيل الدخول" })).toBeVisible();
   await expect(page.locator(".approved-map-attribution")).toHaveCount(0);
-  await expect(page.locator(".approved-entry-map .morocco-mark")).toHaveAttribute("src", "./morocco-transport-map.svg");
-  await expect(page.locator(".approved-entry-map .morocco-mark")).toHaveAttribute("loading", "eager");
-  await expect(page.locator(".approved-entry-footer")).toContainText("رسم توضيحي خاص بمنصة Barkoul");
+  await expect(page.locator(".approved-entry-map, .approved-map-art, img.morocco-mark")).toHaveCount(0);
+  await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
 });
 
 test("vehicle subtype choices always include a visible photo and update the route filter", async ({ page }) => {
@@ -139,26 +138,12 @@ test("services screen passes automated WCAG 2.2 AA checks", async ({ page }) => 
   expect(results.violations).toEqual([]);
 });
 
-test("keeps the complete original Morocco map visible on desktop and mobile", async ({ page }) => {
+test("keeps retired Morocco map artwork absent on desktop and mobile", async ({ page }) => {
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    const dimensions = await page.evaluate(() => {
-      const frame = document.querySelector(".approved-entry-map")?.getBoundingClientRect();
-      const map = document.querySelector(".approved-entry-map .morocco-mark")?.getBoundingClientRect();
-      const image = document.querySelector(".approved-entry-map .morocco-mark");
-      return frame && map && image ? {
-        mapWidth: map.width, mapHeight: map.height,
-        mapInsideFrame: map.left >= frame.left - 1 && map.right <= frame.right + 1 &&
-          map.top >= frame.top - 1 && map.bottom <= frame.bottom + 1,
-        imageLoaded: image.complete && image.naturalWidth > 0
-      } : null;
-    });
-    expect(dimensions).not.toBeNull();
-    expect(dimensions!.mapInsideFrame).toBe(true);
-    expect(dimensions!.imageLoaded).toBe(true);
-    expect(dimensions!.mapWidth).toBeGreaterThan(0);
-    expect(dimensions!.mapHeight).toBeGreaterThan(0);
+    await expect(page.locator(".approved-entry-map, .approved-map-art, img.morocco-mark")).toHaveCount(0);
+    await expect(page.locator(".approved-entry-vehicles img")).toHaveCount(3);
   }
 });
 
