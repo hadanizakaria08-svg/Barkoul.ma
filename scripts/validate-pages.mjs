@@ -16,7 +16,7 @@ assert.match(app, /approved-login-card/, "The approved login and password recove
 assert.match(app, /approved-services-hero/, "The approved services screen must be present");
 assert.match(app, /approved-category-grid/, "The cargo photo catalogue must be present");
 assert.match(app, /شحنات أخرى/, "The other cargo option must remain present");
-assert.match(app, /MoroccoMark/, "The Morocco map must be present");
+assert.doesNotMatch(app, /MoroccoMark|approved-entry-map/, "The retired Morocco map must not be present on the welcome screen");
 assert.match(app, /أبحث عن شحنة/, "The search action must be present");
 assert.match(app, /أنشر شحنة/, "The publish action must be present");
 assert.match(app, /AdminRoom/, "The protected admin interface must remain integrated");
@@ -29,4 +29,4 @@ assert.equal(new Set(ids).size, ids.length, "The app shell must not contain dupl
 
 const retired = ["index.html", "index-v2.html", "admin.html", "interface-preview.html", "preview-new-interface.html"];
 assert.deepEqual(retired.filter((file) => fs.existsSync(file)), [], "Legacy root interfaces must be absent");
-console.log("Pages validation passed: Arabic RTL app shell, two photo action cards, protected admin route, and no legacy root pages.");
+console.log("Pages validation passed: Arabic RTL app shell, two photo action cards, protected admin route, no welcome-screen Morocco map, and no legacy root pages.");
