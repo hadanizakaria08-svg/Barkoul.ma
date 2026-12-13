@@ -34,6 +34,17 @@ test("propagates page errors without returning a partial success", async () => {
   assert.deepEqual(result.error, { message: "permission denied" });
 });
 
+
+test("fails closed when a page has null data without an explicit error", async () => {
+  const result = await loadAllRows(async (from) => from === 0
+    ? { data: [1, 2], error: null }
+    : { data: null, error: null }, 2);
+  assert.equal(result.data, null);
+  assert.deepEqual(result.error, {
+    message: "Page returned no data without an explicit error",
+  });
+});
+
 test("rejects invalid page sizes", async () => {
   await assert.rejects(() => loadAllRows(async () => ({ data: [], error: null }), 0), RangeError);
 });
