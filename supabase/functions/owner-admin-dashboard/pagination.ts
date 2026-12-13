@@ -16,7 +16,10 @@ export async function loadAllRows<T>(
   for (let from = 0; ; from += pageSize) {
     const page = await loadPage(from, from + pageSize - 1);
     if (page.error) return { data: null, error: page.error };
-    const items = page.data ?? [];
+    if (page.data === null) {
+      return { data: null, error: { message: "Page returned no data without an explicit error" } };
+    }
+    const items = page.data;
     rows.push(...items);
     if (items.length < pageSize) break;
   }
