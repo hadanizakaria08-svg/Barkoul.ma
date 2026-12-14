@@ -57,6 +57,7 @@ export default function OwnerConsole(props: OwnerConsoleProps) {
           <a key={id} href={`#oc-${id}`}>{["الرئيسية","الحسابات","المستخدمون","طلبات التفعيل","وثائق السائقين","الشحنات","الرحلات","المفاوضات","العمولات","سجل التدقيق"][i]}</a>)}
       </aside>
       <main className="oc-main">
+        <div className="oc-commandbar"><div><small>مساحة المالك الآمنة</small><strong>مركز عمليات Barkoul</strong></div><nav aria-label="اختصارات غرفة المدير"><a href="#oc-requests">طلبات التفعيل</a><a href="#oc-cargos">الشحنات</a><a href="#oc-audit">الأمان والتدقيق</a></nav></div>
         <section className="oc-hero">
           <div><p>لوحة المالك المركزية</p><h1>غرفة المدير</h1><span>إدارة عمليات النقل والحسابات والوثائق في منصة Barkoul.ma</span></div>
           <div className="oc-vehicles">

@@ -161,9 +161,27 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
     }catch{setMessage("تعذر تحديث الرحلة؛ تحقق من الحالة الحالية وصلاحياتك.");}finally{setBusy(false);}
   }
 
-  return <section className="section" id="workspace">
+  const pendingCustomerOffers = incoming.filter(o=>o.status==="pending").length;
+  const activeCustomerCargos = cargos.filter(c=>c.status==="open").length;
+  const activeCustomerTrips = trips.filter(t=>!["delivered","cancelled"].includes(t.status)).length;
+  return <section className={role==="owner"?"section customer-workspace":"section"} id="workspace">
+    {role==="owner"&&<div className="customer-workspace-hero" dir="rtl">
+      <div className="customer-workspace-welcome">
+        <span className="customer-workspace-kicker">مساحة الزبون · Barkoul.ma</span>
+        <h2>مرحباً بك في مساحة شحناتك</h2>
+        <p>انشر شحنتك، تابع عروض السائقين، وراقب رحلاتك من مكان واحد.</p>
+        <div className="customer-workspace-shortcuts">
+          <a href="#customer-shipments">شحناتي</a><a href="#customer-trips">رحلاتي</a><a href="#customer-profile">بياناتي</a>
+        </div>
+      </div>
+      <div className="customer-workspace-stats">
+        <article><small>شحنات مفتوحة</small><strong>{activeCustomerCargos}</strong></article>
+        <article><small>عروض تنتظر ردك</small><strong>{pendingCustomerOffers}</strong></article>
+        <article><small>رحلات جارية</small><strong>{activeCustomerTrips}</strong></article>
+      </div>
+    </div>}
     <div className="section-heading"><div><p className="eyebrow">{role==="driver"?"بوابة السائق":"بوابة الزبون"}</p><h2>{role==="driver"?"مساحة السائق الخاصة":"مساحة الزبون الخاصة"}</h2><p className="muted">{role==="driver"?"هنا تجد الشحنات المناسبة، عروضك، وثائق التحقق ورحلاتك كسائق فقط.":"هنا تدير شحناتك، تستقبل عروض السائقين، وتتبع رحلاتك كزبون فقط."}</p></div><button className="button button-outline" onClick={()=>void load()} disabled={busy}>تحديث البيانات</button></div>
-    {role==="owner"&&<div className="workspace-block"><h3>شحناتي وعروض السائقين</h3>
+    {role==="owner"&&<div className="workspace-block" id="customer-shipments"><h3>شحناتي وعروض السائقين</h3>
       {cargos.length===0?<p className="empty">لم تنشر شحنات بعد.</p>:cargos.map(c=><article className="cargo-card" key={c.id}>
         <img className="cargo-vehicle-image" src={vehiclePhotoFor(c.truck_type)} alt={c.truck_type || "مركبة الشحن"} loading="lazy" decoding="async"/>
         <h3>{c.title}</h3><p>{c.origin_city} ← {c.destination_city} · الحالة: {c.status}</p>
@@ -183,17 +201,17 @@ export default function Workspace({userId,role,openCargos}:WorkspaceProps) {
         <button className="button button-primary" disabled={busy||!file||pendingOrVerifiedDoc(docType)}>إرسال الوثيقة للمراجعة</button></form>
       <p className="form-message" role="status">{verifiedDriverDocs?"اكتمل التحقق من جميع الوثائق.":"حالة التحقق: "+documents.filter(d=>requiredDriverDocs.includes(d.document_type)&&d.review_status==="verified").length+" من 5 وثائق معتمدة."}</p>
     </div>}
-    <div className="workspace-block"><h3>{role==="driver"?"ملفي كسائق":"ملفي كزبون"}</h3><p className="muted">أضف اسمك ورقمك ليتمكن الطرف الآخر من التواصل معك بعد قبول العرض وإنشاء الرحلة.</p>
+    <div className="workspace-block" id={role==="owner"?"customer-profile":undefined}><h3>{role==="driver"?"ملفي كسائق":"ملفي كزبون"}</h3><p className="muted">أضف اسمك ورقمك ليتمكن الطرف الآخر من التواصل معك بعد قبول العرض وإنشاء الرحلة.</p>
       <form className="form-card" onSubmit={saveProfile}><label>الاسم الكامل<input maxLength={100} required value={profile.full_name} onChange={e=>setProfile({...profile,full_name:e.target.value})}/></label>
         <label>رقم الهاتف<input type="tel" inputMode="tel" maxLength={24} placeholder="+212..." value={profile.phone} onChange={e=>setProfile({...profile,phone:e.target.value})}/></label>
         <button className="button button-primary" disabled={busy}>حفظ بياناتي</button></form>
     </div>
-    <div className="workspace-block"><h3>{role==="driver"?"عمولات السائق":"عمولات الزبون"}</h3>
+    <div className="workspace-block" id={role==="owner"?"customer-commissions":undefined}><h3>{role==="driver"?"عمولات السائق":"عمولات الزبون"}</h3>
       {charges.length===0?<p className="empty">لا توجد عمولات مسجلة بعد. تُسجل العمولة بعد تأكيد تسليم الرحلة.</p>:charges.map(ch=><article className="cargo-card" key={ch.id}>
         <strong>{Number(ch.amount_mad).toLocaleString("ar-MA")} درهم</strong><p>الرحلة #{ch.trip_id} · {ch.payer_role==="owner"?"عمولة صاحب البضاعة":"عمولة السائق"}</p>
         <p className="muted">{ch.status==="paid"?"تم التحصيل":ch.status==="waived"?"معفاة":"مستحقة"}</p></article>)}
     </div>
-    <div className="workspace-block"><h3>رحلاتي</h3>
+    <div className="workspace-block" id={role==="owner"?"customer-trips":undefined}><h3>رحلاتي</h3>
       {trips.length===0?<p className="empty">لا توجد رحلات مرتبطة بحسابك حالياً.</p>:trips.map(t=><article className="cargo-card" key={t.id}>
         <img className="cargo-vehicle-image" src={vehiclePhotoFor(t.cargo?.truck_type)} alt={t.cargo?.truck_type || "مركبة الرحلة"} loading="lazy" decoding="async"/>
         <h3>الرحلة #{t.id}</h3><p>{tripLabels[t.status]??t.status} · {Number(t.agreed_price_mad).toLocaleString("ar-MA")} درهم</p>
