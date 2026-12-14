@@ -132,7 +132,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
       - name: Install pinned Sharp image processor (build-only, no paid service)
