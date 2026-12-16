@@ -407,7 +407,7 @@ export default function App() {
         } catch {
           // A confirmed session is sufficient to enter the public services area.
         }
-        window.location.assign(authenticatedUser.id === "a3b23013-76e3-4132-9983-c30230b859b0" ? "./#owner-console" : "?page=services#workspace");
+        window.location.assign(role === "admin" ? "./#owner-console" : "?page=services#workspace");
         return;
       }
       setAuthMessage("تم إنشاء الحساب بنجاح، لكن لم يبدأ الدخول بعد. افتح رسالة تأكيد البريد الإلكتروني لإكمال التسجيل. إذا لم تجدها، تحقق من الرسائل غير المرغوب فيها.");
