@@ -1,9 +1,9 @@
 name: Barkoul CI
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "gemini-development-copy-2026-12-16"]
   push:
-    branches: [main, "rebuild/**"]
+    branches: [main, "rebuild/**", "gemini-development-copy-2026-12-16"]
 permissions:
   contents: read
 jobs:
