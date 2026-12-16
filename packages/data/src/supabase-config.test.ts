@@ -28,9 +28,28 @@ test("preview host overrides even accidentally injected production environment v
   assert.equal(config?.source, "isolated-preview");
 });
 
-test("never falls back to a project on the production or an unknown domain", () => {
-  assert.equal(resolveSupabaseConfig({}, "barkoul.ma"), null);
+test("uses the real production project on canonical production domains when build variables are absent", () => {
+  for (const hostname of ["barkoul.ma", "www.barkoul.ma", "barkoul-ma.pages.dev"]) {
+    const config = resolveSupabaseConfig({}, hostname);
+    assert.equal(config?.url, "https://ajvpinnumhazuyziphwn.supabase.co");
+    assert.equal(config?.source, "production-fallback");
+    assert.ok(config?.anonKey.startsWith("sb_publishable_"));
+  }
+});
+
+test("explicit environment configuration takes precedence on production domains", () => {
+  assert.deepEqual(
+    resolveSupabaseConfig(
+      { VITE_SUPABASE_URL: "https://configured.supabase.co", VITE_SUPABASE_ANON_KEY: "configured-public-key" },
+      "barkoul.ma"
+    ),
+    { url: "https://configured.supabase.co", anonKey: "configured-public-key", source: "environment" }
+  );
+});
+
+test("never falls back to production on arbitrary preview or unknown domains", () => {
   assert.equal(resolveSupabaseConfig({}, "hadanizakaria08-svg.github.io"), null);
   assert.equal(resolveSupabaseConfig({}, "preview.other.pages.dev"), null);
+  assert.equal(resolveSupabaseConfig({}, "random.barkoul-ma-3ik.pages.dev"), null);
   assert.equal(resolveSupabaseConfig({}, ""), null);
 });
