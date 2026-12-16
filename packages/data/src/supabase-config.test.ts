@@ -37,14 +37,15 @@ test("uses the real production project on canonical production domains when buil
   }
 });
 
-test("explicit environment configuration takes precedence on production domains", () => {
-  assert.deepEqual(
-    resolveSupabaseConfig(
-      { VITE_SUPABASE_URL: "https://configured.supabase.co", VITE_SUPABASE_ANON_KEY: "configured-public-key" },
-      "barkoul.ma"
-    ),
-    { url: "https://configured.supabase.co", anonKey: "configured-public-key", source: "environment" }
-  );
+test("canonical production domains ignore stale or incorrect environment configuration", () => {
+  for (const hostname of ["barkoul.ma", "www.barkoul.ma", "barkoul-ma.pages.dev"]) {
+    const config = resolveSupabaseConfig(
+      { VITE_SUPABASE_URL: "https://wrong-preview.supabase.co", VITE_SUPABASE_ANON_KEY: "wrong-public-key" },
+      hostname
+    );
+    assert.equal(config?.url, "https://ajvpinnumhazuyziphwn.supabase.co");
+    assert.equal(config?.source, "production-fallback");
+  }
 });
 
 test("never falls back to production on arbitrary preview or unknown domains", () => {
