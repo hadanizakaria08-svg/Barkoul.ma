@@ -2,7 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 import { isAllowedOwnerDashboardOrigin, ownerDashboardJsonResponse, ownerDashboardPreflightResponse } from "./cors.ts";
-import { indexRowsById, loadAllRows } from "./pagination.ts";
+import { indexRowsById, isMissingCommissionChargesTable, loadAllRows } from "./pagination.ts";
 
 const OWNER_ID = "a3b23013-76e3-4132-9983-c30230b859b0";
 
@@ -37,7 +37,7 @@ Deno.serve(async (req: Request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const page = <T,>(load: (from: number, to: number) => Promise<{ data: T[] | null; error: { message: string } | null }>) =>
+  const page = <T,>(load: (from: number, to: number) => Promise<{ data: T[] | null; error: { message: string; code?: string; details?: string } | null }>) =>
     loadAllRows(load, 500);
   const [profiles, cargos, trips, negotiations, charges, documents, requests, audit] = await Promise.all([
     page((from, to) => db.from("profiles").select("id,full_name,phone,role,created_at").order("created_at", { ascending: false }).order("id", { ascending: true }).range(from, to)),
@@ -50,7 +50,10 @@ Deno.serve(async (req: Request) => {
     page((from, to) => db.from("admin_audit_log").select("id,admin_id,action,target_table,target_id,created_at").order("created_at", { ascending: false }).order("id", { ascending: true }).range(from, to)),
   ]);
 
-  const results = [profiles, cargos, trips, negotiations, charges, documents, requests, audit];
+  const chargeResult = isMissingCommissionChargesTable(charges.error)
+    ? { data: [], error: null }
+    : charges;
+  const results = [profiles, cargos, trips, negotiations, chargeResult, documents, requests, audit];
   const failed = results.find((result) => result.error);
   if (failed?.error) {
     console.error("owner-admin-dashboard query failed", failed.error.message);
@@ -81,7 +84,7 @@ Deno.serve(async (req: Request) => {
       proposer: byId.get(item.proposer_id) ?? null,
       cargo: cargoById.get(item.cargo_id) ?? null,
     })),
-    commission_charges: charges.data ?? [],
+    commission_charges: chargeResult.data ?? [],
     driver_documents: documents.data ?? [],
     role_requests: requests.data ?? [],
     audit_log: audit.data ?? [],

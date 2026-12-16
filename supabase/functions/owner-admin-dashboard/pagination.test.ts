@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { indexRowsById, loadAllRows } from "./pagination.ts";
+import { indexRowsById, isMissingCommissionChargesTable, loadAllRows } from "./pagination.ts";
 
 test("loads every page and preserves order without truncating at 500 rows", async () => {
   const calls: Array<[number, number]> = [];
@@ -34,7 +34,6 @@ test("propagates page errors without returning a partial success", async () => {
   assert.deepEqual(result.error, { message: "permission denied" });
 });
 
-
 test("fails closed when a page has null data without an explicit error", async () => {
   const result = await loadAllRows(async (from) => from === 0
     ? { data: [1, 2], error: null }
@@ -55,4 +54,24 @@ test("indexes related rows by id without changing source order", () => {
   assert.equal(indexed.get("cargo-a")?.title, "A");
   assert.equal(indexed.get("cargo-b")?.title, "B");
   assert.equal(indexed.size, 2);
+});
+
+test("recognizes only the two known missing-table errors for commission charges", () => {
+  assert.equal(isMissingCommissionChargesTable({
+    code: "PGRST205",
+    message: "Could not find public.commission_charges in schema cache",
+  }), true);
+  assert.equal(isMissingCommissionChargesTable({
+    code: "42P01",
+    message: 'relation "public.commission_charges" does not exist',
+  }), true);
+  assert.equal(isMissingCommissionChargesTable({
+    code: "42501",
+    message: "permission denied for table commission_charges",
+  }), false);
+  assert.equal(isMissingCommissionChargesTable({
+    code: "PGRST205",
+    message: "Could not find public.driver_documents in schema cache",
+  }), false);
+  assert.equal(isMissingCommissionChargesTable(null), false);
 });
