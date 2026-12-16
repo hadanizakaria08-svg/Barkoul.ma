@@ -20,6 +20,17 @@ Barkoul.ma is an Arabic RTL Moroccan freight marketplace connecting cargo owners
 - Keep Arabic RTL layout, blue/white visual direction, separate driver/customer experiences, and the admin console.
 - No paid services, subscriptions, or infrastructure changes. Budget constraint: 0 MAD.
 
+## Preview authentication warning
+- Cloudflare branch previews ending in `.barkoul-ma-3ik.pages.dev` intentionally connect to the isolated test Supabase project configured in `packages/data/src/supabase-config.ts`.
+- The production administrator account belongs to the production Supabase project and is not expected to authenticate on an isolated preview.
+- Do not redirect preview builds to production Supabase just to make the production admin login work. Use a dedicated test account in the isolated preview project, or validate production authentication only on the verified canonical production host.
+- The production admin identity was previously verified in the live project as `hadanizakaria08@gmail.com` with role `admin`; the public contact address remains `contact.barkoul@gmail.com`.
+
+## Work completed on this branch
+- Enabled the full Barkoul CI workflow on pushes and pull requests for this development branch.
+- Changed post-login navigation to use the role returned by the authenticated Supabase profile lookup instead of a client-side hard-coded user-ID comparison. The admin console still independently verifies the owner identity and database role.
+- These commits are isolated to this branch; no production deployment or database mutation was performed.
+
 ## First tasks for Gemini
 1. Inspect the repository structure, package scripts, current branch, and recent changes.
 2. Read existing documentation and environment-variable examples before editing.
