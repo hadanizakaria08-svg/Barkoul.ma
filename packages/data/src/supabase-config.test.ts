@@ -50,6 +50,6 @@ test("explicit environment configuration takes precedence on production domains"
 test("never falls back to production on arbitrary preview or unknown domains", () => {
   assert.equal(resolveSupabaseConfig({}, "hadanizakaria08-svg.github.io"), null);
   assert.equal(resolveSupabaseConfig({}, "preview.other.pages.dev"), null);
-  assert.equal(resolveSupabaseConfig({}, "random.barkoul-ma-3ik.pages.dev"), null);
+  assert.equal(resolveSupabaseConfig({}, "random.barkoul-ma-3ik.pages.dev")?.source, "isolated-preview");
   assert.equal(resolveSupabaseConfig({}, ""), null);
 });
