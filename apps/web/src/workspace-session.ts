@@ -11,3 +11,12 @@ export async function assertWorkspaceSession(
     throw new Error("The authenticated session changed during the workspace operation");
   }
 }
+
+/** Prevent an asynchronous workspace load from committing after a newer load supersedes it. */
+export function isWorkspaceRequestCurrent(requestVersion: number, currentVersion: number): boolean {
+  return Number.isSafeInteger(requestVersion)
+    && requestVersion > 0
+    && Number.isSafeInteger(currentVersion)
+    && currentVersion > 0
+    && requestVersion === currentVersion;
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { assertWorkspaceSession } from "./workspace-session";
+import { assertWorkspaceSession, isWorkspaceRequestCurrent } from "./workspace-session";
 
 describe("workspace session binding", () => {
   it("allows an operation preflight for the expected authenticated user", async () => {
@@ -35,5 +35,17 @@ describe("workspace session binding", () => {
       assertWorkspaceSession("owner-a", async () => { throw new Error("auth unavailable"); }),
       /auth unavailable/
     );
+  });
+});
+
+
+describe("workspace request generation guard", () => {
+  it("accepts only the latest positive safe-integer request generation", () => {
+    assert.equal(isWorkspaceRequestCurrent(3, 3), true);
+    assert.equal(isWorkspaceRequestCurrent(2, 3), false);
+    assert.equal(isWorkspaceRequestCurrent(3, 4), false);
+    for (const invalid of [0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1, NaN, Infinity]) {
+      assert.equal(isWorkspaceRequestCurrent(invalid, invalid), false);
+    }
   });
 });

@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { getSupabase } from "@barkoul/data";
 import { filterCargosWithoutPendingOffers, validateDriverDocumentFile, validateDriverDocumentFileContent, type Cargo, type ProfileRole } from "@barkoul/domain";
 import { uploadDriverDocumentForSession } from "./driver-document-upload";
-import { assertWorkspaceSession } from "./workspace-session";
+import { assertWorkspaceSession, isWorkspaceRequestCurrent } from "./workspace-session";
 import { isMissingCommissionChargesTable } from "./optional-schema";
 
 type Row = Record<string, any>;
@@ -62,7 +62,7 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
       db.from("profiles").select("full_name,phone").eq("id",userId).maybeSingle(),
       db.from("commission_charges").select("id,trip_id,payer_role,amount_mad,status,payment_method,created_at").eq("payer_id",userId).order("created_at",{ascending:false})
     ]);
-    if (requestVersion !== loadVersion.current) return;
+    if (!isWorkspaceRequestCurrent(requestVersion, loadVersion.current)) return;
     await assertCurrentWorkspaceSession(db,userId);
     const chargesUnavailable = isMissingCommissionChargesTable(chargeRes.error);
     if(cargoRes.error||offerRes.error||tripRes.error||docRes.error||profileRes.error||(chargeRes.error&&!chargesUnavailable))throw new Error("تعذر تحميل بعض بيانات الحساب.");
@@ -72,8 +72,9 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
     if(mine.length){
       const inc=await db.from("negotiations").select("id,cargo_id,proposer_id,proposed_price_mad,message,status,created_at").in("cargo_id",mine.map((x:any)=>x.id)).order("created_at",{ascending:false});
       if(inc.error)throw inc.error;
-      if (requestVersion !== loadVersion.current) return;
+      if (!isWorkspaceRequestCurrent(requestVersion, loadVersion.current)) return;
       await assertCurrentWorkspaceSession(db,userId);
+      if (!isWorkspaceRequestCurrent(requestVersion, loadVersion.current)) return;
       setIncoming(inc.data??[]);
     } else setIncoming([]);
   },[db,userId,role]);
