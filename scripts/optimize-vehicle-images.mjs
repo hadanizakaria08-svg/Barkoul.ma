@@ -31,7 +31,7 @@ for (const source of sources) {
     try {
       const response = await fetch(source.url, {
         headers: {
-          "User-Agent": "Barkoul.ma image optimizer/1.0 (https://github.com/hadanizakaria08-svg/Barkoul.ma)",
+          "User-Agent": "Barkoul.ma image optimizer/1.0 (https://barkoul.ma)",
           "Accept": "image/avif,image/webp,image/apng,image/jpeg,image/*,*/*;q=0.8"
         },
         signal: AbortSignal.timeout(45000)
