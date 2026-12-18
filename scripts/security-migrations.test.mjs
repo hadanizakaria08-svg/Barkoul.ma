@@ -347,7 +347,7 @@ describe("workspace account isolation", () => {
   it("clears prior account data and invalidates older in-flight workspace reads", () => {
     assert.ok(workspace.includes("const loadVersion = useRef(0)"));
     assert.ok(workspace.includes("const requestVersion = ++loadVersion.current"));
-    assert.ok(workspace.includes("requestVersion !== loadVersion.current"));
+    assert.ok(workspace.includes("!isWorkspaceRequestCurrent(requestVersion, loadVersion.current)"));
     assert.ok(workspace.includes("loadVersion.current += 1"));
     assert.ok(workspace.includes("setDocuments([])"));
     assert.ok(workspace.includes("setCharges([])"));
