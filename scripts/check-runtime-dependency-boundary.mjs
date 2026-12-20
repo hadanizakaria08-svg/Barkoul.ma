@@ -4,6 +4,11 @@ import { versionAtLeast } from "./version-at-least.mjs";
 const lock = JSON.parse(fs.readFileSync("package-lock.json", "utf8"));
 if (lock.lockfileVersion !== 3) throw new Error("Expected npm lockfile version 3.");
 
+const minimatch = lock.packages["node_modules/minimatch"];
+if (!minimatch?.version || !versionAtLeast(minimatch.version, "11.0.10")) {
+  throw new Error(`minimatch must remain at or above the patched 11.0.10 release; found ${minimatch?.version ?? "missing"}.`);
+}
+
 const crossSpawn = lock.packages["node_modules/cross-spawn"];
 if (!crossSpawn?.version || !versionAtLeast(crossSpawn.version, "7.1.2")) {
   throw new Error(`cross-spawn must remain at or above the patched 7.1.2 release; found ${crossSpawn?.version ?? "missing"}.`);
