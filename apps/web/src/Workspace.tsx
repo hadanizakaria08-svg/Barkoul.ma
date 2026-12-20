@@ -54,6 +54,9 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
     const requestVersion = ++loadVersion.current;
     if(!db)return;
     await assertCurrentWorkspaceSession(db,userId);
+    // A newer load may have superseded this request while authentication was checked.
+    // Stop here so stale requests do not issue redundant private-data queries.
+    if (!isWorkspaceRequestCurrent(requestVersion, loadVersion.current)) return;
     const [cargoRes,offerRes,tripRes,docRes,profileRes,chargeRes]=await Promise.all([
       role==="owner" ? db.from("cargos").select("id,title,origin_city,destination_city,status,loading_date,offered_price_mad").eq("owner_id",userId).order("created_at",{ascending:false}) : Promise.resolve({data:[],error:null}),
       role==="driver" ? db.from("negotiations").select("id,cargo_id,proposed_price_mad,message,status,created_at").eq("proposer_id",userId).order("created_at",{ascending:false}) : Promise.resolve({data:[],error:null}),
