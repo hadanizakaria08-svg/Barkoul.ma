@@ -55,7 +55,7 @@ Deno.serve(async (req: Request) => {
   if (body.action === "list") {
     const { data, error } = await admin.from("profiles")
       .select("id,full_name,phone,role,created_at")
-      .in("role", ["user", "driver", "owner"])
+      .eq("role", "driver")
       .order("created_at", { ascending: false }).limit(200);
     if (error) return reply(500, { error: "تعذر تحميل الحسابات." }, origin);
     return reply(200, { accounts: data ?? [] }, origin);
@@ -68,7 +68,7 @@ Deno.serve(async (req: Request) => {
   const { data: target, error: targetError } = await admin.from("profiles")
     .select("id,role").eq("id", body.userId).maybeSingle();
   if (targetError || !target) return reply(404, { error: "الحساب غير موجود في ملفات المنصة." }, origin);
-  if (!["user", "driver", "owner"].includes(target.role)) return reply(403, { error: "حذف حسابات الإدارة محمي." }, origin);
+  if (target.role !== "driver") return reply(403, { error: "يُسمح بحذف حسابات السائقين فقط." }, origin);
 
   const { data: adminMembership, error: adminMembershipError } = await admin
     .from("admin_users").select("user_id").eq("user_id", body.userId).limit(1);
