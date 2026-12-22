@@ -67,6 +67,9 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
     ]);
     if (!isWorkspaceRequestCurrent(requestVersion, loadVersion.current)) return;
     await assertCurrentWorkspaceSession(db,userId);
+    // The session check is asynchronous too; a newer load may supersede this one
+    // while authentication is being revalidated. Do not commit stale private data.
+    if (!isWorkspaceRequestCurrent(requestVersion, loadVersion.current)) return;
     const chargesUnavailable = isMissingCommissionChargesTable(chargeRes.error);
     if(cargoRes.error||offerRes.error||tripRes.error||docRes.error||profileRes.error||(chargeRes.error&&!chargesUnavailable))throw new Error("تعذر تحميل بعض بيانات الحساب.");
     const mine=cargoRes.data??[]; setCargos(mine); setOffers(offerRes.data??[]);
