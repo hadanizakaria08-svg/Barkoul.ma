@@ -78,7 +78,7 @@ jobs:
           done
           echo "Android build failed after 3 attempts. See Gradle output above."
           exit 1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: barkoul-android-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
@@ -116,7 +116,7 @@ jobs:
         run: |
           cd ios/App/build/Build/Products/Debug-iphonesimulator
           zip -r "$GITHUB_WORKSPACE/barkoul-ios-simulator.zip" App.app
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: barkoul-ios-simulator-unsigned
           path: barkoul-ios-simulator.zip
@@ -170,7 +170,7 @@ jobs:
         env:
           VITE_SUPABASE_URL: https://ajvpinnumhazuyziphwn.supabase.co
           VITE_SUPABASE_ANON_KEY: sb_publishable_kuEvoxEh2a0AAt8IMS5CWg_5oEO6gKn
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: barkoul-windows-portable-unsigned
           path: apps/desktop/src-tauri/target/release/*.exe
