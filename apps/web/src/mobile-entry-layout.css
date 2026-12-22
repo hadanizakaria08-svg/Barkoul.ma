@@ -164,3 +164,6 @@
 @media(min-width:901px){
   .approved-entry-map .approved-map-art{width:clamp(150px,21vw,220px)!important;height:clamp(210px,31vw,320px)!important;}
 }
+
+/* Barkoul: legacy Morocco map is intentionally removed from every viewport. */
+.approved-entry-map,.morocco-mark,.approved-map-art,.approved-map-note{display:none!important;}
