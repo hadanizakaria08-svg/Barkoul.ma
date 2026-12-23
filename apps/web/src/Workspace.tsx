@@ -141,12 +141,25 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
   }
 
   async function revealContact(tripId:number){
-    if(!db)return; setBusy(true); setMessage("");
-    try{await assertCurrentWorkspaceSession(db,userId);const {data,error}=await db.rpc("get_trip_contact",{p_trip_id:tripId}); if(error)throw error;
-      const row=Array.isArray(data)?data[0]:data; if(!row)throw new Error("Contact unavailable");
+    if(!db)return;
+    const requestVersion=loadVersion.current;
+    setBusy(true); setMessage("");
+    try{
       await assertCurrentWorkspaceSession(db,userId);
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
+      const {data,error}=await db.rpc("get_trip_contact",{p_trip_id:tripId});
+      if(error)throw error;
+      const row=Array.isArray(data)?data[0]:data;
+      if(!row)throw new Error("Contact unavailable");
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
+      await assertCurrentWorkspaceSession(db,userId);
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
       setContacts(old=>({...old,[tripId]:row}));
-    }catch{setMessage("بيانات الاتصال متاحة بعد الاتفاق فقط، وقد لا يكون الطرف الآخر أضاف رقم هاتفه.");}finally{setBusy(false);}
+    }catch{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setMessage("بيانات الاتصال متاحة بعد الاتفاق فقط، وقد لا يكون الطرف الآخر أضاف رقم هاتفه.");
+    }finally{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setBusy(false);
+    }
   }
 
   async function decideOffer(id:number,accept:boolean){
