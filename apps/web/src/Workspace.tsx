@@ -28,7 +28,11 @@ function OfferCard({cargo,userId,onSent}:{cargo:Cargo;userId:string;onSent:()=>v
     if(!db||!Number.isFinite(amount)||amount<=0){setMessage("أدخل عرضاً مالياً صحيحاً.");return;}
     setBusy(true);setMessage("");
     try { await assertCurrentWorkspaceSession(db,userId); const {error}=await db.rpc("create_negotiation",{p_cargo_id:cargo.id,p_proposed_price_mad:amount,p_message:note.trim()||null});
-      if(error)throw error;setMessage("تم إرسال عرضك لصاحب الشحنة.");setPrice("");setNote("");onSent();
+      if(error)throw error;
+      // The RPC may finish after the user switches accounts; revalidate before
+      // showing success or refreshing the newly active workspace.
+      await assertCurrentWorkspaceSession(db,userId);
+      setMessage("تم إرسال عرضك لصاحب الشحنة.");setPrice("");setNote("");onSent();
     } catch { setMessage("تعذر إرسال العرض. تحقق من حالة الشحنة أو وجود عرض سابق."); } finally { setBusy(false); }
   }
   return <form className="form-card" onSubmit={submit}><h3>{cargo.title}</h3><p>{cargo.origin_city} ← {cargo.destination_city}</p>
