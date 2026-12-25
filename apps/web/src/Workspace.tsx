@@ -167,15 +167,27 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
   }
 
   async function decideOffer(id:number,accept:boolean){
-    if(!db)return; setBusy(true); setMessage("");
+    if(!db)return;
+    const requestVersion=loadVersion.current;
+    setBusy(true); setMessage("");
     try{
       await assertCurrentWorkspaceSession(db,userId);
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
       const {data,error}=await db.rpc("respond_to_negotiation",{p_negotiation_id:id,p_accept:accept});
       if(error)throw error;
+      // Accept/reject may complete after an account switch or workspace reload.
+      // Never refresh or announce the result in a different account's workspace.
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
+      await assertCurrentWorkspaceSession(db,userId);
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
       const successMessage=accept?"تم قبول العرض وإنشاء الرحلة رقم "+data+".":"تم رفض العرض.";
       const refreshFailureMessage=accept?"تم قبول العرض وإنشاء الرحلة، لكن تعذر تحديث البيانات. اضغط تحديث البيانات.":"تم رفض العرض، لكن تعذر تحديث البيانات. اضغط تحديث البيانات.";
       await refreshAfterMutation(successMessage,refreshFailureMessage,accept);
-    }catch{setMessage("تعذر معالجة العرض؛ ربما انتهت صلاحيته أو لا تملك صلاحية اتخاذ القرار.");}finally{setBusy(false);}
+    }catch{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setMessage("تعذر معالجة العرض؛ ربما انتهت صلاحيته أو لا تملك صلاحية اتخاذ القرار.");
+    }finally{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setBusy(false);
+    }
   }
 
   async function sendDocument(){
