@@ -233,15 +233,31 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
   }
 
   async function progress(trip:Row,status:string,withGps=false){
-    if(!db)return; setBusy(true); setMessage("");
+    if(!db)return;
+    const requestVersion=loadVersion.current;
+    setBusy(true); setMessage("");
     try{
       let latitude:number|null=null,longitude:number|null=null;
-      if(withGps){const position=await new Promise<GeolocationPosition>((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:12000}));latitude=position.coords.latitude;longitude=position.coords.longitude;}
+      if(withGps){
+        const position=await new Promise<GeolocationPosition>((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:12000}));
+        latitude=position.coords.latitude;longitude=position.coords.longitude;
+      }
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
       await assertCurrentWorkspaceSession(db,userId);
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
       const {error}=await db.rpc("update_trip_progress",{p_trip_id:trip.id,p_status:status,p_latitude:latitude,p_longitude:longitude});
       if(error)throw error;
+      // A trip update can finish after the workspace has been reloaded or the
+      // account has changed. Revalidate before refreshing or reporting success.
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
+      await assertCurrentWorkspaceSession(db,userId);
+      if(!isWorkspaceRequestCurrent(requestVersion,loadVersion.current))return;
       await refreshAfterMutation("تم تحديث حالة الرحلة.","تم تحديث حالة الرحلة، لكن تعذر تحديث البيانات. اضغط تحديث البيانات.", status === "cancelled" || status === "delivered");
-    }catch{setMessage(withGps?"تعذر تحديث الموقع. تحقق من إذن الموقع والاتصال.":"تعذر تحديث الرحلة؛ تحقق من الحالة الحالية وصلاحياتك.");}finally{setBusy(false);}
+    }catch{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setMessage(withGps?"تعذر تحديث الموقع. تحقق من إذن الموقع والاتصال.":"تعذر تحديث الرحلة؛ تحقق من الحالة الحالية وصلاحياتك.");
+    }finally{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setBusy(false);
+    }
   }
 
   return <section className="section" id="workspace">
