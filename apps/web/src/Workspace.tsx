@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import { getSupabase } from "@barkoul/data";
 import { filterCargosWithoutPendingOffers, validateDriverDocumentFile, validateDriverDocumentFileContent, type Cargo, type ProfileRole } from "@barkoul/domain";
 import { uploadDriverDocumentForSession } from "./driver-document-upload";
-import { assertWorkspaceSession, isWorkspaceRequestCurrent } from "./workspace-session";
+import { assertWorkspaceSession, isWorkspaceRequestCurrent, isWorkspaceSessionRequestCurrent } from "./workspace-session";
 import { isMissingCommissionChargesTable } from "./optional-schema";
 
 type Row = Record<string, any>;
@@ -125,23 +125,40 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
 
 
   async function cancelCargo(id:number){
-    if(!db)return;setBusy(true);setMessage("");
+    if(!db)return;
+    const requestVersion=loadVersion.current;
+    setBusy(true);setMessage("");
     try{
-      await assertCurrentWorkspaceSession(db,userId);
+      if(!await isWorkspaceSessionRequestCurrent(requestVersion,loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
       const {error}=await db.rpc("cancel_open_cargo",{p_cargo_id:id});
       if(error)throw error;
+      if(!await isWorkspaceSessionRequestCurrent(requestVersion,loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
+      setBusy(false);
       await refreshAfterMutation("تم إلغاء الشحنة المفتوحة.","تم إلغاء الشحنة، لكن تعذر تحديث البيانات. اضغط تحديث البيانات.",true);
-    }catch{setMessage("تعذر إلغاء الشحنة؛ ربما تم قبول عرض أو تغيرت حالتها.");}finally{setBusy(false);}
+    }catch{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setMessage("تعذر إلغاء الشحنة؛ ربما تم قبول عرض أو تغيرت حالتها.");
+    }finally{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setBusy(false);
+    }
   }
 
   async function saveProfile(e:FormEvent){
     e.preventDefault(); if(!db)return;
     const phone=profile.phone.trim();
     if(phone && !/^[+0-9 ()-]{8,24}$/.test(phone)){setMessage("أدخل رقم هاتف صالحاً مع رمز الدولة عند الحاجة.");return;}
+    const requestVersion=loadVersion.current;
     setBusy(true); setMessage("");
-    try{await assertCurrentWorkspaceSession(db,userId);const {error}=await db.from("profiles").update({full_name:profile.full_name.trim(),phone:phone||null}).eq("id",userId);
-      if(error)throw error; setMessage("تم حفظ بيانات الاتصال. لن تظهر للطرف الآخر إلا بعد الاتفاق على رحلة.");
-    }catch{setMessage("تعذر حفظ البيانات. تحقق من رقم الهاتف ثم أعد المحاولة.");}finally{setBusy(false);}
+    try{
+      if(!await isWorkspaceSessionRequestCurrent(requestVersion,loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
+      const {error}=await db.from("profiles").update({full_name:profile.full_name.trim(),phone:phone||null}).eq("id",userId);
+      if(error)throw error;
+      if(!await isWorkspaceSessionRequestCurrent(requestVersion,loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
+      setMessage("تم حفظ بيانات الاتصال. لن تظهر للطرف الآخر إلا بعد الاتفاق على رحلة.");
+    }catch{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setMessage("تعذر حفظ البيانات. تحقق من رقم الهاتف ثم أعد المحاولة.");
+    }finally{
+      if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setBusy(false);
+    }
   }
 
   async function revealContact(tripId:number){

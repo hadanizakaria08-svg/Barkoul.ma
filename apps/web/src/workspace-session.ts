@@ -20,3 +20,15 @@ export function isWorkspaceRequestCurrent(requestVersion: number, currentVersion
     && currentVersion > 0
     && requestVersion === currentVersion;
 }
+
+/** Revalidate request generation and authenticated identity around a mutation. */
+export async function isWorkspaceSessionRequestCurrent(
+  requestVersion: number,
+  currentVersion: number,
+  expectedUserId: string,
+  getAuthenticatedUserId: () => Promise<string | null>
+): Promise<boolean> {
+  if (!isWorkspaceRequestCurrent(requestVersion, currentVersion)) return false;
+  await assertWorkspaceSession(expectedUserId, getAuthenticatedUserId);
+  return isWorkspaceRequestCurrent(requestVersion, currentVersion);
+}
