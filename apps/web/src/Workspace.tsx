@@ -129,10 +129,10 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
     const requestVersion=loadVersion.current;
     setBusy(true);setMessage("");
     try{
-      if(!await isWorkspaceSessionRequestCurrent(requestVersion,loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
+      if(!await isWorkspaceSessionRequestCurrent(requestVersion,()=>loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
       const {error}=await db.rpc("cancel_open_cargo",{p_cargo_id:id});
       if(error)throw error;
-      if(!await isWorkspaceSessionRequestCurrent(requestVersion,loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
+      if(!await isWorkspaceSessionRequestCurrent(requestVersion,()=>loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
       setBusy(false);
       await refreshAfterMutation("تم إلغاء الشحنة المفتوحة.","تم إلغاء الشحنة، لكن تعذر تحديث البيانات. اضغط تحديث البيانات.",true);
     }catch{
@@ -149,10 +149,10 @@ export default function Workspace({userId,role,openCargos,onRefreshCargos}:Works
     const requestVersion=loadVersion.current;
     setBusy(true); setMessage("");
     try{
-      if(!await isWorkspaceSessionRequestCurrent(requestVersion,loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
+      if(!await isWorkspaceSessionRequestCurrent(requestVersion,()=>loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
       const {error}=await db.from("profiles").update({full_name:profile.full_name.trim(),phone:phone||null}).eq("id",userId);
       if(error)throw error;
-      if(!await isWorkspaceSessionRequestCurrent(requestVersion,loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
+      if(!await isWorkspaceSessionRequestCurrent(requestVersion,()=>loadVersion.current,userId,async()=>{const {data,error}=await db.auth.getUser();if(error)throw error;return data.user?.id??null;}))return;
       setMessage("تم حفظ بيانات الاتصال. لن تظهر للطرف الآخر إلا بعد الاتفاق على رحلة.");
     }catch{
       if(isWorkspaceRequestCurrent(requestVersion,loadVersion.current))setMessage("تعذر حفظ البيانات. تحقق من رقم الهاتف ثم أعد المحاولة.");
