@@ -5,7 +5,6 @@ export async function assertWorkspaceSession(
   if (typeof expectedUserId !== "string" || expectedUserId.trim().length === 0) {
     throw new Error("A workspace user identity is required");
   }
-
   const authenticatedUserId = await getAuthenticatedUserId();
   if (authenticatedUserId !== expectedUserId) {
     throw new Error("The authenticated session changed during the workspace operation");
@@ -30,5 +29,5 @@ export async function isWorkspaceSessionRequestCurrent(
 ): Promise<boolean> {
   if (!isWorkspaceRequestCurrent(requestVersion, getCurrentVersion())) return false;
   await assertWorkspaceSession(expectedUserId, getAuthenticatedUserId);
-  return isWorkspaceRequestCurrent(requestVersion, currentVersion);
+  return isWorkspaceRequestCurrent(requestVersion, getCurrentVersion());
 }
