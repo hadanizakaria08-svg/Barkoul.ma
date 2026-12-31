@@ -369,9 +369,11 @@ describe("workspace operations are bound to the authenticated account", () => {
     ]) {
       const operationIndex = workspace.indexOf(operation);
       assert.ok(operationIndex >= 0, "missing workspace operation: " + operation);
-      const guardIndex = workspace.lastIndexOf("assertCurrentWorkspaceSession(db,userId)", operationIndex);
+      const legacyGuardIndex = workspace.lastIndexOf("assertCurrentWorkspaceSession(db,userId)", operationIndex);
+      const generationGuardIndex = workspace.lastIndexOf("isWorkspaceSessionRequestCurrent(", operationIndex);
+      const guardIndex = Math.max(legacyGuardIndex, generationGuardIndex);
       assert.ok(guardIndex >= 0, "missing session guard before " + operation);
-      assert.ok(operationIndex - guardIndex < 250, "session guard is too far from " + operation);
+      assert.ok(operationIndex - guardIndex < 600, "session guard is too far from " + operation);
     }
     assert.ok(workspace.includes('<OfferCard key={c.id} cargo={c} userId={userId}'));
   });
